@@ -7,7 +7,7 @@
 <div class="stotra-article"><h2 class="stotra-heading">एकषष्टितमोऽध्यायः॥६१॥</h2>
 <p class="uvacha">वैशम्पायन उवाच</p>
 <div class="verse-block-wrapper" id="04-virāṭaparva-b3172"><div class="verse-block verse-justify"><div class="line">एतस्मिन्नन्तरे तत्र महावीर्यपराक्रमः।</div><div class="line">आजगाम महाबाहुः कृपः शस्त्रभृतां वरः।</div><div class="line" style="position:relative;">अर्जुनं प्रतियोद्धुं वै युद्धकामो महारथः॥१॥</div></div></div>
-<div class="verse-block-wrapper" id="04-virāṭaparva-b3173"><div class="verse-block verse-justify"><div class="line">अथं द्रौणे रथं त्यक्त्वा कृपस्य रथमुत्तमम्।</div><div class="line" style="position:relative;">आजगामार्जुनस्तूर्णं सूर्यवैश्वानरप्रभम्॥२॥</div></div></div>
+<div class="verse-block-wrapper" id="04-virāṭaparva-b3173"><div class="verse-block verse-justify"><div class="line">अथ द्रौणे रथं त्यक्त्वा कृपस्य रथमुत्तमम्।</div><div class="line" style="position:relative;">आजगामार्जुनस्तूर्णं सूर्यवैश्वानरप्रभम्॥२॥</div></div></div>
 <div class="verse-block-wrapper" id="04-virāṭaparva-b3174"><div class="verse-block verse-justify"><div class="line">तौ वीरौ सूर्यसङ्काशौ योत्स्यमानौ महारथौ।</div><div class="line" style="position:relative;">वार्षिकाविव जीमूतौ व्यरोचेतां व्यवस्थितौ॥३॥</div></div></div>
 <div class="verse-block-wrapper" id="04-virāṭaparva-b3175"><div class="verse-block verse-justify"><div class="line">प्रगृह्य गाण्डिवं लोके विश्रुतं पुनरर्जुनः।</div><div class="line" style="position:relative;">अभ्ययाद् भरतश्रेष्ठो विनिघ्नञ्छरमालया॥४॥</div></div></div>
 <div class="verse-block-wrapper" id="04-virāṭaparva-b3176"><div class="verse-block verse-justify"><div class="line" style="position:relative;">कृपश्च धनुरादाय तथैवार्जुनमभ्यगाम्॥५॥</div></div></div>
