@@ -49,7 +49,7 @@
 <div class="verse-block-wrapper" id="sankataharachaturthi-vinayaka-puja-b0095"><div class="verse-block verse-justify"><div class="line">सुगन्धिदिव्यमालां च गृहाण गणनायक।</div><div class="line" style="position:relative;">विनायक नमस्तुभ्यं शिवसूनो नमोऽस्तु ते॥</div></div></div>
 <div class="verse-block-wrapper" id="sankataharachaturthi-vinayaka-puja-b0096"><div class="verse-block verse-justify"><div class="line">माल्यादीनि सुगन्धीनि मालत्यादीनि मे प्रभो।</div><div class="line" style="position:relative;">मयाऽऽहृतानि पुष्पाणि पूजार्थं प्रतिगृह्यताम्॥</div></div></div>
 <p class="prose">श्री-सिद्धिविनायकाय नमः, पुष्पमालां समर्पयामि।</p>
-<div class="verse-block-wrapper" id="sankataharachaturthi-vinayaka-puja-b0098"><div class="verse-block verse-justify"><div class="line">करवीरैर्जातिकुसुमैश्चम्पकैर्बकुलैः शुभैः।</div><div class="line" style="position:relative;">शतपत्रैश्च कह्लारैरर्चयेद् गणनायकम्॥</div></div></div>
+<div class="verse-block-wrapper" id="sankataharachaturthi-vinayaka-puja-b0098"><div class="verse-block verse-justify"><div class="line">करवीरैर्जातिकुसुमैश्चम्पकैर्बकुलैः शुभैः।</div><div class="line" style="position:relative;">शतपत्रैश्च कल्हारैरर्चयेद् गणनायकम्॥</div></div></div>
 <div class="verse-block-wrapper" id="sankataharachaturthi-vinayaka-puja-b0099"><div class="verse-block verse-justify"><div class="line">तस्मा॒दश्वा॑ अजायन्त। ये के चो॑भ॒याद॑तः।</div><div class="line" style="position:relative;">गावो॑ ह जज्ञिरे॒ तस्मा᳚त्। तस्मा᳚ज्जा॒ता अ॑जा॒वयः॑॥</div></div></div>
 <p class="prose">विघ्ननाशिने नमः, पुष्पाणि समर्पयामि। पुष्पैः पूजयामि।<br>विघ्ननाशिने नमः, दूर्वाकुङ्कुमादि समर्पयामि।<br>[अनेनैव नाम्ना दूर्वाकुङ्कुमादि दद्यात्।]</p>
 <h3 class="subheading">अङ्ग-पूजा</h3>

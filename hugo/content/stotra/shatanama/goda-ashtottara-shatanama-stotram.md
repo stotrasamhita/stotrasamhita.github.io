@@ -20,7 +20,7 @@
 <div class="stotra-article"><p class="stotra-meta">Shatanama Stotram</p>
 <h2 class="stotra-heading">गोदाष्टोत्तरशतनामस्तोत्रम्</h2>
 <h3 class="subheading">ध्यानम्</h3>
-<div class="verse-block-wrapper" id="goda-ashtottara-shatanama-stotram-b0002"><div class="verse-block"><div class="line">शतमखमणि नीला चारुकह्लारहस्ता</div><div class="line pada-even">स्तनभरनमिताङ्गी सान्द्रवात्सल्यसिन्धुः।</div><div class="line">अलकविनिहिताभिः स्रग्भिराकृष्टनाथा</div><div class="line pada-even" style="position:relative;">विलसतु हृदि गोदा विष्णुचित्तात्मजा नः॥</div></div></div>
+<div class="verse-block-wrapper" id="goda-ashtottara-shatanama-stotram-b0002"><div class="verse-block"><div class="line">शतमखमणि नीला चारुकल्हारहस्ता</div><div class="line pada-even">स्तनभरनमिताङ्गी सान्द्रवात्सल्यसिन्धुः।</div><div class="line">अलकविनिहिताभिः स्रग्भिराकृष्टनाथा</div><div class="line pada-even" style="position:relative;">विलसतु हृदि गोदा विष्णुचित्तात्मजा नः॥</div></div></div>
 <h3 class="subheading">स्तोत्रम्</h3>
 <div class="verse-block-wrapper" id="goda-ashtottara-shatanama-stotram-b0004"><div class="verse-block verse-justify"><div class="line">श्रीरङ्गनायकी गोदा विष्णुचित्तात्मजा सती।</div><div class="line" style="position:relative;">गोपीवेषधरा देवी भूसुता भोगशालिनी॥१॥</div></div></div>
 <div class="verse-block-wrapper" id="goda-ashtottara-shatanama-stotram-b0005"><div class="verse-block verse-justify"><div class="line">तुलसीकाननोद्भूता श्रीधन्विपुरवासिनी।</div><div class="line" style="position:relative;">भट्टनाथप्रियकरी श्रीकृष्णहितभोगिनी॥२॥</div></div></div>
