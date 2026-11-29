@@ -13,7 +13,7 @@ asmadācāryaparyantāṃ vandē guruparamparām ॥</p>
 
 StotraSamhita is a collection of stotras, nāmāvalīs, pūjā-vidhānas and longer texts, carefully typeset and proofread, readable here in several scripts and downloadable as high-quality PDFs for printing and for devices such as the Kindle. Everything is typeset in LaTeX from source files kept on [GitHub](https://github.com/stotrasamhita); you are free to fork these repositories and typeset your own PDFs. Spotted an error? Every page links to its source file, and to a form for reporting the mistake.
 
-The [Taittirīya](/taittiriya/) pages carry the Saṃhitā, Brāhmaṇa, Āraṇyaka and the Vedic sūktas with svaras. On why we encourage reading Sanskrit in an Indian script rather than in Latin letters, see [Why read Sanskrit in an Indian script](/about/lipis/).
+The [Taittirīya](/taittiriya/) pages carry the Saṃhitā, Brāhmaṇa, Āraṇyaka and the Vedic sūktas with svaras. On why we encourage reading Sanskrit in an Indian script rather than in Latin letters, see [Why read Sanskrit in an Indian script](/taittiriya/about/lipis/).
 
 Many of the stotras can also be heard, chanted verse by verse with the text on screen, on the [Stotra Samhita Vani](https://www.youtube.com/@stotrasamhita-vani) YouTube channel.
 
