@@ -1,5 +1,6 @@
 {{ $js := slice (resources.Get "js/site.js") }}
 {{ $js = $js | append (resources.Get "js/script-switcher.js") }}
+{{ $js = $js | append (resources.Get "js/report.js") }}
 {{ if eq .Layout "browse" }}{{ $js = $js | append (resources.Get "js/browse.js") }}{{ end }}
 {{ if eq .Layout "search" }}{{ $js = $js | append (resources.Get "js/search.js") }}{{ end }}
 {{ $b := $js | resources.Concat (printf "js/%s.js" (cond (eq .Layout "browse") "browse-all" (cond (eq .Layout "search") "search-all" "site"))) }}

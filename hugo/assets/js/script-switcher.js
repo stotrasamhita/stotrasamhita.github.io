@@ -22,6 +22,7 @@
   var ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
   var root = document.documentElement;
   var texts = [], attrs = [], seen = new WeakSet();
+  var orig = new WeakMap();   // text node -> its Devanagari original (report.js)
   var current = 'devanagari', waiting = [], loading = false;
 
   /* Sanscript is loaded only when a script other than Devanagari is wanted. */
@@ -47,7 +48,7 @@
 
   function collect(node) {
     if (node.nodeType === 3) {
-      if (!seen.has(node) && DEVA.test(node.nodeValue) && !skip(node.parentElement)) { seen.add(node); texts.push({ n: node, o: node.nodeValue }); return true; }
+      if (!seen.has(node) && DEVA.test(node.nodeValue) && !skip(node.parentElement)) { seen.add(node); texts.push({ n: node, o: node.nodeValue }); orig.set(node, node.nodeValue); return true; }
       return false;
     }
     if (node.nodeType !== 1 || skip(node)) return false;
@@ -109,6 +110,8 @@
   var cache = new Map(), readyFns = [];
   window.ssScript = {
     current: function () { return current; },
+    /* The Devanagari a text node had before any change of script. */
+    original: function (node) { return orig.has(node) ? orig.get(node) : node.nodeValue; },
     contains: function (text, q) {
       var sc = scriptOf(q);
       if (!sc) return false;

@@ -441,3 +441,8 @@ main > .crumbs { margin-bottom: -34px; }
 .sres .x { font-family: var(--f-text); font-size: 15.5px; line-height: 1.55; color: var(--muted); overflow-wrap: anywhere; }
 .sres mark { background: var(--soft); color: var(--ink); border-radius: 3px; padding: 0 2px; }
 .smore { margin: 18px 0; }
+
+/* Report a correction: the button under a selection in a text (js/report.js) */
+.report-btn { position: absolute; z-index: 30; font: 600 14px var(--f-ui); padding: 6px 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--brand); color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.18); cursor: pointer; }
+.report-btn[hidden] { display: none; }

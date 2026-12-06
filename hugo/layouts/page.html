@@ -1,4 +1,7 @@
 {{ define "main" }}
+{{/* The .tex this page was typeset from (its own, or its book's for a chapter), for report.js. */}}
+{{ $sp := false }}{{ if .Params.source_file }}{{ $sp = . }}{{ else }}{{ range .Ancestors }}{{ if and (not $sp) .Params.source_file }}{{ $sp = . }}{{ end }}{{ end }}{{ end }}
+{{ with $sp }}<span id="report-src" hidden data-url="{{ partial "source-url.html" . }}" data-file="{{ .Params.source_file }}"></span>{{ end }}
 {{/* The generated body repeats the title as its first heading and ends
      with the PDF links; both move into the page chrome instead. */}}
 {{ $body := replaceRE `<h2 class="stotra-heading">[^<]*</h2>\s*` "" .Content 1 }}
