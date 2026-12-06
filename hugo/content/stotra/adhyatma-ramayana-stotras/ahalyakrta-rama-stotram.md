@@ -12,9 +12,9 @@
  "source": "Adhyatma Ramayanam",
  "wiki_title": "Ahalyakrta Rama Stotram",
  "weight": 30,
+ "layout": "redirect",
+ "target": "/stotra/rama/ahalyakrta-rama-stotram/",
  "iast": "Ahalyākṛta-rāmastotram",
  "form": "Stotram",
- "date": "2017-12-29",
- "layout": "redirect",
- "target": "/stotra/rama/ahalyakrta-rama-stotram/"
+ "date": "2017-12-29"
 }

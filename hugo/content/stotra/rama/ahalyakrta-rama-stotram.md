@@ -3,12 +3,17 @@
  "slug": "ahalyakrta-rama-stotram",
  "source_file": "stotras/rama/AhalyakrtaRamaStotram.tex",
  "verse_count": 23,
- "weight": 10,
- "iast": "Ahalyākṛta-rāmastotram",
- "form": "Stotram",
  "deity": [
   "Rama"
  ],
+ "composer": [
+  "Ahalya"
+ ],
+ "source": "Adhyatma Ramayanam",
+ "wiki_title": "Ahalyakrta Rama Stotram",
+ "weight": 10,
+ "iast": "Ahalyākṛta-rāmastotram",
+ "form": "Stotram",
  "date": "2014-07-10"
 }
 

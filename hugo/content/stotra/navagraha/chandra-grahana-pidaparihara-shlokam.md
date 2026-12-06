@@ -7,7 +7,7 @@
   "Chandra"
  ],
  "chandas": [
-  "Anushtup"
+  "Upajati"
  ],
  "wiki_title": "Chandra Grahana Pidaparihara Shlokam",
  "weight": 60,

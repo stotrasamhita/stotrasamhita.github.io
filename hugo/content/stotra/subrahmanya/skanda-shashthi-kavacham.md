@@ -3,6 +3,7 @@
  "slug": "skanda-shashthi-kavacham",
  "source_file": "stotras/subrahmanya/SkandaShashthiKavacham.tex",
  "verse_count": 0,
+ "iast": "Kanda Ṣaṣṭi Kavacam",
  "weight": 30,
  "form": "Stotram",
  "deity": [

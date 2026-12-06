@@ -7,7 +7,7 @@
   "Surya"
  ],
  "chandas": [
-  "Anushtup"
+  "Upajati"
  ],
  "wiki_title": "Surya Grahana Pidaparihara Shlokam",
  "weight": 160,
