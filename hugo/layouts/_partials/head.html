@@ -6,6 +6,7 @@
 <meta property="og:title" content="{{ .Title }}{{ with .Params.iast }} · {{ . }}{{ end }}">
 <meta property="og:site_name" content="{{ site.Title }}">
 <link rel="canonical" href="{{ .Permalink }}">
+{{ if .Params.noindex }}<meta name="robots" content="noindex, nofollow">{{ end }}
 <link rel="icon" href="/favicon.png">
 {{/* Applied before first paint so a stored dark choice never flashes light,
      and a stored script never flashes Devanagari: the page stays hidden

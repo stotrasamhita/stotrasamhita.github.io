@@ -412,6 +412,9 @@ def main():
              "--stotra-repo", str(args.repos_dir / "stotra-sangrahah")])
 
     write_puja_pdfs(args.repos_dir / "puja-vidhanam")
+    # the Stotra-manjari reading lists (/stotramanjari-N/) follow the books and the pages
+    run([sys.executable, str(REPO_ROOT / "scripts" / "manjari.py"),
+         "--stotra-repo", str(args.repos_dir / "stotra-sangrahah")])
     state["sync_content.py"] = self_sha
     save_state(state)
     print(f"changed: {changed_count}")

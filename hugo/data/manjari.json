@@ -1,0 +1,954 @@
+{
+ "1": {
+  "n": 1,
+  "title": "स्तोत्रमञ्जरी-१",
+  "groups": [
+   {
+    "h": "आदित्यस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/shatanama/surya-ashtottara-shatanama-stotram/",
+      "t": "सूर्याष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/navagraha/surya-kavacham/",
+      "t": "सूर्यकवचम्"
+     },
+     {
+      "url": "/stotra/navagraha/dwadasharya-surya-stuti/",
+      "t": "द्वादशार्यासूर्यस्तुतिः"
+     },
+     {
+      "url": "/stotra/navagraha/surya-mandala-stotram/",
+      "t": "सूर्यमण्डल-स्तोत्रम्"
+     },
+     {
+      "url": "/stotra/navagraha/surya-sahasranama-stotram/",
+      "t": "सूर्यसहस्रनामस्तोत्रम्"
+     }
+    ]
+   },
+   {
+    "h": "शिवस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/shiva/shiva-manasapuja/",
+      "t": "शिवमानसपूजा"
+     },
+     {
+      "url": "/stotra/shiva/shiva-pratah-smarana-stotram/",
+      "t": "शिवप्रातःस्मरणस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shatanama/shiva-ashtottara-shatanama-stotram/",
+      "t": "शिवाष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shiva/umamaheshwara-stotram/",
+      "t": "उमामहेश्वरस्तोत्रम्"
+     }
+    ]
+   },
+   {
+    "h": "शक्तिस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/shakti/minakshi-pancharatnam/",
+      "t": "मीनाक्षीपञ्चरत्नम्"
+     },
+     {
+      "url": "/stotra/shatanama/gauri-ashtottara-shatanama-stotram/",
+      "t": "गौर्यष्टोत्तरशतनामस्तोत्रम्"
+     }
+    ]
+   },
+   {
+    "h": "सुब्रह्मण्यस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/shatanama/subrahmanya-ashtottara-shatanama-stotram/",
+      "t": "सुब्रह्मण्याष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/subrahmanya/subrahmanya-bhujangam/",
+      "t": "सुब्रह्मण्यभुजङ्गम्"
+     }
+    ]
+   },
+   {
+    "h": "रामस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/rama/gayatri-ramayanam/",
+      "t": "गायत्री-रामायणम्"
+     },
+     {
+      "url": "/stotra/shatanama/rama-ashtottara-shatanama-stotram/",
+      "t": "रामाष्टोत्तरशतनामस्तोत्रम्"
+     }
+    ]
+   },
+   {
+    "h": "हनुमत्-स्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/shatanama/anjaneya-ashtottara-shatanama-stotram/",
+      "t": "आञ्जनेयाष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/hanuman/hanumat-pancharatnam/",
+      "t": "हनुमत्-पञ्चरत्नम्"
+     }
+    ]
+   },
+   {
+    "h": "गुरुस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/shiva/dakshinamurtyashtakam/",
+      "t": "दक्षिणामूर्त्यष्टकम्"
+     },
+     {
+      "url": "/stotra/shatanama/shankaracharya-ashtottara-shatanama-stotram/",
+      "t": "शङ्कराचार्याष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shiva/totakashtakam/",
+      "t": "तोटकाष्टकम्"
+     }
+    ]
+   },
+   {
+    "h": "देवीस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/shakti/kamakshi-mahatmyam/",
+      "t": "कामाक्षी-माहात्म्यम्"
+     },
+     {
+      "url": "/stotra/shakti/shitalashtakam/",
+      "t": "शीतलाष्टकम्"
+     },
+     {
+      "url": "/stotra/shatanama/durga-ashtottara-shatanama-stotram/",
+      "t": "दुर्गाष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shatanama/lakshmi-ashtottara-shatanama-stotram/",
+      "t": "लक्ष्म्यष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shatanama/saraswati-ashtottara-shatanama-stotram/",
+      "t": "सरस्वत्यष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shakti/mahishasuramardini-stotram/",
+      "t": "महिषासुरमर्दिनि-स्तोत्रम्"
+     }
+    ]
+   },
+   {
+    "h": "वेङ्कटेशस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/venkatesha/venkatesha-suprabhatam/",
+      "t": "वेङ्कटेश सुप्रभातम्"
+     },
+     {
+      "url": "/stotra/venkatesha/venkatesha-stotram/",
+      "t": "वेङ्कटेश-स्तोत्रम्"
+     },
+     {
+      "url": "/stotra/venkatesha/venkatesha-prapatti/",
+      "t": "वेङ्कटेश प्रपत्तिः"
+     },
+     {
+      "url": "/stotra/venkatesha/venkatesha-mangalashasanam/",
+      "t": "वेङ्कटेश मङ्गलाशासनम्"
+     },
+     {
+      "url": "/stotra/shatanama/venkatesha-ashtottara-shatanama-stotram/",
+      "t": "वेङ्कटेशाष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/venkatesha/venkatesha-ashtakam/",
+      "t": "वेङ्कटेश-अष्टकम्"
+     }
+    ]
+   },
+   {
+    "h": "नवग्रहस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/navagraha/navagraha-stotram/",
+      "t": "नवग्रहस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/navagraha/navagraha-pidahara-stotram/",
+      "t": "नवग्रहपीडाहरस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/navagraha/shanaishchara-ashtakam(-dasharatha)/",
+      "t": "दशरथकृत शनैश्चराष्टकम्"
+     }
+    ]
+   }
+  ],
+  "order": [
+   "/stotra/shatanama/surya-ashtottara-shatanama-stotram/",
+   "/stotra/navagraha/surya-kavacham/",
+   "/stotra/navagraha/dwadasharya-surya-stuti/",
+   "/stotra/navagraha/surya-mandala-stotram/",
+   "/stotra/navagraha/surya-sahasranama-stotram/",
+   "/stotra/shiva/shiva-manasapuja/",
+   "/stotra/shiva/shiva-pratah-smarana-stotram/",
+   "/stotra/shatanama/shiva-ashtottara-shatanama-stotram/",
+   "/stotra/shiva/umamaheshwara-stotram/",
+   "/stotra/shakti/minakshi-pancharatnam/",
+   "/stotra/shatanama/gauri-ashtottara-shatanama-stotram/",
+   "/stotra/shatanama/subrahmanya-ashtottara-shatanama-stotram/",
+   "/stotra/subrahmanya/subrahmanya-bhujangam/",
+   "/stotra/rama/gayatri-ramayanam/",
+   "/stotra/shatanama/rama-ashtottara-shatanama-stotram/",
+   "/stotra/shatanama/anjaneya-ashtottara-shatanama-stotram/",
+   "/stotra/hanuman/hanumat-pancharatnam/",
+   "/stotra/shiva/dakshinamurtyashtakam/",
+   "/stotra/shatanama/shankaracharya-ashtottara-shatanama-stotram/",
+   "/stotra/shiva/totakashtakam/",
+   "/stotra/shakti/kamakshi-mahatmyam/",
+   "/stotra/shakti/shitalashtakam/",
+   "/stotra/shatanama/durga-ashtottara-shatanama-stotram/",
+   "/stotra/shatanama/lakshmi-ashtottara-shatanama-stotram/",
+   "/stotra/shatanama/saraswati-ashtottara-shatanama-stotram/",
+   "/stotra/shakti/mahishasuramardini-stotram/",
+   "/stotra/venkatesha/venkatesha-suprabhatam/",
+   "/stotra/venkatesha/venkatesha-stotram/",
+   "/stotra/venkatesha/venkatesha-prapatti/",
+   "/stotra/venkatesha/venkatesha-mangalashasanam/",
+   "/stotra/shatanama/venkatesha-ashtottara-shatanama-stotram/",
+   "/stotra/venkatesha/venkatesha-ashtakam/",
+   "/stotra/navagraha/navagraha-stotram/",
+   "/stotra/navagraha/navagraha-pidahara-stotram/",
+   "/stotra/navagraha/shanaishchara-ashtakam(-dasharatha)/"
+  ]
+ },
+ "2": {
+  "n": 2,
+  "title": "स्तोत्रमञ्जरी-२",
+  "groups": [
+   {
+    "h": "आदित्यस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/shatanama/surya-ashtottara-shatanama-stotram/",
+      "t": "सूर्याष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/navagraha/surya-kavacham/",
+      "t": "सूर्यकवचम्"
+     },
+     {
+      "url": "/stotra/navagraha/dwadasharya-surya-stuti/",
+      "t": "द्वादशार्यासूर्यस्तुतिः"
+     },
+     {
+      "url": "/stotra/navagraha/surya-mandala-stotram/",
+      "t": "सूर्यमण्डल-स्तोत्रम्"
+     },
+     {
+      "url": "/stotra/navagraha/surya-sahasranama-stotram/",
+      "t": "सूर्यसहस्रनामस्तोत्रम्"
+     }
+    ]
+   },
+   {
+    "h": "शिवस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/shiva/shiva-manasapuja/",
+      "t": "शिवमानसपूजा"
+     },
+     {
+      "url": "/stotra/shiva/shiva-pratah-smarana-stotram/",
+      "t": "शिवप्रातःस्मरणस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shatanama/ardhanarishvara-ashtottara-shatanama-stotram/",
+      "t": "अर्धनारीश्वराष्टोत्तरशतनामस्तोत्रम्"
+     }
+    ]
+   },
+   {
+    "h": "शक्तिस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/shakti/minakshi-pancharatnam/",
+      "t": "मीनाक्षीपञ्चरत्नम्"
+     },
+     {
+      "url": "/stotra/shatanama/annapurna-ashtottara-shatanama-stotram/",
+      "t": "अन्नपूर्णाष्टोत्तरशतनामस्तोत्रम्"
+     }
+    ]
+   },
+   {
+    "h": "सुब्रह्मण्यस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/shatanama/subrahmanya-ashtottara-shatanama-stotram/",
+      "t": "सुब्रह्मण्याष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/subrahmanya/subrahmanya-bhujangam/",
+      "t": "सुब्रह्मण्यभुजङ्गम्"
+     }
+    ]
+   },
+   {
+    "h": "रामस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/rama/rama-bhujangaprayata-stotram/",
+      "t": "रामभुजङ्गप्रयातस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shatanama/rama-ashtottara-shatanama-stotram/",
+      "t": "रामाष्टोत्तरशतनामस्तोत्रम्"
+     }
+    ]
+   },
+   {
+    "h": "हनुमत्-स्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/shatanama/anjaneya-ashtottara-shatanama-stotram/",
+      "t": "आञ्जनेयाष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/hanuman/hanumat-pancharatnam/",
+      "t": "हनुमत्-पञ्चरत्नम्"
+     }
+    ]
+   },
+   {
+    "h": "गुरुस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/shiva/dakshinamurti-stotram/",
+      "t": "दक्षिणामूर्तिस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shatanama/shankaracharya-ashtottara-shatanama-stotram/",
+      "t": "शङ्कराचार्याष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shiva/totakashtakam/",
+      "t": "तोटकाष्टकम्"
+     }
+    ]
+   },
+   {
+    "h": "देवीस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/shakti/kamakshi-mahatmyam/",
+      "t": "कामाक्षी-माहात्म्यम्"
+     },
+     {
+      "url": "/stotra/shakti/shitalashtakam/",
+      "t": "शीतलाष्टकम्"
+     },
+     {
+      "url": "/stotra/shatanama/durga-ashtottara-shatanama-stotram/",
+      "t": "दुर्गाष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shatanama/lakshmi-ashtottara-shatanama-stotram/",
+      "t": "लक्ष्म्यष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shatanama/sita-ashtottara-shatanama-stotram/",
+      "t": "सीताष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shatanama/saraswati-ashtottara-shatanama-stotram/",
+      "t": "सरस्वत्यष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shakti/mahishasuramardini-stotram/",
+      "t": "महिषासुरमर्दिनि-स्तोत्रम्"
+     }
+    ]
+   },
+   {
+    "h": "वेङ्कटेशस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/venkatesha/venkatesha-suprabhatam/",
+      "t": "वेङ्कटेश सुप्रभातम्"
+     },
+     {
+      "url": "/stotra/venkatesha/venkatesha-stotram/",
+      "t": "वेङ्कटेश-स्तोत्रम्"
+     },
+     {
+      "url": "/stotra/venkatesha/venkatesha-prapatti/",
+      "t": "वेङ्कटेश प्रपत्तिः"
+     },
+     {
+      "url": "/stotra/venkatesha/venkatesha-mangalashasanam/",
+      "t": "वेङ्कटेश मङ्गलाशासनम्"
+     },
+     {
+      "url": "/stotra/shatanama/venkatesha-ashtottara-shatanama-stotram/",
+      "t": "वेङ्कटेशाष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/vishnu/lakshmi-nrisimha-karunarasa-stotram/",
+      "t": "लक्ष्मी-नृसिंह-करुणारस-स्तोत्रम्"
+     }
+    ]
+   },
+   {
+    "h": "नवग्रहस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/navagraha/navagraha-stotram/",
+      "t": "नवग्रहस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/navagraha/navagraha-pidahara-stotram/",
+      "t": "नवग्रहपीडाहरस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/navagraha/shanaishchara-ashtakam(-dasharatha)/",
+      "t": "दशरथकृत शनैश्चराष्टकम्"
+     }
+    ]
+   }
+  ],
+  "order": [
+   "/stotra/shatanama/surya-ashtottara-shatanama-stotram/",
+   "/stotra/navagraha/surya-kavacham/",
+   "/stotra/navagraha/dwadasharya-surya-stuti/",
+   "/stotra/navagraha/surya-mandala-stotram/",
+   "/stotra/navagraha/surya-sahasranama-stotram/",
+   "/stotra/shiva/shiva-manasapuja/",
+   "/stotra/shiva/shiva-pratah-smarana-stotram/",
+   "/stotra/shatanama/ardhanarishvara-ashtottara-shatanama-stotram/",
+   "/stotra/shakti/minakshi-pancharatnam/",
+   "/stotra/shatanama/annapurna-ashtottara-shatanama-stotram/",
+   "/stotra/shatanama/subrahmanya-ashtottara-shatanama-stotram/",
+   "/stotra/subrahmanya/subrahmanya-bhujangam/",
+   "/stotra/rama/rama-bhujangaprayata-stotram/",
+   "/stotra/shatanama/rama-ashtottara-shatanama-stotram/",
+   "/stotra/shatanama/anjaneya-ashtottara-shatanama-stotram/",
+   "/stotra/hanuman/hanumat-pancharatnam/",
+   "/stotra/shiva/dakshinamurti-stotram/",
+   "/stotra/shatanama/shankaracharya-ashtottara-shatanama-stotram/",
+   "/stotra/shiva/totakashtakam/",
+   "/stotra/shakti/kamakshi-mahatmyam/",
+   "/stotra/shakti/shitalashtakam/",
+   "/stotra/shatanama/durga-ashtottara-shatanama-stotram/",
+   "/stotra/shatanama/lakshmi-ashtottara-shatanama-stotram/",
+   "/stotra/shatanama/sita-ashtottara-shatanama-stotram/",
+   "/stotra/shatanama/saraswati-ashtottara-shatanama-stotram/",
+   "/stotra/shakti/mahishasuramardini-stotram/",
+   "/stotra/venkatesha/venkatesha-suprabhatam/",
+   "/stotra/venkatesha/venkatesha-stotram/",
+   "/stotra/venkatesha/venkatesha-prapatti/",
+   "/stotra/venkatesha/venkatesha-mangalashasanam/",
+   "/stotra/shatanama/venkatesha-ashtottara-shatanama-stotram/",
+   "/stotra/vishnu/lakshmi-nrisimha-karunarasa-stotram/",
+   "/stotra/navagraha/navagraha-stotram/",
+   "/stotra/navagraha/navagraha-pidahara-stotram/",
+   "/stotra/navagraha/shanaishchara-ashtakam(-dasharatha)/"
+  ]
+ },
+ "3": {
+  "n": 3,
+  "title": "स्तोत्रमञ्जरी-३",
+  "groups": [
+   {
+    "h": "आदित्यस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/shatanama/surya-ashtottara-shatanama-stotram/",
+      "t": "सूर्याष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/navagraha/surya-kavacham/",
+      "t": "सूर्यकवचम्"
+     },
+     {
+      "url": "/stotra/navagraha/dwadasharya-surya-stuti/",
+      "t": "द्वादशार्यासूर्यस्तुतिः"
+     },
+     {
+      "url": "/stotra/shakti/gayatri-stotram/",
+      "t": "गायत्रीस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/navagraha/surya-sahasranama-stotram/",
+      "t": "सूर्यसहस्रनामस्तोत्रम्"
+     }
+    ]
+   },
+   {
+    "h": "शिवस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/shiva/shiva-manasapuja/",
+      "t": "शिवमानसपूजा"
+     },
+     {
+      "url": "/stotra/shiva/shiva-pratah-smarana-stotram/",
+      "t": "शिवप्रातःस्मरणस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shatanama/shiva-ashtottara-shatanama-stotram/",
+      "t": "शिवाष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shiva/ardhanarishwara-stotram/",
+      "t": "अर्धनारीश्वर-अष्टकम्"
+     }
+    ]
+   },
+   {
+    "h": "शक्तिस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/shakti/lalita-pancharatnam/",
+      "t": "ललितापञ्चरत्नम्"
+     },
+     {
+      "url": "/stotra/shatanama/gauri-ashtottara-shatanama-stotram/",
+      "t": "गौर्यष्टोत्तरशतनामस्तोत्रम्"
+     }
+    ]
+   },
+   {
+    "h": "सुब्रह्मण्यस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/shatanama/subrahmanya-ashtottara-shatanama-stotram/",
+      "t": "सुब्रह्मण्याष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/subrahmanya/subrahmanya-bhujangam/",
+      "t": "सुब्रह्मण्यभुजङ्गम्"
+     }
+    ]
+   },
+   {
+    "h": "रामस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/rama/ahalyakrta-rama-stotram/",
+      "t": "अहल्याकृत-रामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shatanama/rama-ashtottara-shatanama-stotram/",
+      "t": "रामाष्टोत्तरशतनामस्तोत्रम्"
+     }
+    ]
+   },
+   {
+    "h": "हनुमत्-स्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/shatanama/anjaneya-ashtottara-shatanama-stotram/",
+      "t": "आञ्जनेयाष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/hanuman/hanumat-pancharatnam/",
+      "t": "हनुमत्-पञ्चरत्नम्"
+     },
+     {
+      "url": "/stotra/hanuman/apaduddharaka-dwadashamukha-hanuman-stotram/",
+      "t": "आपदुद्धारक-द्वादशमुख-हनुमान्-स्तोत्रम्"
+     }
+    ]
+   },
+   {
+    "h": "गुरुस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/shiva/dakshinamurtyashtakam/",
+      "t": "दक्षिणामूर्त्यष्टकम्"
+     },
+     {
+      "url": "/stotra/shatanama/shankaracharya-ashtottara-shatanama-stotram/",
+      "t": "शङ्कराचार्याष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shiva/totakashtakam/",
+      "t": "तोटकाष्टकम्"
+     }
+    ]
+   },
+   {
+    "h": "देवीस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/shakti/kamakshi-mahatmyam/",
+      "t": "कामाक्षी-माहात्म्यम्"
+     },
+     {
+      "url": "/stotra/shakti/shitalashtakam/",
+      "t": "शीतलाष्टकम्"
+     },
+     {
+      "url": "/stotra/shatanama/durga-ashtottara-shatanama-stotram/",
+      "t": "दुर्गाष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shatanama/lakshmi-ashtottara-shatanama-stotram/",
+      "t": "लक्ष्म्यष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shatanama/goda-ashtottara-shatanama-stotram/",
+      "t": "गोदाष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shatanama/saraswati-ashtottara-shatanama-stotram/",
+      "t": "सरस्वत्यष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shakti/mahishasuramardini-stotram/",
+      "t": "महिषासुरमर्दिनि-स्तोत्रम्"
+     }
+    ]
+   },
+   {
+    "h": "वेङ्कटेशस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/venkatesha/venkatesha-suprabhatam/",
+      "t": "वेङ्कटेश सुप्रभातम्"
+     },
+     {
+      "url": "/stotra/venkatesha/venkatesha-stotram/",
+      "t": "वेङ्कटेश-स्तोत्रम्"
+     },
+     {
+      "url": "/stotra/venkatesha/venkatesha-prapatti/",
+      "t": "वेङ्कटेश प्रपत्तिः"
+     },
+     {
+      "url": "/stotra/venkatesha/venkatesha-mangalashasanam/",
+      "t": "वेङ्कटेश मङ्गलाशासनम्"
+     },
+     {
+      "url": "/stotra/shatanama/venkatesha-ashtottara-shatanama-stotram/",
+      "t": "वेङ्कटेशाष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/venkatesha/shrinivasa-gadyam/",
+      "t": "श्रीनिवासगद्यम्"
+     }
+    ]
+   },
+   {
+    "h": "नवग्रहस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/navagraha/navagraha-stotram/",
+      "t": "नवग्रहस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/navagraha/navagraha-pidahara-stotram/",
+      "t": "नवग्रहपीडाहरस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/navagraha/shanaishchara-ashtakam(-dasharatha)/",
+      "t": "दशरथकृत शनैश्चराष्टकम्"
+     }
+    ]
+   }
+  ],
+  "order": [
+   "/stotra/shatanama/surya-ashtottara-shatanama-stotram/",
+   "/stotra/navagraha/surya-kavacham/",
+   "/stotra/navagraha/dwadasharya-surya-stuti/",
+   "/stotra/shakti/gayatri-stotram/",
+   "/stotra/navagraha/surya-sahasranama-stotram/",
+   "/stotra/shiva/shiva-manasapuja/",
+   "/stotra/shiva/shiva-pratah-smarana-stotram/",
+   "/stotra/shatanama/shiva-ashtottara-shatanama-stotram/",
+   "/stotra/shiva/ardhanarishwara-stotram/",
+   "/stotra/shakti/lalita-pancharatnam/",
+   "/stotra/shatanama/gauri-ashtottara-shatanama-stotram/",
+   "/stotra/shatanama/subrahmanya-ashtottara-shatanama-stotram/",
+   "/stotra/subrahmanya/subrahmanya-bhujangam/",
+   "/stotra/rama/ahalyakrta-rama-stotram/",
+   "/stotra/shatanama/rama-ashtottara-shatanama-stotram/",
+   "/stotra/shatanama/anjaneya-ashtottara-shatanama-stotram/",
+   "/stotra/hanuman/hanumat-pancharatnam/",
+   "/stotra/hanuman/apaduddharaka-dwadashamukha-hanuman-stotram/",
+   "/stotra/shiva/dakshinamurtyashtakam/",
+   "/stotra/shatanama/shankaracharya-ashtottara-shatanama-stotram/",
+   "/stotra/shiva/totakashtakam/",
+   "/stotra/shakti/kamakshi-mahatmyam/",
+   "/stotra/shakti/shitalashtakam/",
+   "/stotra/shatanama/durga-ashtottara-shatanama-stotram/",
+   "/stotra/shatanama/lakshmi-ashtottara-shatanama-stotram/",
+   "/stotra/shatanama/goda-ashtottara-shatanama-stotram/",
+   "/stotra/shatanama/saraswati-ashtottara-shatanama-stotram/",
+   "/stotra/shakti/mahishasuramardini-stotram/",
+   "/stotra/venkatesha/venkatesha-suprabhatam/",
+   "/stotra/venkatesha/venkatesha-stotram/",
+   "/stotra/venkatesha/venkatesha-prapatti/",
+   "/stotra/venkatesha/venkatesha-mangalashasanam/",
+   "/stotra/shatanama/venkatesha-ashtottara-shatanama-stotram/",
+   "/stotra/venkatesha/shrinivasa-gadyam/",
+   "/stotra/navagraha/navagraha-stotram/",
+   "/stotra/navagraha/navagraha-pidahara-stotram/",
+   "/stotra/navagraha/shanaishchara-ashtakam(-dasharatha)/"
+  ]
+ },
+ "4": {
+  "n": 4,
+  "title": "स्तोत्रमञ्जरी-४",
+  "groups": [
+   {
+    "h": "आदित्यस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/shatanama/surya-ashtottara-shatanama-stotram/",
+      "t": "सूर्याष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/navagraha/surya-kavacham/",
+      "t": "सूर्यकवचम्"
+     },
+     {
+      "url": "/stotra/navagraha/dwadasharya-surya-stuti/",
+      "t": "द्वादशार्यासूर्यस्तुतिः"
+     },
+     {
+      "url": "/stotra/navagraha/surya-mandala-stotram/",
+      "t": "सूर्यमण्डल-स्तोत्रम्"
+     },
+     {
+      "url": "/stotra/navagraha/surya-sahasranama-stotram/",
+      "t": "सूर्यसहस्रनामस्तोत्रम्"
+     }
+    ]
+   },
+   {
+    "h": "शिवस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/shiva/shiva-manasapuja/",
+      "t": "शिवमानसपूजा"
+     },
+     {
+      "url": "/stotra/shiva/shiva-pratah-smarana-stotram/",
+      "t": "शिवप्रातःस्मरणस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shatanama/shiva-ashtottara-shatanama-stotram/",
+      "t": "शिवाष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shiva/shivashivaa-stuti/",
+      "t": "शिवशिवास्तुतिः"
+     }
+    ]
+   },
+   {
+    "h": "शक्तिस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/shakti/minakshi-pancharatnam/",
+      "t": "मीनाक्षीपञ्चरत्नम्"
+     },
+     {
+      "url": "/stotra/shatanama/annapurna-ashtottara-shatanama-stotram/",
+      "t": "अन्नपूर्णाष्टोत्तरशतनामस्तोत्रम्"
+     }
+    ]
+   },
+   {
+    "h": "सुब्रह्मण्यस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/shatanama/subrahmanya-ashtottara-shatanama-stotram/",
+      "t": "सुब्रह्मण्याष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/subrahmanya/subrahmanya-bhujangam/",
+      "t": "सुब्रह्मण्यभुजङ्गम्"
+     }
+    ]
+   },
+   {
+    "h": "रामस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/rama/ramaraksha-stotram/",
+      "t": "रामरक्षास्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shatanama/rama-ashtottara-shatanama-stotram/",
+      "t": "रामाष्टोत्तरशतनामस्तोत्रम्"
+     }
+    ]
+   },
+   {
+    "h": "हनुमत्-स्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/shatanama/anjaneya-ashtottara-shatanama-stotram/",
+      "t": "आञ्जनेयाष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/hanuman/hanumat-pancharatnam/",
+      "t": "हनुमत्-पञ्चरत्नम्"
+     },
+     {
+      "url": "/stotra/hanuman/apaduddharaka-dwadashamukha-hanuman-stotram/",
+      "t": "आपदुद्धारक-द्वादशमुख-हनुमान्-स्तोत्रम्"
+     }
+    ]
+   },
+   {
+    "h": "गुरुस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/shiva/dakshinamurti-stotram/",
+      "t": "दक्षिणामूर्तिस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shatanama/shankaracharya-ashtottara-shatanama-stotram/",
+      "t": "शङ्कराचार्याष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shiva/totakashtakam/",
+      "t": "तोटकाष्टकम्"
+     }
+    ]
+   },
+   {
+    "h": "देवीस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/shakti/kamakshi-mahatmyam/",
+      "t": "कामाक्षी-माहात्म्यम्"
+     },
+     {
+      "url": "/stotra/shakti/shitalashtakam/",
+      "t": "शीतलाष्टकम्"
+     },
+     {
+      "url": "/stotra/shatanama/durga-ashtottara-shatanama-stotram/",
+      "t": "दुर्गाष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shatanama/lakshmi-ashtottara-shatanama-stotram/",
+      "t": "लक्ष्म्यष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shatanama/sita-ashtottara-shatanama-stotram/",
+      "t": "सीताष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shatanama/saraswati-ashtottara-shatanama-stotram/",
+      "t": "सरस्वत्यष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/shakti/mahishasuramardini-stotram/",
+      "t": "महिषासुरमर्दिनि-स्तोत्रम्"
+     }
+    ]
+   },
+   {
+    "h": "वेङ्कटेशस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/venkatesha/venkatesha-suprabhatam/",
+      "t": "वेङ्कटेश सुप्रभातम्"
+     },
+     {
+      "url": "/stotra/venkatesha/venkatesha-stotram/",
+      "t": "वेङ्कटेश-स्तोत्रम्"
+     },
+     {
+      "url": "/stotra/venkatesha/venkatesha-prapatti/",
+      "t": "वेङ्कटेश प्रपत्तिः"
+     },
+     {
+      "url": "/stotra/venkatesha/venkatesha-mangalashasanam/",
+      "t": "वेङ्कटेश मङ्गलाशासनम्"
+     },
+     {
+      "url": "/stotra/shatanama/venkatesha-ashtottara-shatanama-stotram/",
+      "t": "वेङ्कटेशाष्टोत्तरशतनामस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/venkatesha/venkatesha-karavalamba-stotram/",
+      "t": "वेङ्कटेश करावलम्बस्तोत्रम्"
+     }
+    ]
+   },
+   {
+    "h": "नवग्रहस्तोत्राणि",
+    "items": [
+     {
+      "url": "/stotra/navagraha/navagraha-stotram/",
+      "t": "नवग्रहस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/navagraha/navagraha-pidahara-stotram/",
+      "t": "नवग्रहपीडाहरस्तोत्रम्"
+     },
+     {
+      "url": "/stotra/navagraha/shanaishchara-ashtakam(-dasharatha)/",
+      "t": "दशरथकृत शनैश्चराष्टकम्"
+     }
+    ]
+   }
+  ],
+  "order": [
+   "/stotra/shatanama/surya-ashtottara-shatanama-stotram/",
+   "/stotra/navagraha/surya-kavacham/",
+   "/stotra/navagraha/dwadasharya-surya-stuti/",
+   "/stotra/navagraha/surya-mandala-stotram/",
+   "/stotra/navagraha/surya-sahasranama-stotram/",
+   "/stotra/shiva/shiva-manasapuja/",
+   "/stotra/shiva/shiva-pratah-smarana-stotram/",
+   "/stotra/shatanama/shiva-ashtottara-shatanama-stotram/",
+   "/stotra/shiva/shivashivaa-stuti/",
+   "/stotra/shakti/minakshi-pancharatnam/",
+   "/stotra/shatanama/annapurna-ashtottara-shatanama-stotram/",
+   "/stotra/shatanama/subrahmanya-ashtottara-shatanama-stotram/",
+   "/stotra/subrahmanya/subrahmanya-bhujangam/",
+   "/stotra/rama/ramaraksha-stotram/",
+   "/stotra/shatanama/rama-ashtottara-shatanama-stotram/",
+   "/stotra/shatanama/anjaneya-ashtottara-shatanama-stotram/",
+   "/stotra/hanuman/hanumat-pancharatnam/",
+   "/stotra/hanuman/apaduddharaka-dwadashamukha-hanuman-stotram/",
+   "/stotra/shiva/dakshinamurti-stotram/",
+   "/stotra/shatanama/shankaracharya-ashtottara-shatanama-stotram/",
+   "/stotra/shiva/totakashtakam/",
+   "/stotra/shakti/kamakshi-mahatmyam/",
+   "/stotra/shakti/shitalashtakam/",
+   "/stotra/shatanama/durga-ashtottara-shatanama-stotram/",
+   "/stotra/shatanama/lakshmi-ashtottara-shatanama-stotram/",
+   "/stotra/shatanama/sita-ashtottara-shatanama-stotram/",
+   "/stotra/shatanama/saraswati-ashtottara-shatanama-stotram/",
+   "/stotra/shakti/mahishasuramardini-stotram/",
+   "/stotra/venkatesha/venkatesha-suprabhatam/",
+   "/stotra/venkatesha/venkatesha-stotram/",
+   "/stotra/venkatesha/venkatesha-prapatti/",
+   "/stotra/venkatesha/venkatesha-mangalashasanam/",
+   "/stotra/shatanama/venkatesha-ashtottara-shatanama-stotram/",
+   "/stotra/venkatesha/venkatesha-karavalamba-stotram/",
+   "/stotra/navagraha/navagraha-stotram/",
+   "/stotra/navagraha/navagraha-pidahara-stotram/",
+   "/stotra/navagraha/shanaishchara-ashtakam(-dasharatha)/"
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{/* A Stotra-mañjarī volume as a reading list (unlisted; data/manjari.json from
+     scripts/manjari.py). manjari.js keeps the order for the bar on each text. */}}
+{{ $v := index hugo.Data.manjari (string .Params.volume) }}
+<header class="shead plain">
+  <div class="kicker">Stotra-mañjarī · reading order</div>
+  <h1>{{ $v.title }}</h1>
+  {{ with .Params.iast }}<div class="iast">{{ . }}</div>{{ end }}
+</header>
+<div class="manjari" id="manjari" data-vol="{{ $v.n }}" data-title="{{ $v.title }}">
+  {{ $i := 0 }}
+  {{ range $v.groups }}
+    {{ with .h }}<h2>{{ . }}</h2>{{ end }}
+    <ol class="mj-list">
+    {{ range .items }}
+      {{ $i = add $i 1 }}
+      <li value="{{ $i }}">{{ if .url }}<a href="{{ .url }}" data-t="{{ .t }}">{{ .t }}</a>{{ else }}<span class="mj-off">{{ .t }}</span>{{ end }}</li>
+    {{ end }}
+    </ol>
+  {{ end }}
+  <nav class="mj-vols" aria-label="Volumes">{{ range $k, $_ := hugo.Data.manjari }}<a href="/stotramanjari-{{ $k }}/"{{ if eq $k (string $.Params.volume) }} aria-current="page"{{ end }}>{{ .title }}</a>{{ end }}</nav>
+</div>
+{{ end }}
