@@ -2,7 +2,7 @@
  "title": "श्रीलिङ्गपुराणे उमामहेश्वरसंवादे शिवरात्रिव्रतकथा",
  "slug": "shivaratri-vrata-katha-linga-puranam",
  "source_file": "kathas/shivaratri/shivaratri-vrata-katha-linga-puranam.tex",
- "verse_count": 288,
+ "verse_count": 271,
  "weight": 260,
  "iast": "Śrīliṅgapurāṇe Umāmaheśvarasaṃvāde Śivarātrivratakathā"
 }

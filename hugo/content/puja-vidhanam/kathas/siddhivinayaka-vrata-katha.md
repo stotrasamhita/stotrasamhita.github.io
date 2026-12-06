@@ -2,7 +2,7 @@
  "title": "सिद्धिविनायक-चतुर्थी-व्रत-कथा",
  "slug": "siddhivinayaka-vrata-katha",
  "source_file": "kathas/siddhivinayaka-vrata-katha.tex",
- "verse_count": 48,
+ "verse_count": 47,
  "weight": 190,
  "iast": "Siddhivināyaka-caturthī-vrata-kathā"
 }

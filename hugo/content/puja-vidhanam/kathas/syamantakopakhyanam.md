@@ -2,7 +2,7 @@
  "title": "स्यमन्तकोपाख्यानम्",
  "slug": "syamantakopakhyanam",
  "source_file": "kathas/syamantakopakhyanam.tex",
- "verse_count": 145,
+ "verse_count": 135,
  "weight": 210,
  "iast": "Syamantakopākhyānam"
 }

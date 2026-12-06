@@ -2,7 +2,7 @@
  "title": "श्री-लक्ष्मी-नृसिंह-जयन्ती-पूजा",
  "slug": "nrisimha-jayanti-puja",
  "source_file": "pujas/nrisimha-jayanti-puja.tex",
- "verse_count": 263,
+ "verse_count": 262,
  "columns_hint": 2,
  "weight": 80,
  "iast": "Śrī-lakṣmī-nṛsiṃha-jayantī-pūjā"

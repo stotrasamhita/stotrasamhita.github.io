@@ -2,7 +2,7 @@
  "title": "शिवसहस्रनामस्तोत्रम्",
  "slug": "shiva-sahasranama-stotram",
  "source_file": "stotras/big/ShivaSahasranamaStotram.tex",
- "verse_count": 202,
+ "verse_count": 201,
  "deity": [
   "Shiva"
  ],

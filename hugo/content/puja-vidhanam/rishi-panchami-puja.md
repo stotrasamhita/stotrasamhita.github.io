@@ -2,7 +2,7 @@
  "title": "श्री-ऋषिपञ्चमी-व्रतम्",
  "slug": "rishi-panchami-puja",
  "source_file": "pujas/rishi-panchami-puja.tex",
- "verse_count": 180,
+ "verse_count": 179,
  "columns_hint": 2,
  "weight": 390,
  "iast": "Śrī-ṛṣipañcamī-vratam"

@@ -2,7 +2,7 @@
  "title": "श्री-लक्ष्मी–कुबेर-पूजा",
  "slug": "lakshmi-kubera-puja",
  "source_file": "pujas/lakshmi-kubera-puja.tex",
- "verse_count": 92,
+ "verse_count": 91,
  "columns_hint": 2,
  "weight": 180,
  "iast": "Śrī-lakṣmī–kubera-pūjā"

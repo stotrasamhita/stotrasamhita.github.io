@@ -2,7 +2,7 @@
  "title": "श्री-कृष्णजन्माष्टमी-पूजा",
  "slug": "janmashtami-puja",
  "source_file": "pujas/janmashtami-puja.tex",
- "verse_count": 418,
+ "verse_count": 415,
  "columns_hint": 2,
  "weight": 130,
  "iast": "Śrī-kṛṣṇajanmāṣṭamī-pūjā"

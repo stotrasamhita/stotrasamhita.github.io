@@ -3,8 +3,7 @@
  "slug": "ganga-kalpokta-puja",
  "source_file": "pujas/ganga-kalpokta-puja.tex",
  "verse_count": 46,
- "source": "श्रीगङ्गाकल्पोक्तपूजाविधिः, ed. Mittur Srinivasa Bhatta (Brahmashri Mittur Purohita",
- "when a new well or borewell first gives water. Rows marked for review": "review/ganga/.",
+ "source": "श्रीगङ्गाकल्पोक्तपूजाविधिः, ed. Mittur Srinivasa Bhatta (Brahmashri Mittur Purohita Timmayya Bhatta Samprathishthana, Idkidu, 2015), pp. 1-40; from the family's handwritten paddhati. The pūjā done on return from Kāśī-yātrā (kāśī-samārādhana), on Gaṅgāṣṭamī, or when a new well or borewell first gives water.",
  "weight": 340,
  "iast": "Śrī-gaṅgā-kalpokta-pūjā"
 }

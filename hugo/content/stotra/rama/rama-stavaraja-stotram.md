@@ -2,7 +2,7 @@
  "title": "रामस्तवराजस्तोत्रम्",
  "slug": "rama-stavaraja-stotram",
  "source_file": "stotras/rama/RamaStavarajaStotram.tex",
- "verse_count": 99,
+ "verse_count": 98,
  "deity": [
   "Rama"
  ],

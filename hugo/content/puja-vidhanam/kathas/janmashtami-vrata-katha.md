@@ -2,7 +2,7 @@
  "title": "जन्माष्टमी-व्रत-कथा",
  "slug": "janmashtami-vrata-katha",
  "source_file": "kathas/janmashtami/janmashtami-vrata-katha.tex",
- "verse_count": 213,
+ "verse_count": 210,
  "weight": 160,
  "iast": "Janmāṣṭamī-vrata-kathā"
 }

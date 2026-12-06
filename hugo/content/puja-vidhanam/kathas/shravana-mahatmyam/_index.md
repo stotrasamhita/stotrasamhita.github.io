@@ -2,7 +2,7 @@
  "title": "श्रावणमासमाहात्म्यम्",
  "slug": "shravana-mahatmyam",
  "source_file": "pujas/shravana-mahatmyam.tex",
- "verse_count": 1374,
+ "verse_count": 1372,
  "bookCollapseSection": true,
  "weight": 290,
  "aliases": [

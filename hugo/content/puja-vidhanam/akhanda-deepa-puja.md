@@ -2,7 +2,7 @@
  "title": "श्री-अखण्डदीप-पूजा-कल्पः",
  "slug": "akhanda-deepa-puja",
  "source_file": "pujas/akhanda-deepa-puja.tex",
- "verse_count": 55,
+ "verse_count": 54,
  "columns_hint": 2,
  "weight": 320,
  "iast": "Śrī-akhaṇḍadīpa-pūjā-kalpaḥ"

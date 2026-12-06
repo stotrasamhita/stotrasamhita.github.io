@@ -2,7 +2,7 @@
  "title": "नृसिंह-जयन्ती-व्रत-कथा",
  "slug": "nrisimha-jayanti-vrata-katha",
  "source_file": "kathas/nrisimha-jayanti/nrisimha-jayanti-vrata-katha.tex",
- "verse_count": 86,
+ "verse_count": 85,
  "weight": 130,
  "iast": "Nṛsiṃha-jayantī-vrata-kathā"
 }

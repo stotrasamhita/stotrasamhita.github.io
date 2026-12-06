@@ -1,5 +1,5 @@
 {
- "title": "Surya Grahana Pidaparihara Shlokam",
+ "title": "सूर्यग्रहण-पीडापरिहारश्लोकः",
  "slug": "surya-grahana-pidaparihara-shlokam",
  "source_file": "stotras/navagraha/SuryaGrahanaPidapariharaShlokam.tex",
  "verse_count": 1,
@@ -11,6 +11,7 @@
  ],
  "wiki_title": "Surya Grahana Pidaparihara Shlokam",
  "weight": 160,
+ "iast": "Sūryagrahaṇa-pīḍāparihāraślokaḥ",
  "form": "Stotram",
  "date": "2014-07-10"
 }

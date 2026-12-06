@@ -2,7 +2,7 @@
  "title": "देवैः कृतं राम-स्तोत्रम्",
  "slug": "devaih-krta-rama-stotram",
  "source_file": "stotras/rama/DevaihKrtaRamaStotram.tex",
- "verse_count": 21,
+ "verse_count": 20,
  "weight": 40,
  "iast": "Devaiḥ Kṛtaṃ Rāma-stotram",
  "form": "Stotram",

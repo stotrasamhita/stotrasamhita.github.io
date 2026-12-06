@@ -1,5 +1,5 @@
 {
- "title": "Chandra Grahana Pidaparihara Shlokam",
+ "title": "चन्द्रग्रहण-पीडापरिहारश्लोकः",
  "slug": "chandra-grahana-pidaparihara-shlokam",
  "source_file": "stotras/navagraha/ChandraGrahanaPidapariharaShlokam.tex",
  "verse_count": 1,
@@ -11,6 +11,7 @@
  ],
  "wiki_title": "Chandra Grahana Pidaparihara Shlokam",
  "weight": 60,
+ "iast": "Candragrahaṇa-pīḍāparihāraślokaḥ",
  "form": "Stotram",
  "date": "2014-07-10"
 }

@@ -2,7 +2,7 @@
  "title": "श्री-सिद्धिविनायक-पूजा",
  "slug": "siddhivinayaka-puja",
  "source_file": "pujas/siddhivinayaka-puja.tex",
- "verse_count": 562,
+ "verse_count": 551,
  "columns_hint": 2,
  "weight": 140,
  "iast": "Śrī-siddhivināyaka-pūjā"

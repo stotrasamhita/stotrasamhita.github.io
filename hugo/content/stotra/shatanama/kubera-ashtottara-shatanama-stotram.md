@@ -10,10 +10,7 @@
   "Anushtup"
  ],
  "stotra_type": "Shatanama Stotram",
- "source": "pp. 16-17 of (transliterated from the Tamil script, 2026-11-09)",
- "Title": "தன ஆகர்ஷண குபேர யந்திர பூஜையும் மந்திரமும்",
- "Author": "S. Seshadri, B.Sc. (ஸ்ரீமத் தாண்டவன் ஆஸ்ரம ஜோதிஷ வித்வான்), 24 Subramaniapuram,",
- "Scan": "https://archive.org/details/kdlk_sri-dhana-akarshana-kubera-pooja-sri-seshadri-unknown-tamil",
+ "source": "S. Seshadri, Dhana-ākarṣaṇa Kubera yantra pūjaiyum mantiramum (Srirangam, 1994, 3rd ed.), pp. 16-17; transliterated from the Tamil script, 2026-11-09",
  "weight": 180,
  "iast": "Kuberāṣṭottaraśatanāmastotram",
  "form": "Śatanāma",

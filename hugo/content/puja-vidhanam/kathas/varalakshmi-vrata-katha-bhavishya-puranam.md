@@ -2,7 +2,7 @@
  "title": "वरलक्ष्मी-व्रत-कथा [भविष्योत्तरपुराणम्]",
  "slug": "varalakshmi-vrata-katha-bhavishya-puranam",
  "source_file": "kathas/varalakshmi-vratam/varalakshmi-vrata-katha-bhavishya-puranam.tex",
- "verse_count": 34,
+ "verse_count": 31,
  "weight": 150,
  "iast": "Varalakṣmī-vrata-kathā [bhaviṣyottarapurāṇam]"
 }

@@ -2,7 +2,7 @@
  "title": "श्री-वरमहालक्ष्मी-पूजा",
  "slug": "varamahalakshmi-puja",
  "source_file": "pujas/varamahalakshmi-puja.tex",
- "verse_count": 176,
+ "verse_count": 173,
  "columns_hint": 2,
  "weight": 110,
  "iast": "Śrī-varamahālakṣmī-pūjā"

@@ -2,7 +2,7 @@
  "title": "सरस्वतीस्तोत्रं बृहस्पतिविरचितम्",
  "slug": "saraswati-stotram(-brihaspati)",
  "source_file": "stotras/saraswati/SaraswatiStotram(Brihaspati).tex",
- "verse_count": 11,
+ "verse_count": 10,
  "deity": [
   "Saraswati"
  ],

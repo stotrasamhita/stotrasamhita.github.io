@@ -2,7 +2,7 @@
  "title": "सङ्कष्ट-चतुर्थी-व्रत-कथा",
  "slug": "sankashta-chaturthi-vrata-katha",
  "source_file": "kathas/sankashta-chaturthi-vrata-katha.tex",
- "verse_count": 54,
+ "verse_count": 52,
  "weight": 40,
  "iast": "Saṅkaṣṭa-caturthī-vrata-kathā"
 }
