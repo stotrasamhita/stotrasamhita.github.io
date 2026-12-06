@@ -1,6 +1,6 @@
 {
  "title": "इतरनामावलयः",
- "iast": "Other nāmāvalīs",
+ "iast": "Itaranāmāvalayaḥ",
  "weight": 40,
  "description": "Shorter nāmāvalīs."
 }

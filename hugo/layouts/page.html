@@ -50,7 +50,7 @@
     {{ with $groups }}
       {{ $g := index . 0 }}
       {{ $rel := slice }}
-      {{ range (site.GetPage "/stotra").RegularPagesRecursive.ByWeight }}{{ if and (ne . $) (lt (len $rel) 6) (in (partialCached "groups.html" . .Path) $g) }}{{ $rel = $rel | append . }}{{ end }}{{ end }}
+      {{ range (where (site.GetPage "/stotra").RegularPagesRecursive "Layout" "ne" "redirect").ByWeight }}{{ if and (ne . $) (lt (len $rel) 6) (in (partialCached "groups.html" . .Path) $g) }}{{ $rel = $rel | append . }}{{ end }}{{ end }}
       {{ with $rel }}<div class="box rel"><h4>More to {{ $g }}</h4>{{ range . }}<a href="{{ .RelPermalink }}">{{ partial "cover.html" (dict "p" . "w" 88 "square" true "glyph" true) }}<div><div class="t">{{ partial "title.html" .Title }}</div>{{ with .Params.iast }}<div class="r">{{ . }}</div>{{ end }}</div></a>{{ end }}<a class="more" href="/stotra/?deity={{ $g }}">All {{ $g }} stotras →</a></div>{{ end }}
     {{ end }}
   </aside>

@@ -1,6 +1,6 @@
 {
  "title": "सहस्रनामावलयः",
- "iast": "1000 names",
+ "iast": "Sahasranāmāvalayaḥ",
  "weight": 30,
  "description": "Sahasra nāmāvalīs: a thousand names each."
 }

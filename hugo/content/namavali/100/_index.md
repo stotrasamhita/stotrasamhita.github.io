@@ -1,6 +1,6 @@
 {
  "title": "अष्टोत्तरशतनामावलयः",
- "iast": "108 names",
+ "iast": "Aṣṭottaraśatanāmāvalayaḥ",
  "weight": 10,
  "description": "Aṣṭottaraśata nāmāvalīs: 108 names each."
 }

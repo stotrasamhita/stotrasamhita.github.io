@@ -2,7 +2,7 @@
 {{ $s := "" }}
 {{ if and .section .unit }}
   {{ with site.GetPage (printf "/%s" .section) }}
-    {{ $n := cond (eq $.unit "kāṇḍas") (len .Sections) (len .RegularPagesRecursive) }}
+    {{ $n := cond (eq $.unit "kāṇḍas") (len .Sections) (len (where .RegularPagesRecursive "Layout" "ne" "redirect")) }}
     {{ $s = printf "%d %s" $n $.unit }}
   {{ end }}
 {{ else }}{{ $s = .note }}{{ end }}

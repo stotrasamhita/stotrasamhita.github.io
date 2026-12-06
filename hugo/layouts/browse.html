@@ -1,5 +1,7 @@
 {{ define "main" }}
-{{ $all := .RegularPagesRecursive.ByTitle }}
+{{/* A pointer page (layout redirect: a stotra kept in two categories) is listed only in its own category. */}}
+{{ $all := where .RegularPagesRecursive "Layout" "ne" "redirect" }}
+{{ $all = sort ($all | union (where .RegularPages "Layout" "eq" "redirect")) "Title" }}
 <div class="browse" id="browse">
   <aside class="rail" id="rail" aria-label="Filters"></aside>
   <div>

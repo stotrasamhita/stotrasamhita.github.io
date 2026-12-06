@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{ $H := hugo.Data.home }}
-{{ $stotras := (site.GetPage "/stotra").RegularPagesRecursive }}
+{{ $stotras := where (site.GetPage "/stotra").RegularPagesRecursive "Layout" "ne" "redirect" }}
 {{ $by := dict }}{{ range $stotras }}{{ $by = merge $by (dict .File.ContentBaseName .) }}{{ end }}
 
 {{ with index $by $H.lead.slug }}

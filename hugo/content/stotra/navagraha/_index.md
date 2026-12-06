@@ -1,6 +1,6 @@
 {
  "title": "नवग्रहाः",
- "iast": "Navagraha",
+ "iast": "Navagrahāḥ",
  "weight": 100,
  "description": "Stotras to Sūrya and the nine planets."
 }

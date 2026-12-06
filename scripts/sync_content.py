@@ -147,12 +147,34 @@ def build_hugo(ir_to_hugo, ir_dir, out_dir, extra_args=()):
     run([sys.executable, str(ir_to_hugo), str(ir_dir), "--out", str(out_dir), *extra_args])
 
 
+# A stotra kept in two categories of stotra-sangrahah (the editor, 2026-12-06):
+# the second copy stays listed in its category, but its page sends the reader
+# to the first (layout redirect), so the site has one page and search one hit.
+POINTERS = {
+    "adhyatma-ramayana-stotras/ahalyakrta-rama-stotram": "/stotra/rama/ahalyakrta-rama-stotram/",
+}
+
+
+def apply_pointers(content_dir):
+    for rel, target in POINTERS.items():
+        md = content_dir / (rel + ".md")
+        if not md.exists():
+            print(f"NOTE: pointer source {rel} not found", file=sys.stderr)
+            continue
+        text = md.read_text(encoding="utf-8")
+        end = text.index("\n}\n") + 2
+        fm = json.loads(text[:end])
+        fm.update({"layout": "redirect", "target": target})
+        md.write_text(json.dumps(fm, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def sync_stotra_sangrahah(repo_dir, scripts_dir, tmp_dir):
     tex_files = sorted((repo_dir / "stotras").glob("*/*.tex"))
     ir_dir, hugo_dir = tmp_dir / "ir-stotras", tmp_dir / "hugo-stotras"
     build_ir(scripts_dir / "tex_to_ir.py", tex_files, ir_dir, cwd=repo_dir)
     build_hugo(scripts_dir / "ir_to_hugo.py", ir_dir, hugo_dir)
     sync_category_dir(hugo_dir, HUGO_CONTENT / "stotra")
+    apply_pointers(HUGO_CONTENT / "stotra")
 
 
 def sync_namavali_manjari(repo_dir, scripts_dir, tmp_dir):
