@@ -16,9 +16,8 @@
 
   var btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'report-btn'; btn.hidden = true;
-  btn.innerHTML = '<span aria-hidden="true">✎</span> शोधनं सूचय';
-  btn.setAttribute('aria-label', 'Report a correction on GitHub');
-  btn.setAttribute('data-notr', '');   // stays in Devanagari
+  btn.innerHTML = '<span aria-hidden="true">✎</span> Suggest a correction';
+  btn.setAttribute('aria-label', 'Suggest a correction on GitHub');
   document.body.appendChild(btn);
 
   var split = function (s) { return s.split(/\s+/).filter(Boolean); };
