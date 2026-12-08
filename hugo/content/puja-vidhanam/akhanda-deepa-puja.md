@@ -19,7 +19,7 @@
 <div class="verse-block-wrapper" id="akhanda-deepa-puja-b0008"><div class="verse-block verse-justify"><div class="line">पूजान्ते च प्रतिदिनं दीपं दद्याद्द्विजन्मने।</div><div class="line" style="position:relative;">हैमं वा राजतं वाऽपि कांस्यं वाऽपि सदक्षिणम्॥</div></div></div>
 <div class="verse-block-wrapper" id="akhanda-deepa-puja-b0009"><div class="verse-block verse-justify"><div class="line">भोजयेच्च द्विजं भक्त्या मासमेवं समाचरेत्।</div><div class="line" style="position:relative;">अशक्तावपि मासान्ते सह वा भोजयेद्द्विजान्॥</div></div></div>
 <div class="verse-block-wrapper" id="akhanda-deepa-puja-b0010"><div class="verse-block verse-justify"><div class="line">विप्रानुज्ञां पुरा लब्ध्वा सम्पूज्य च गणाधिपम्।</div><div class="line" style="position:relative;">कुर्यात् सङ्कल्पमथ च वृद्धिश्राद्धं समाचरेत्॥</div></div></div>
-<div class="verse-block-wrapper" id="akhanda-deepa-puja-b0011"><div class="verse-block verse-justify"><div class="line">पुण्याहं वाचयेत्तत्र दीपमारोपयेत्ततः।</div><div class="line" style="position:relative;">कलशं शङ्खमभ्यर्च्य पीठपूजां विधाय च॥</div></div></div>
+<div class="verse-block-wrapper" id="akhanda-deepa-puja-b0011"><div class="verse-block verse-justify"><div class="line">पुण्याहं वाचयेत्तत्र दीपमारोपयेत् ततः।</div><div class="line" style="position:relative;">कलशं शङ्खमभ्यर्च्य पीठपूजां विधाय च॥</div></div></div>
 <div class="verse-block-wrapper" id="akhanda-deepa-puja-b0012"><div class="verse-block verse-justify"><div class="line" style="position:relative;">भक्त्या समर्चयेद्विप्रो ज्योतिष्येव जनार्दनम्।</div></div></div>
 <h3 class="subheading">पूर्वाङ्ग-विघ्नेश्वर-पूजा</h3>
 <p class="prose">(आचम्य)</p>

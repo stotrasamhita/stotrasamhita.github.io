@@ -36,10 +36,10 @@
 <div class="verse-block-wrapper" id="mahatmyam-varaha-puranam-b0027"><div class="verse-block verse-justify"><div class="line">गीतार्थश्रवणासक्तो महापापयुतोऽपि वा।</div><div class="line" style="position:relative;">वैकुण्ठं समवाप्नोति विष्णुना सह मोदते॥१८॥</div></div></div>
 <div class="verse-block-wrapper" id="mahatmyam-varaha-puranam-b0028"><div class="verse-block verse-justify"><div class="line">गीतार्थं ध्यायते नित्यं कृत्वा कर्माणि भूरिशः।</div><div class="line" style="position:relative;">जीवन्मुक्तः स विज्ञेयो देहान्ते परमं पदम्॥१९॥</div></div></div>
 <div class="verse-block-wrapper" id="mahatmyam-varaha-puranam-b0029"><div class="verse-block verse-justify"><div class="line">गीतामाश्रित्य बहवो भूभुजो जनकादयः।</div><div class="line" style="position:relative;">निर्धूतकल्मषा लोके गीतायाताः परं पदम्॥२०॥</div></div></div>
-<div class="verse-block-wrapper" id="mahatmyam-varaha-puranam-b0030"><div class="verse-block verse-justify"><div class="line">गीतायाः पठनं कृत्वा माहात्म्यं नैव यः पठेत्।</div><div class="line" style="position:relative;">वृथा पाठो भवेत्तस्य श्रम एव ह्युदाहृतः॥२१॥</div></div></div>
+<div class="verse-block-wrapper" id="mahatmyam-varaha-puranam-b0030"><div class="verse-block verse-justify"><div class="line">गीतायाः पठनं कृत्वा माहात्म्यं नैव यः पठेत्।</div><div class="line" style="position:relative;">वृथा पाठो भवेत् तस्य श्रम एव ह्युदाहृतः॥२१॥</div></div></div>
 <div class="verse-block-wrapper" id="mahatmyam-varaha-puranam-b0031"><div class="verse-block verse-justify"><div class="line">एतन्माहात्म्यसंयुक्तं गीताभ्यासं करोति यः।</div><div class="line" style="position:relative;">स तत् फलमवाप्नोति दुर्लभां गतिमाप्नुयात्॥२२॥</div></div></div>
 <p class="uvacha">सूत उवाच</p>
-<div class="verse-block-wrapper" id="mahatmyam-varaha-puranam-b0033"><div class="verse-block verse-justify"><div class="line">माहात्म्यमेतद्गीताया मया प्रोक्तं सनातनम्।</div><div class="line" style="position:relative;">गीतान्ते च पठेद्यस्तु यदुक्तं तत्फलं लभेत्॥२३॥</div></div></div>
+<div class="verse-block-wrapper" id="mahatmyam-varaha-puranam-b0033"><div class="verse-block verse-justify"><div class="line">माहात्म्यमेतद्गीताया मया प्रोक्तं सनातनम्।</div><div class="line" style="position:relative;">गीतान्ते च पठेद् यस्तु यदुक्तं तत्फलं लभेत्॥२३॥</div></div></div>
 <p class="pushpika">॥इति श्रीवाराहपुराणे श्रीगीतामाहात्म्यं सम्पूर्णम्॥</p>
 <div class="decoration">❀</div>
 <h3 class="subheading">मङ्गलश्लोकाः</h3>
