@@ -283,6 +283,28 @@
     box.innerHTML = verse(v) + where(v) + '<p class="ga-hint">' + (s ? 'Seen ' + s[2] + ' times; ' + (s[1] <= Date.now() ? 'due now' : 'next on ' + new Date(s[1]).toLocaleDateString()) : 'Not yet asked') + '</p>';
   }
 
+  // installable (static/gita/abhyasa/manifest.webmanifest, sw.js): works offline once opened
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/gita/abhyasa/sw.js', { scope: '/gita/abhyasa/' }).catch(function () {});
+    // this page's own bundles (fingerprinted names) and fonts, so the first visit already works offline
+    if (window.caches) navigator.serviceWorker.ready.then(function () {
+      var urls = Array.prototype.map.call(document.querySelectorAll('link[rel=stylesheet][href], script[src]'), function (el) { return el.href || el.src; })
+        .filter(function (u) { return u.indexOf(location.origin) === 0 || u.indexOf('https://fonts.googleapis.com/') === 0; });
+      if (window.SS_SANSCRIPT) urls.push(window.SS_SANSCRIPT);
+      caches.open('gita-abhyasa-v1').then(function (c) { urls.forEach(function (u) { c.match(u).then(function (hit) { if (!hit) c.add(u).catch(function () {}); }); }); });
+    });
+  }
+  var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (standalone && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function (ev) { ev.preventDefault(); deferred = ev; $('ga-install').hidden = false; });
+  $('ga-install').addEventListener('click', function () {
+    if (!deferred) return;
+    deferred.prompt(); deferred.userChoice.finally(function () { deferred = null; $('ga-install').hidden = true; });
+  });
+  window.addEventListener('appinstalled', function () { $('ga-install').hidden = true; });
+  if (!standalone && /iPad|iPhone|iPod/.test(navigator.userAgent)) $('ga-ios').hidden = false;
+
   // progress to and from a file (to carry it to another device)
   function exportProgress() {
     var blob = new Blob([JSON.stringify({ app: 'gita-abhyasa', saved: new Date().toISOString(), p: store.p })], { type: 'application/json' });

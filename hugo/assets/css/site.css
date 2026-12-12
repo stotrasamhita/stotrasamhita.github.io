@@ -529,3 +529,8 @@ body.has-mj-bar { padding-bottom: 56px; }
   .ga-card { padding: 16px; } .ga-cue { font-size: 20px; } .ga-verse { font-size: 17px; }
   .ga-btns kbd { display: none; } .ga-btns button { flex: 1; }
 }
+/* the abhyāsa installed as an app: no site navigation, only the script and theme pickers */
+@media (display-mode: standalone) {
+  body:has(#ga) .mast .nav, body:has(#ga) .mast .searchbox { display: none; }
+  body:has(#ga) footer { display: none; }
+}

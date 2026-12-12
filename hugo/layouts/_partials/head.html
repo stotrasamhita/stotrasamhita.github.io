@@ -7,8 +7,17 @@
 <meta property="og:site_name" content="{{ site.Title }}">
 <link rel="canonical" href="{{ .Permalink }}">
 {{ if .Params.noindex }}<meta name="robots" content="noindex, nofollow">{{ end }}
-<link rel="icon" href="/favicon.png">
-{{/* Applied before first paint so a stored dark choice never flashes light,
+{{ if eq .Layout "abhyasa" }}{{/* installable as its own app (static/gita/abhyasa/) */}}
+<link rel="manifest" href="/gita/abhyasa/manifest.webmanifest">
+<link rel="icon" href="/gita/abhyasa/favicon.png">
+<link rel="apple-touch-icon" href="/gita/abhyasa/apple-touch-icon.png">
+<meta name="theme-color" content="#4B1D52">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="गीताभ्यासः">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+{{ else }}<link rel="icon" href="/favicon.png">
+{{ end }}{{/* Applied before first paint so a stored dark choice never flashes light,
      and a stored script never flashes Devanagari: the page stays hidden
      (at most 3s, see site.css) while Sanscript loads and script-switcher.js
      transliterates it. The script's web fonts are loaded only when chosen. */}}
