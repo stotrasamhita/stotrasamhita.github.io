@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Writes hugo/static/data/gita-verses.json for the Gītā abhyāsa page (/gita/abhyasa/,
+layouts/abhyasa.html, assets/js/gita-abhyasa.js): every verse of the Gītā with its
+chapter, number, speaker and four pādas, read from the chapter pages the sync wrote
+(hugo/content/gita/gita/chapter-NN.md).
+
+    scripts/gita_verses.py
+
+An anuṣṭubh half-verse is one line on the page; it is cut into its two pādas after the
+eighth syllable (at the word break when the syllable ends a word, otherwise inside
+the word, marked with a hyphen: वाक्य-|मुवाच).
+"""
+import json
+import re
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SRC = REPO_ROOT / "hugo" / "content" / "gita" / "gita"
+OUT = REPO_ROOT / "hugo" / "static" / "data" / "gita-verses.json"
+
+CONS = "क-हक़-य़"
+VOWEL = "अ-औॠॡ"
+SIGN = "ा-ौॢॣ"           # vowel signs
+VIRAMA = "्"
+TAIL = "ऀ-ः"                        # candrabindu, anusvāra, visarga
+SPEAKERS = ["धृतराष्ट्र उवाच", "सञ्जय उवाच", "अर्जुन उवाच", "श्रीभगवानुवाच"]
+NUM = re.compile(r"\s*॥\s*([०-९]+)\s*॥\s*$")
+
+
+def syllable_ends(s):
+    """Index just after each syllable's vowel (and its anusvāra / visarga)."""
+    ends, i, n = [], 0, len(s)
+    while i < n:
+        ch = s[i]
+        if re.match("[" + VOWEL + "]", ch):
+            i += 1
+        elif re.match("[" + CONS + "]", ch):
+            i += 1
+            if i < n and s[i] == "़":
+                i += 1
+            if i < n and s[i] == VIRAMA:          # part of a cluster, no vowel of its own
+                i += 1
+                continue
+            if i < n and re.match("[" + SIGN + "]", s[i]):
+                i += 1
+        else:
+            i += 1
+            continue
+        while i < n and re.match("[" + TAIL + "]", s[i]):
+            i += 1
+        ends.append(i)
+    return ends
+
+
+def halves(line):
+    """An anuṣṭubh half-verse line -> its two pādas."""
+    ends = syllable_ends(line)
+    if len(ends) < 14:
+        return [line]
+    cut = ends[7]
+    rest = line[cut:]
+    m = re.match("((?:[" + CONS + "]" + VIRAMA + ")*)\\s+", rest)   # a final consonant, then the word break
+    if m:
+        return [line[:cut + len(m.group(1))].strip(), rest[m.end():].strip()]
+    if line[cut:cut + 1] == " ":
+        return [line[:cut].strip(), rest.strip()]
+    # the pāda ends inside a word: the next pāda takes the consonants that open its syllable
+    return [line[:cut] + "-", "-" + rest]
+
+
+def chapter(path):
+    text = path.read_text(encoding="utf-8")
+    fm = json.loads(text[: text.index("\n}\n") + 2])
+    name = fm["title"].split("—")[-1].strip()
+    verses, speaker = [], None
+    for m in re.finditer(r'<p class="uvacha">(.*?)</p>|<div class="verse-block-wrapper"(?: id="([^"]*)")?[^>]*>(.*?)(?=<div class="verse-block-wrapper"|<p |$)',
+                         text, re.S):
+        if m.group(1) is not None:
+            u = re.sub("<[^>]+>", "", m.group(1)).strip()
+            speaker = SPEAKERS.index(u) if u in SPEAKERS else speaker
+            continue
+        lines = [re.sub("<[^>]+>", "", l).strip() for l in re.findall(r'<div class="line[^"]*"[^>]*>(.*?)</div>', m.group(3))]
+        lines = [l for l in lines if l]
+        if not lines:
+            continue
+        nm = NUM.search(lines[-1])
+        if not nm:
+            continue                               # not a numbered verse
+        lines[-1] = lines[-1][:nm.start()].rstrip()
+        num = int("".join(str("०१२३४५६७८९".index(d)) for d in nm.group(1)))
+        if len(lines) >= 4:
+            padas = lines
+        else:
+            padas = [p for l in lines for p in halves(l)]
+        padas = [p.rstrip("।").strip() for p in padas]
+        if verses and verses[-1]["v"] == num:      # a verse printed in two blocks
+            verses[-1]["p"] += padas
+            continue
+        verses.append({"v": num, "s": speaker, "p": padas, "id": m.group(2) or ""})
+    return name, verses
+
+
+def main():
+    chapters = []
+    for path in sorted(SRC.glob("chapter-*.md")):
+        name, verses = chapter(path)
+        chapters.append({"n": int(path.stem.split("-")[1]), "name": name, "url": "/gita/gita/%s/" % path.stem, "verses": verses})
+    data = {"speakers": [s.replace(" उवाच", "").replace("नुवाच", "न्") for s in SPEAKERS], "chapters": chapters}
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    total = sum(len(c["verses"]) for c in chapters)
+    print("gita-verses.json: %d chapters, %d verses" % (len(chapters), total))
+
+
+if __name__ == "__main__":
+    main()

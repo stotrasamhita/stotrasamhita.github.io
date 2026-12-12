@@ -1,0 +1,31 @@
+{{ define "main" }}
+{{/* गीताभ्यासः: practice for reciting the Gītā by heart (assets/js/gita-abhyasa.js, data from
+     scripts/gita_verses.py). Progress stays in this browser. Unlisted: reached by its address. */}}
+<header class="shead plain">
+  <div class="kicker">श्रीमद्भगवद्गीता · Practice</div>
+  <h1>{{ .Title }}</h1>
+  <p class="ga-lede">Recall any verse: continue from its opening, place it in its chapter, name its speaker, go on to the next. Verses you find hard come back sooner.</p>
+</header>
+<div class="ga" id="ga" data-src="{{ "data/gita-verses.json" | relURL }}">
+  <section id="ga-setup" class="ga-setup">
+    <h2>Chapters</h2>
+    <div class="ga-chaps" id="ga-chaps"></div>
+    <h2>Questions</h2>
+    <div class="ga-types" id="ga-types"></div>
+    <div class="ga-row">
+      <label>Questions <select id="ga-count"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option><option value="0">no end</option></select></label>
+      <label>New verses <select id="ga-order"><option value="seq">in order</option><option value="rand">at random</option></select></label>
+      <button type="button" class="ga-go" id="ga-go">Begin</button>
+      <span class="ga-status" id="ga-status"></span>
+    </div>
+    <h2>Progress <span class="ga-sum" id="ga-sum"></span></h2>
+    <div class="ga-map" id="ga-map" aria-label="Every verse, coloured by how well it is known"></div>
+    <p class="ga-legend"><span class="b0"></span> not yet <span class="b1"></span> learning <span class="b3"></span> known <span class="b5"></span> by heart · <span class="ga-due" id="ga-due"></span></p>
+    <p class="ga-tools"><button type="button" id="ga-export">Save progress to a file</button> <label class="ga-file">Load progress<input type="file" id="ga-import" accept="application/json"></label> <button type="button" id="ga-reset">Clear progress</button></p>
+  </section>
+  <section id="ga-play" class="ga-play" hidden>
+    <div class="ga-bar"><span id="ga-count-now"></span><div class="ga-meter"><span id="ga-meter"></span></div><button type="button" id="ga-stop">Finish</button></div>
+    <div class="ga-card" id="ga-card" aria-live="polite"></div>
+  </section>
+</div>
+{{ end }}

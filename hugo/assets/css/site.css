@@ -463,3 +463,70 @@ main > .crumbs { margin-bottom: -34px; }
 .mj-bar .n { text-align: right; } .mj-bar .h { color: var(--muted); font-size: 12px; }
 .mj-bar .x { border: 0; background: none; color: var(--muted); font-size: 18px; cursor: pointer; padding: 0 4px; }
 body.has-mj-bar { padding-bottom: 56px; }
+
+/* गीताभ्यासः (layouts/abhyasa.html, js/gita-abhyasa.js) */
+.ga { width: 100%; max-width: 900px; margin: 0 0 64px; }
+.ga-lede { color: var(--muted); max-width: 60ch; }
+.ga h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 28px 0 10px; font-weight: 600; }
+.ga-chaps { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px; }
+.ga-chap, .ga-type { display: flex; gap: 8px; align-items: flex-start; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); cursor: pointer; }
+.ga-chap:has(input:checked), .ga-type:has(input:checked) { border-color: var(--accent); background: var(--soft); }
+.ga-chap input, .ga-type input { accent-color: var(--accent); margin-top: 3px; }
+.ga-chap span { font-family: var(--f-deva); font-size: 14px; line-height: 1.4; }
+.ga-chap b { color: var(--gold); margin-right: 2px; }
+.ga-all { grid-column: 1 / -1; justify-self: start; padding: 4px 12px; border: 1px solid var(--line); border-radius: 99px; background: var(--chip); font-size: 13px; }
+.ga-types { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; }
+.ga-type b { display: block; font-weight: 600; }
+.ga-type small { color: var(--muted); }
+.ga-row { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-top: 18px; }
+.ga-row select { font: inherit; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); margin-left: 4px; }
+.ga-go, .ga-main { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 9px 22px; font-weight: 600; }
+:root[data-theme="dark"] .ga-go, :root[data-theme="dark"] .ga-main { color: #1E1826; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ga-go, :root:not([data-theme="light"]) .ga-main { color: #1E1826; } }
+.ga-status { color: var(--muted); }
+.ga-sum { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.ga-map { display: grid; gap: 3px; }
+.ga-mrow { display: flex; gap: 8px; align-items: center; }
+.ga-mn { width: 22px; text-align: right; font-family: var(--f-deva); font-size: 13px; color: var(--muted); flex: none; }
+.ga-cells { display: flex; flex-wrap: wrap; gap: 2px; }
+.ga-cells i, .ga-legend span { width: 9px; height: 9px; border-radius: 2px; display: inline-block; cursor: pointer; }
+.b0 { background: var(--chip); } .b1 { background: #E7B9A0; } .b3 { background: #C9A040; } .b5 { background: #3F8A55; }
+.ga-legend { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; margin-top: 10px; }
+.ga-legend span:not(.ga-due) { margin-left: 6px; cursor: default; }
+.ga-due { width: auto !important; height: auto !important; }
+.ga-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; font-size: 13px; }
+.ga-tools button, .ga-file, .ga-btns button:not(.ga-main), .ga-bar button { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.ga-file input { display: none; }
+.ga-peek { margin-top: 12px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.ga-bar { display: flex; gap: 12px; align-items: center; margin: 12px 0 14px; font-size: 13px; color: var(--muted); }
+.ga-meter { flex: 1; height: 4px; background: var(--chip); border-radius: 2px; overflow: hidden; }
+.ga-meter span { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+.ga-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 22px 24px 24px; min-height: 260px; }
+.ga-kind { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+.ga-q { margin: 10px 0 6px; }
+.ga-cue { font-family: var(--f-deva); font-size: 24px; line-height: 1.6; color: var(--head); padding: 8px 0; }
+.ga-big { font-size: 40px; }
+.ga-hint { color: var(--muted); font-size: 14px; margin: 6px 0; }
+.ga-verse { font-family: var(--f-deva); font-size: 20px; line-height: 1.75; margin: 6px 0; }
+.ga-l { display: block; }
+.ga-ans { background: var(--soft); box-shadow: inset 0 -2px 0 var(--soft-line); border-radius: 3px; padding: 0 2px; }
+.ga-reveal { border-top: 1px dashed var(--line); margin-top: 14px; padding-top: 10px; }
+.ga-verdict { font-weight: 600; }
+.is-ok .ga-verdict { color: #3F8A55; } .is-no .ga-verdict { color: #B4472F; }
+.ga-where { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.ga-where .ga-ref { font-family: var(--f-deva); color: var(--gold); font-weight: 600; }
+.ga-where a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.ga-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.ga-btns kbd { font: 11px var(--f-ui); opacity: .7; margin-left: 6px; border: 1px solid currentColor; border-radius: 3px; padding: 0 3px; }
+.ga-choices { display: grid; gap: 6px; margin-top: 12px; }
+.ga-ch { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.ga-who { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.ga-choices button { text-align: left; border: 1px solid var(--line); background: var(--paper); border-radius: 8px; padding: 7px 10px; font-family: var(--f-deva); font-size: 14px; }
+.ga-choices button b { color: var(--gold); }
+.ga-choices button:not(:disabled):hover { border-color: var(--accent); }
+.ga-choices button.ok { border-color: #3F8A55; background: rgba(63,138,85,.14); }
+.ga-choices button.no { border-color: #B4472F; background: rgba(180,71,47,.14); }
+@media (max-width: 600px) {
+  .ga-card { padding: 16px; } .ga-cue { font-size: 20px; } .ga-verse { font-size: 17px; }
+  .ga-btns kbd { display: none; } .ga-btns button { flex: 1; }
+}
