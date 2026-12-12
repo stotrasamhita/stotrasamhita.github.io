@@ -103,13 +103,17 @@ def sync_category_dir(fresh_root, content_dir, next_weight_start=10):
               f"(title/description need manual curation): {', '.join(new_categories)}", file=sys.stderr)
 
 
+KEEP_IN_FLAT_DIR = {"_index.md", "abhyasa.md"}
+
+
 def sync_flat_dir(fresh_root, content_dir):
     """Replaces content_dir's entire tree with fresh_root's, except the
-    section-root _index.md (hand-authored, sits outside anything
-    ir_to_hugo.py generates so it's simply never copied over)."""
+    hand-authored files that sit outside anything ir_to_hugo.py generates:
+    the section-root _index.md, and gita's practice page abhyasa.md
+    (/gita/abhyasa/), which a sync once deleted."""
     content_dir.mkdir(parents=True, exist_ok=True)
     for entry in content_dir.iterdir():
-        if entry.name == "_index.md":
+        if entry.name in KEEP_IN_FLAT_DIR:
             continue
         if entry.is_dir():
             shutil.rmtree(entry)
