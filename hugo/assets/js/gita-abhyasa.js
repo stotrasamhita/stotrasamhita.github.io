@@ -1,8 +1,8 @@
 /* गीताभ्यासः: practice for reciting the Gītā by heart (layouts/abhyasa.html).
    Verses come from /data/gita-verses.json (scripts/gita_verses.py): chapter, number,
    speaker, pādas. Each verse has a place in a Leitner scheme kept in this browser
-   (localStorage gita-abhyasa): a new verse is first shown whole, then asked again
-   within the session; a verse recalled well comes back after 1, 3, 7, 16, 35, 90
+   (localStorage gita-abhyasa): a verse not yet met is asked straight away; a verse
+   recalled well comes back after 1, 3, 7, 16, 35, 90
    days, one recalled badly comes back at once. Questions are in Devanagari; the
    site's script picker turns them into the reader's script (script-switcher.js
    watches for new text). */
@@ -13,7 +13,6 @@
   var TYPES = [
     ['cont', 'Continue the verse', 'from its first pāda'],
     ['chap', 'Which chapter', 'from any one pāda'],
-    ['who', 'Who speaks', 'Kṛṣṇa, Arjuna, Sañjaya or Dhṛtarāṣṭra'],
     ['next', 'The next verse', 'from the whole verse before it'],
     ['gap', 'The missing pāda', 'one pāda left out'],
     ['num', 'From its number', '२.४७ → the verse'],
@@ -151,8 +150,8 @@
     if (S.cfg.count && S.n >= S.cfg.count) return summary();
     var v = choose();
     S.recent.push(v.k); if (S.recent.length > Math.min(6, S.scope.length - 1)) S.recent.shift();
-    if (!st(v)) { S.introduced++; return learn(v); }
-    var types = S.cfg.types.filter(function (t) { return usable(t, v); });
+    if (!st(v)) S.introduced++;
+    var types = S.cfg.types.filter(function (t) { return TYPES.some(function (x) { return x[0] === t; }); }).filter(function (t) { return usable(t, v); });
     var t = types[Math.floor(Math.random() * types.length)] || 'cont';
     S.n++;
     ask(t, v);
@@ -160,7 +159,6 @@
   function usable(t, v) {
     if (t === 'next') return !!all[v.i + 1];
     if (t === 'gap') return v.p.length > 2;
-    if (t === 'who') return v.s !== null && v.s !== undefined;
     return true;
   }
   function counter() {
@@ -194,11 +192,6 @@
     var top = $('ga-play').getBoundingClientRect().top;
     if (top < 0 || top > innerHeight / 2) window.scrollBy(0, top - 90);
   }
-  function learn(v) {
-    shell('A new verse', '<p class="ga-hint">Read it aloud, slowly, two or three times. It will be asked again in a few minutes.</p>' + verse(v) + where(v),
-      '<div class="ga-btns"><button type="button" class="ga-main" data-k="learnt">I have read it <kbd>↵</kbd></button></div>');
-    act(function (k) { if (k === 'learnt') { store.p[v.k] = [0, Date.now() + 2 * 60e3, 0, 0]; save(); next(); } });
-  }
   function ask(t, v) {
     var name = TYPES.filter(function (x) { return x[0] === t; })[0][1];
     var p = v.p, n = p.length;
@@ -212,16 +205,6 @@
         var right = +el.dataset.c === v.c;
         mark(el, right, '[data-c="' + v.c + '"]');
         result(v, right, verse(v, { ans: [j] }));
-      });
-    }
-    if (t === 'who') {
-      shell(name, verse({ p: p.slice(0, Math.min(2, n)), v: '…' }).replace(/ ॥…॥/, ' …'),
-        '<div class="ga-choices ga-who">' + D.speakers.map(function (s, i) { return '<button type="button" data-s="' + i + '">' + esc(s) + ' उवाच</button>'; }).join('') + '</div>');
-      return act(function (k, el) {
-        if (!el || el.dataset.s === undefined) return;
-        var right = +el.dataset.s === v.s;
-        mark(el, right, '[data-s="' + v.s + '"]');
-        result(v, right, verse(v));
       });
     }
     var cue, ans, show = verse(v), shownV = v;
@@ -297,7 +280,7 @@
   function peek(v) {
     var s = st(v), box = $('ga-peek');
     if (!box) { box = document.createElement('div'); box.id = 'ga-peek'; box.className = 'ga-peek'; $('ga-map').after(box); }
-    box.innerHTML = verse(v) + where(v) + '<p class="ga-hint">' + (s ? 'Seen ' + s[2] + ' times; ' + (s[1] <= Date.now() ? 'due now' : 'next on ' + new Date(s[1]).toLocaleDateString()) : 'Not yet learnt') + '</p>';
+    box.innerHTML = verse(v) + where(v) + '<p class="ga-hint">' + (s ? 'Seen ' + s[2] + ' times; ' + (s[1] <= Date.now() ? 'due now' : 'next on ' + new Date(s[1]).toLocaleDateString()) : 'Not yet asked') + '</p>';
   }
 
   // progress to and from a file (to carry it to another device)

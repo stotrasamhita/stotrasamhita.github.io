@@ -520,7 +520,6 @@ body.has-mj-bar { padding-bottom: 56px; }
 .ga-btns kbd { font: 11px var(--f-ui); opacity: .7; margin-left: 6px; border: 1px solid currentColor; border-radius: 3px; padding: 0 3px; }
 .ga-choices { display: grid; gap: 6px; margin-top: 12px; }
 .ga-ch { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-.ga-who { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
 .ga-choices button { text-align: left; border: 1px solid var(--line); background: var(--paper); border-radius: 8px; padding: 7px 10px; font-family: var(--f-deva); font-size: 14px; }
 .ga-choices button b { color: var(--gold); }
 .ga-choices button:not(:disabled):hover { border-color: var(--accent); }
