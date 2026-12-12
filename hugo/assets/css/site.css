@@ -478,6 +478,17 @@ body.has-mj-bar { padding-bottom: 56px; }
 .ga-types { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; }
 .ga-type b { display: block; font-weight: 600; }
 .ga-type small { color: var(--muted); }
+.ga-ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ga-type .ga-ic { color: var(--gold); margin-top: 1px; }
+.ga-type:has(input:checked) .ga-ic { color: var(--accent); }
+.ga-sub { font-size: 15px; margin: 18px 0 2px; }
+.ga-kind .ga-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 7px; }
+.ga-pick { grid-template-columns: 1fr; max-width: 560px; }
+.ga-pick button { font-size: 18px; padding: 8px 12px; }
+.ga-pick kbd { font: 11px var(--f-ui); color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; margin-right: 8px; vertical-align: 2px; }
+.ga-slip { margin-top: 10px; padding: 8px 12px; border-left: 3px solid #B4472F; background: rgba(180,71,47,.06); border-radius: 0 8px 8px 0; }
+.ga-slip .ga-verse { font-size: 17px; }
+.ga-slip .ga-ref { font-family: var(--f-deva); color: var(--gold); font-weight: 600; }
 .ga-row { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-top: 18px; }
 .ga-row select { font: inherit; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); margin-left: 4px; }
 .ga-go, .ga-main { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 9px 22px; font-weight: 600; }
