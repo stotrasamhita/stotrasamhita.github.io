@@ -87,7 +87,6 @@
     $('ga-go').addEventListener('click', function () { start(false); });
     $('ga-drill').addEventListener('click', function () { start(true); });
     if (cfg.mix === false) $('ga-mix').checked = false;
-    if (cfg.typed) $('ga-typed').checked = true;
     if (cfg.lnum) $('ga-lnum').value = cfg.lnum;
     $('ga-learn').addEventListener('click', startLearn);
     $('ga-probs').addEventListener('click', function (ev) {
@@ -108,7 +107,7 @@
   }
   function readCfg() {
     var pick = function (id) { return Array.prototype.filter.call($(id).querySelectorAll('input'), function (b) { return b.checked; }).map(function (b) { return b.value; }); };
-    store.cfg = { chaps: pick('ga-chaps').map(Number), types: pick('ga-types').concat(pick('ga-tough')), count: +$('ga-count').value, order: $('ga-order').value, mix: $('ga-mix').checked, typed: $('ga-typed').checked, lnum: +$('ga-lnum').value };
+    store.cfg = { chaps: pick('ga-chaps').map(Number), types: pick('ga-types').concat(pick('ga-tough')), count: +$('ga-count').value, order: $('ga-order').value, mix: $('ga-mix').checked, typed: !!(store.cfg && store.cfg.typed), lnum: +$('ga-lnum').value };
     save();
     return store.cfg;
   }
@@ -369,12 +368,16 @@
     if (t === 'ant') return antyakshari(v);
     // the answer, when typed: the pāda (or the opening pāda of the verse) asked for
     var want = t === 'cont' ? p[1] : t === 'gap' ? p[g] : shownV.p[0];
-    if (S.cfg.typed) return typedAsk(name, cue, want, t === 'cont' || t === 'gap' ? 'pada' : 'open', function (right, chosen) {
-      var tm = took(); timeRec(shownV, tm);
-      result(shownV, right, (right ? '' : '<p class="ga-hint">You chose “' + esc(clean(chosen || '…')) + '”.</p>') + show + clock(tm));
-    });
-    shell(name, cue, '<div class="ga-btns"><button type="button" class="ga-main" data-k="show">Show the answer <kbd>space</kbd></button></div>');
+    var typed = function () {
+      typedAsk(name, cue, want, t === 'cont' || t === 'gap' ? 'pada' : 'open', function (right, chosen) {
+        var tm = took(); timeRec(shownV, tm);
+        result(shownV, right, (right ? '' : '<p class="ga-hint">You chose “' + esc(clean(chosen || '…')) + '”.</p>') + show + clock(tm));
+      }, aloud);
+    };
+    function aloud() {
+    shell(name, cue, '<div class="ga-btns"><button type="button" class="ga-main" data-k="show">Show the answer <kbd>space</kbd></button>' + SWITCH_TYPE + '</div>');
     act(function (k) {
+      if (k === 'type') { setTyped(true); return typed(); }
       if (k !== 'show') return;
       var tm = took(); timeRec(shownV, tm);
       $('ga-card').querySelector('.ga-btns').outerHTML = '<div class="ga-reveal">' + show + where(shownV) + clock(tm) + '</div>'
@@ -389,7 +392,13 @@
         next();
       });
     });
+    }
+    (S.cfg.typed ? typed : aloud)();
   }
+  // answering by typing or aloud: switched on the card, remembered for the next questions
+  var SWITCH_TYPE = '<button type="button" class="ga-switch" data-k="type" title="Answer by typing, with suggestions (t)">⌨ Type it</button>';
+  var SWITCH_ALOUD = '<button type="button" class="ga-switch" data-k="aloud" title="Say the answer, then reveal it">🗣 Say it instead</button>';
+  function setTyped(on) { S.cfg.typed = on; if (store.cfg) store.cfg.typed = on; save(); }
   function range(a, b) { var r = []; for (var i = a; i < b; i++) r.push(i); return r; }
   function mark(el, right, sel) {
     $('ga-card').querySelectorAll('.ga-choices button').forEach(function (b) { b.disabled = true; });
@@ -577,11 +586,11 @@
     return pool(kind).filter(function (x) { return x.l.indexOf(l) === 0; })
       .sort(function (a, b) { return inScope(a) - inScope(b) || a.v.i - b.v.i; }).slice(0, 6);
   }
-  function typedAsk(name, cue, want, kind, done) {
+  function typedAsk(name, cue, want, kind, done, alt) {
     shell(name, cue, '<div class="ga-type-in"><input type="text" id="ga-in" autocomplete="off" autocapitalize="off" spellcheck="false" lang="sa"'
-      + ' placeholder="' + (kind === 'open' ? 'Type the opening of the verse' : 'Type the pāda') + ', in any script or spelling">'
+      + ' placeholder="' + (kind === 'open' ? 'Type the verse’s opening' : 'Type the pāda') + ' (any script)">'
       + '<div class="ga-sugg" id="ga-sugg"></div></div>'
-      + '<div class="ga-btns"><button type="button" data-k="dunno">I don’t know</button></div>');
+      + '<div class="ga-btns"><button type="button" data-k="dunno">I don’t know</button>' + (alt ? SWITCH_ALOUD : '') + '</div>');
     var inp = $('ga-in'), list = [], fin = false;
     inp.focus({ preventScroll: true });
     function draw() {
@@ -599,6 +608,7 @@
     inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && list.length) { ev.preventDefault(); pick(list[0]); } });
     act(function (k, el) {
       if (k === 'dunno') return pick(null);
+      if (k === 'aloud' && alt && !fin) { setTyped(false); return alt(); }
       if (el && el.dataset.s !== undefined) pick(list[+el.dataset.s]);
     });
   }
@@ -630,13 +640,17 @@
       $('ga-card').querySelector('[data-k="next"]').focus({ preventScroll: true });
       act(function (k) { if (k === 'next') next(); });
     };
-    if (S.cfg.typed) return typedAsk('ant', cue, function (x) { return firstLetter(x.t) === c; }, 'open', function (right, chosen) {
-      var tm = took(), w = chosen && OPENS.filter(function (x) { return x.t === chosen; })[0];
-      after(right, (w ? '<p class="ga-hint">“' + esc(clean(chosen)) + '” opens <span class="ga-ref">' + ref(w.v) + '</span>.</p>' : '') + answers() + clock(tm));
-    });
+    var typed = function () {
+      typedAsk('ant', cue, function (x) { return firstLetter(x.t) === c; }, 'open', function (right, chosen) {
+        var tm = took(), w = chosen && OPENS.filter(function (x) { return x.t === chosen; })[0];
+        after(right, (w ? '<p class="ga-hint">“' + esc(clean(chosen)) + '” opens <span class="ga-ref">' + ref(w.v) + '</span>.</p>' : '') + answers() + clock(tm));
+      }, aloud);
+    };
     // said aloud: the reader says whether one came
-    shell('ant', cue, '<div class="ga-btns"><button type="button" class="ga-main" data-k="show">Show verses with ' + c + ' <kbd>space</kbd></button></div>');
+    function aloud() {
+    shell('ant', cue, '<div class="ga-btns"><button type="button" class="ga-main" data-k="show">Show verses with ' + c + ' <kbd>space</kbd></button>' + SWITCH_TYPE + '</div>');
     act(function (k) {
+      if (k === 'type') { setTyped(true); return typed(); }
       if (k !== 'show') return;
       var tm = took();
       $('ga-card').querySelector('.ga-btns').outerHTML = answers() + clock(tm)
@@ -644,6 +658,8 @@
       $('ga-card').querySelector('[data-q="2"]').focus({ preventScroll: true });
       act(function (k, el) { if (el && el.dataset.q !== undefined) { if (+el.dataset.q) S.ok++; next(); } });
     });
+    }
+    (S.cfg.typed ? typed : aloud)();
   }
 
   // ---------- learn: new verses, with the words fading ----------
@@ -754,6 +770,7 @@
     if (!S || !handler || ev.target.matches('input, select, textarea') || ev.metaKey || ev.ctrlKey || ev.altKey) return;
     var card = $('ga-card'), b = null;
     if (ev.key === ' ' || ev.key === 'Enter') b = card.querySelector('.ga-btns .ga-main');
+    else if (ev.key === 't') b = card.querySelector('[data-k="type"]');
     else if (/^[1-4]$/.test(ev.key)) b = card.querySelector('[data-q="' + (ev.key - 1) + '"], .ga-pick button:not(:disabled)[data-o="' + (ev.key - 1) + '"]' + (ev.key === '2' ? ', [data-k="peek"]:not(:disabled)' : ''));
     if (b) { ev.preventDefault(); b.click(); }
   });
