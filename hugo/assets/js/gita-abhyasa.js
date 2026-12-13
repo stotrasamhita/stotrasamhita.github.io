@@ -307,11 +307,23 @@
   }
   function marks() { document.querySelectorAll('.ga-say').forEach(function (b) { b.classList.toggle('on', !!AU && !AU.paused && b.dataset.say === AUK); }); }
   function say(k) {
-    if (!AU) { AU = new Audio(); ['play', 'pause', 'ended'].forEach(function (e) { AU.addEventListener(e, marks); }); }
+    if (!AU) {
+      AU = new Audio(); AU.preload = 'auto';
+      ['play', 'pause', 'ended'].forEach(function (e) { AU.addEventListener(e, marks); });
+      AU.addEventListener('error', function () { if (AUK) fail(AUK, null); });
+    }
     if (AUK === k && !AU.paused) { AU.pause(); return; }
-    AUK = k; AU.src = ready[k] || aurl(byKey[k]); AU.currentTime = 0;
-    var pr = AU.play(); if (pr && pr.catch) pr.catch(function () {});
+    AUK = k; AU.src = ready[k] || aurl(byKey[k]);
+    var pr = AU.play(); if (pr && pr.catch) pr.catch(function (e) { fail(k, e); });
     warm(byKey[k]);
+  }
+  // when the browser will not play: the blob once more as the file itself, then say why on the button
+  function fail(k, e) {
+    if (e && e.name === 'AbortError') return;          // another verse was started
+    if (AU.src.indexOf('blob:') === 0) { delete ready[k]; AU.src = aurl(byKey[k]); var pr = AU.play(); if (pr && pr.catch) pr.catch(function (e2) { fail(k, e2); }); return; }
+    var why = (e && (e.name + (e.message ? ': ' + e.message : ''))) || (AU.error ? 'media error ' + AU.error.code : 'unknown');
+    document.querySelectorAll('.ga-say[data-say="' + k + '"]').forEach(function (b) { b.classList.add('err'); b.title = 'Could not play here (' + why + ')'; });
+    var w = $('ga-card').querySelector('.ga-where'); if (w && !w.querySelector('.ga-auerr')) w.insertAdjacentHTML('beforeend', '<span class="ga-auerr"> · could not play here: ' + esc(why) + '</span>');
   }
   function hush() { if (AU && !AU.paused) AU.pause(); }
   document.addEventListener('click', function (ev) {
