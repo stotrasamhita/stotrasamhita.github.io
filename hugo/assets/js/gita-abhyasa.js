@@ -346,10 +346,39 @@
     else if (b && store.auto) say(b.dataset.say);
   }).observe($('ga-card'), { childList: true, subtree: true });
 
+  // ---------- the meaning (Mahadeva Sastri, 1901; data/gita-meaning.json), shown on asking ----------
+  var MEAN = root.dataset.mean, TR = null, trGet = null;
+  function meanBtn() { return MEAN ? '<button type="button" class="ga-auto ga-mbtn' + (store.mean ? ' on' : '') + '" title="Show the meaning in English">meaning</button>' : ''; }
+  function meaning(v) {
+    if (!MEAN || !store.mean) return '';
+    if (!TR) { loadTr(); return '<p class="ga-tr" data-tr="' + v.k + '"></p>'; }
+    var m = TR.v[v.k]; if (!m) return '<p class="ga-tr ga-tr-none">No meaning for this verse yet.</p>';
+    return '<p class="ga-tr" data-tr="' + v.k + '">' + esc(m[0]) + (m[1] ? ' <span class="ga-trg">(' + m[1].replace('-', '–') + ', rendered together)</span>' : '')
+      + (m[2] ? ' <span class="ga-trg">· draft</span>' : '') + '</p>';
+  }
+  function loadTr() {
+    if (trGet) return;
+    trGet = fetch(MEAN).then(function (r) { return r.json(); }).then(function (d) {
+      TR = d;
+      document.querySelectorAll('.ga-tr[data-tr]').forEach(function (p) { p.outerHTML = meaning(byKey[p.dataset.tr]); });
+    }).catch(function () { trGet = null; });
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.ga-mbtn'); if (!b) return;
+    ev.preventDefault(); ev.stopPropagation();
+    store.mean = !store.mean; save();
+    document.querySelectorAll('.ga-mbtn').forEach(function (x) { x.classList.toggle('on', !!store.mean); });
+    document.querySelectorAll('.ga-tr').forEach(function (p) { p.remove(); });
+    if (store.mean) document.querySelectorAll('.ga-where').forEach(function (w) {
+      var s = w.querySelector('.ga-say'), k = s ? s.dataset.say : null; if (k) w.insertAdjacentHTML('afterend', meaning(byKey[k]));
+    });
+  }, true);
+  if (MEAN && store.mean) loadTr();
+
   function where(v) {
     var sp = v.s !== null && v.s !== undefined ? D.speakers[v.s] + ' उवाच' + (v.u ? ', ' + D.speakers[v.u[1]] + ' उवाच' : '') : '';
     return '<div class="ga-where">' + sayBtn(v) + '<span class="ga-ref">' + dn(v.c) + '.' + dn(v.v) + '</span> ' + esc(v.ch.name)
-      + (sp ? ' · ' + esc(sp) : '') + ' · <a href="' + SITE + v.ch.url.replace(/^\//, '') + (v.id ? '#' + v.id : '') + '" target="_blank" rel="noopener">see it in the text</a>' + autoBtn() + '</div>';
+      + (sp ? ' · ' + esc(sp) : '') + ' · <a href="' + SITE + v.ch.url.replace(/^\//, '') + (v.id ? '#' + v.id : '') + '" target="_blank" rel="noopener">see it in the text</a>' + autoBtn() + meanBtn() + '</div>' + meaning(v);
   }
   function verse(v, opts) {     // opts.ans: indices of pādas to highlight as the answer
     opts = opts || {};

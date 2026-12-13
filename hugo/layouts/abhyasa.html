@@ -11,7 +11,7 @@
   </blockquote>
   <p class="ga-lede">Recall any verse: continue from its opening, place it in its chapter, go on to the next. Verses you find hard come back sooner.</p>
 </header>
-<div class="ga" id="ga" data-src="{{ "data/gita-verses.json" | absURL }}" data-base="{{ "gita/abhyasa/" | absURL }}" data-vani="https://stotrasamhita.github.io/gita-vani/"{{ if eq hugo.Environment "staging" }} data-staging="1"{{ end }}>
+<div class="ga" id="ga" data-src="{{ "data/gita-verses.json" | absURL }}" data-base="{{ "gita/abhyasa/" | absURL }}" data-vani="https://stotrasamhita.github.io/gita-vani/"{{ if eq hugo.Environment "staging" }} data-staging="1" data-mean="{{ "data/gita-meaning.json" | absURL }}"{{ end }}>
   <section id="ga-setup" class="ga-setup">
     <h2>Chapters</h2>
     <div class="ga-chaps" id="ga-chaps"></div>
