@@ -16,8 +16,10 @@
     ['chap', 'Which chapter', 'from any one pāda'],
     ['next', 'The next verse', 'from the whole verse before it'],
     ['gap', 'The missing pāda', 'one pāda left out'],
+    ['prev', 'The previous verse', 'from the verse after it'],
     ['num', 'From its number', '२.४७ → the verse'],
     ['last', 'From the last pāda', 'back to its beginning'],
+    ['ant', 'Antyākṣarī', 'a verse from the last syllable'],
     ['fork', 'Which pāda comes next', 'at the verse’s most confusable turn', 1],
     ['walk', 'Through the whole verse', 'choose each pāda in turn', 1]
   ];
@@ -30,7 +32,10 @@
     num: 'M10 4 8 20M16 4l-2 16M4.5 9h15.5M4 15h15.5',
     last: 'M20 5v6a3 3 0 0 1-3 3H6M9.5 10.5 6 14l3.5 3.5M4 20h7',
     fork: 'M12 21v-7M12 14V4M12 14c0-4-6-5-6-10M12 14c0-4 6-5 6-10',
-    walk: 'M3 20h5v-5h5v-5h5V5h3'
+    walk: 'M3 20h5v-5h5v-5h5V5h3',
+    prev: 'M4 16h16M4 20h11M12 12V4M8.5 7.5 12 4l3.5 3.5',
+    ant: 'M18 4H9a4 4 0 0 0 0 8h6a4 4 0 0 1 0 8H6M9 17l-3 3 3 3',
+    learn: 'M4 19V6a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2M8 8h7M8 12h4'
   };
   var icon = function (t) { return '<svg class="ga-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICON[t] + '"/></svg>'; };
   var DIG = '०१२३४५६७८९';
@@ -43,7 +48,8 @@
   try { store = JSON.parse(localStorage.getItem(KEY) || (STG && localStorage.getItem('gita-abhyasa'))) || store; store.p = store.p || {}; store.cfg = store.cfg || {}; } catch (e) {}
   // problem verses: cf {verse: {verse it was mixed up with: [times, its pāda, the other's pāda]}},
   // sl {verse: {pāda: slips}}, pb {verse: weight when it last left the list}, pc {verse: [good days, last good day]}
-  ['cf', 'sl', 'pb', 'pc'].forEach(function (k) { store[k] = store[k] || {}; });
+  // tm {verse: [last time to recall, best], in ms}
+  ['cf', 'sl', 'pb', 'pc', 'tm'].forEach(function (k) { store[k] = store[k] || {}; });
   function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
 
   var D, all = [], byKey = {};          // every verse: {c, v, s, p, id, k, ch, i}
@@ -81,6 +87,9 @@
     $('ga-go').addEventListener('click', function () { start(false); });
     $('ga-drill').addEventListener('click', function () { start(true); });
     if (cfg.mix === false) $('ga-mix').checked = false;
+    if (cfg.typed) $('ga-typed').checked = true;
+    if (cfg.lnum) $('ga-lnum').value = cfg.lnum;
+    $('ga-learn').addEventListener('click', startLearn);
     $('ga-probs').addEventListener('click', function (ev) {
       var c = ev.target.closest('[data-i]'); if (c) peek(all[+c.dataset.i]);
     });
@@ -89,7 +98,7 @@
     $('ga-import').addEventListener('change', importProgress);
     $('ga-reset').addEventListener('click', function () {
       if (!confirm('Clear the progress of every verse on this device?')) return;
-      store.p = {}; ['cf', 'sl', 'pb', 'pc'].forEach(function (k) { store[k] = {}; }); save(); map();
+      store.p = {}; ['cf', 'sl', 'pb', 'pc', 'tm'].forEach(function (k) { store[k] = {}; }); save(); map();
     });
     $('ga-map').addEventListener('click', function (ev) {
       var c = ev.target.closest('[data-i]'); if (!c) return;
@@ -99,7 +108,7 @@
   }
   function readCfg() {
     var pick = function (id) { return Array.prototype.filter.call($(id).querySelectorAll('input'), function (b) { return b.checked; }).map(function (b) { return b.value; }); };
-    store.cfg = { chaps: pick('ga-chaps').map(Number), types: pick('ga-types').concat(pick('ga-tough')), count: +$('ga-count').value, order: $('ga-order').value, mix: $('ga-mix').checked };
+    store.cfg = { chaps: pick('ga-chaps').map(Number), types: pick('ga-types').concat(pick('ga-tough')), count: +$('ga-count').value, order: $('ga-order').value, mix: $('ga-mix').checked, typed: $('ga-typed').checked, lnum: +$('ga-lnum').value };
     save();
     return store.cfg;
   }
@@ -199,7 +208,7 @@
     if (drill) return startDrill(cfg);
     if (!cfg.chaps.length || !cfg.types.length) { $('ga-status').textContent = 'Choose at least one chapter and one kind of question.'; return; }
     var scope = all.filter(function (v) { return cfg.chaps.indexOf(v.c) >= 0; });
-    S = { cfg: cfg, scope: scope, n: 0, ok: 0, recent: [], introduced: 0, cured: 0 };
+    S = { cfg: cfg, scope: scope, n: 0, ok: 0, recent: [], introduced: 0, cured: 0, times: [] };
     $('ga-setup').hidden = true; $('ga-play').hidden = false;
     next();
   }
@@ -212,7 +221,7 @@
     ps.forEach(function (v) { if (worstMix(v)) q.push({ t: 'cmp', v: v }); q.push({ t: 'walk', v: v }); });
     ps.forEach(function (v) { q.push({ t: 'gap', v: v, g: weakPada(v) }); });
     var graded = q.filter(function (x) { return x.t !== 'cmp'; }).length;
-    S = { cfg: { count: graded, types: ['walk', 'gap'], mix: false }, scope: ps, n: 0, ok: 0, recent: [], introduced: 0, cured: 0, drill: q };
+    S = { cfg: { count: graded, types: ['walk', 'gap'], mix: false }, scope: ps, n: 0, ok: 0, recent: [], introduced: 0, cured: 0, drill: q, times: [] };
     $('ga-setup').hidden = true; $('ga-play').hidden = false;
     next();
   }
@@ -270,6 +279,8 @@
   }
   function usable(t, v) {
     if (t === 'next') return !!all[v.i + 1];
+    if (t === 'prev') return !!all[v.i - 1];
+    if (t === 'ant') return !!antKey(v);
     if (t === 'gap') return v.p.length > 2;
     if (t === 'fork') return v.p.length > 1 || !!all[v.i + 1];
     return true;
@@ -288,17 +299,19 @@
   function verse(v, opts) {     // opts.ans: indices of pādas to highlight as the answer
     opts = opts || {};
     var lines = [], p = v.p;
+    // opts.word: draw each word (learn mode); the hyphens of a word broken across pādas then go
+    var txt = function (x, j) { return opts.word ? x.split(' ').map(function (w) { return opts.word(w, j); }).join(' ') : esc(x); };
     // an anuṣṭubh half-verse on one line; the long pādas of a triṣṭubh one to a line, as in the text
     var long = p.some(function (x) { return syl(x) > 9; });
     if (long) return '<div class="ga-verse ga-long">' + p.map(function (x, j) {
       var cls = (opts.ans || []).indexOf(j) >= 0 ? ' class="ga-ans"' : '';
-      return uv(v, j) + '<span class="ga-l"><span' + cls + '>' + esc(x) + '</span>' + (j === p.length - 1 ? ' ॥' + dn(v.v) + '॥' : j % 2 ? ' ।' : '') + '</span>';
+      return uv(v, j) + '<span class="ga-l"><span' + cls + '>' + txt(x, j) + '</span>' + (j === p.length - 1 ? ' ॥' + dn(v.v) + '॥' : j % 2 ? ' ।' : '') + '</span>';
     }).join('') + '</div>';
     for (var i = 0; i < p.length; i += 2) {
       lines.push(uv(v, i));
       var half = [i, i + 1].filter(function (j) { return j < p.length; }).map(function (j) {
         var cls = (opts.ans || []).indexOf(j) >= 0 ? ' class="ga-ans"' : '';
-        return '<span' + cls + '>' + esc(p[j]) + '</span>';
+        return '<span' + cls + '>' + txt(p[j], j) + '</span>';
       }).join(p[i] && /-$/.test(p[i]) ? '' : ' ');
       lines.push('<span class="ga-l">' + half.replace(/-<\/span>( ?)<span([^>]*)>-/g, '</span>$1<span$2>') + (i + 2 >= p.length ? ' ॥' + dn(v.v) + '॥' : ' ।') + '</span>');
     }
@@ -309,6 +322,7 @@
   var clean = function (s) { return s.replace(/^-|-$/g, '…'); };
   function shell(kind, prompt, body) {
     counter();
+    S.t0 = Date.now();
     $('ga-card').innerHTML = '<div class="ga-kind">' + (ICON[kind] ? icon(kind) + TYPES.filter(function (x) { return x[0] === kind; })[0][1] : kind) + '</div><div class="ga-q">' + prompt + '</div>' + (body || '');
     var f = $('ga-card').querySelector('button'); if (f) f.focus({ preventScroll: true });
     var top = $('ga-play').getBoundingClientRect().top;
@@ -347,10 +361,23 @@
       cue = verse(v) + '<p class="ga-hint">' + (w.c !== v.c ? 'The next chapter begins:' : 'And then?') + '</p>';
       show = verse(w); shownV = w;
     }
+    if (t === 'prev') {
+      var u = all[v.i - 1];
+      cue = verse(v) + '<p class="ga-hint">' + (u.c !== v.c ? 'The chapter before ends:' : 'And before it?') + '</p>';
+      show = verse(u); shownV = u;
+    }
+    if (t === 'ant') return antyakshari(v);
+    // the answer, when typed: the pāda (or the opening pāda of the verse) asked for
+    var want = t === 'cont' ? p[1] : t === 'gap' ? p[g] : shownV.p[0];
+    if (S.cfg.typed) return typedAsk(name, cue, want, t === 'cont' || t === 'gap' ? 'pada' : 'open', function (right, chosen) {
+      var tm = took(); timeRec(shownV, tm);
+      result(shownV, right, (right ? '' : '<p class="ga-hint">You chose “' + esc(clean(chosen || '…')) + '”.</p>') + show + clock(tm));
+    });
     shell(name, cue, '<div class="ga-btns"><button type="button" class="ga-main" data-k="show">Show the answer <kbd>space</kbd></button></div>');
     act(function (k) {
       if (k !== 'show') return;
-      $('ga-card').querySelector('.ga-btns').outerHTML = '<div class="ga-reveal">' + show + where(shownV) + '</div>'
+      var tm = took(); timeRec(shownV, tm);
+      $('ga-card').querySelector('.ga-btns').outerHTML = '<div class="ga-reveal">' + show + where(shownV) + clock(tm) + '</div>'
         + '<p class="ga-hint">How well did you recall it?</p><div class="ga-btns ga-grade">'
         + '<button type="button" data-q="0">Not at all <kbd>1</kbd></button><button type="button" data-q="1">With effort <kbd>2</kbd></button>'
         + '<button type="button" data-q="2" class="ga-main">Well <kbd>3</kbd></button><button type="button" data-q="3">Easily <kbd>4</kbd></button></div>';
@@ -371,6 +398,7 @@
   }
   function result(v, right, show) {
     grade(v, right ? 2 : 0); if (right) S.ok++;
+    if (show.indexOf('ga-clock') < 0) { var tm = took(); timeRec(v, tm); show += clock(tm); }
     $('ga-card').insertAdjacentHTML('beforeend', '<div class="ga-reveal ' + (right ? 'is-ok' : 'is-no') + '"><div class="ga-verdict">'
       + (right ? '✓ Right' : '✗ Not this time') + '</div>' + show + where(v) + '</div>'
       + '<div class="ga-btns"><button type="button" class="ga-main" data-k="next">Next <kbd>↵</kbd></button></div>');
@@ -481,6 +509,7 @@
   }
   function walk(v) {
     var j = 0, wrong = 0, slips = '';
+    S.w0 = Date.now();
     function step() {
       var x = jx(v, j), ch = choices(x, rivals(x));
       shell('walk', named(v, j) + sofar(v, j, false) + '<p class="ga-hint">Pāda ' + dn(j + 2) + ' of ' + dn(v.p.length) + (wrong ? ' · ' + wrong + ' slip' + (wrong > 1 ? 's' : '') : '') + '</p>', ch.html);
@@ -496,11 +525,11 @@
           return act(function (k) { if (k === 'go') step(); });
         }
         // the whole verse done: no slip is Well, one is With effort, more is Not at all
-        var q = wrong ? (wrong > 1 ? 0 : 1) : 2;
-        grade(v, q); if (q >= 2) S.ok++;
+        var q = wrong ? (wrong > 1 ? 0 : 1) : 2, tm = Date.now() - S.w0;
+        grade(v, q); if (q >= 2) S.ok++; timeRec(v, tm);
         $('ga-card').insertAdjacentHTML('beforeend', '<div class="ga-reveal ' + (wrong ? 'is-no' : 'is-ok') + '"><div class="ga-verdict">'
           + (wrong ? '✗ ' + wrong + ' slip' + (wrong > 1 ? 's' : '') + ' in this verse' : '✓ The whole verse, without a slip') + '</div>'
-          + verse(v) + where(v) + slips + '</div><div class="ga-btns"><button type="button" class="ga-main" data-k="next">Next <kbd>↵</kbd></button></div>');
+          + verse(v) + where(v) + clock(tm, 'the whole verse in') + slips + '</div><div class="ga-btns"><button type="button" class="ga-main" data-k="next">Next <kbd>↵</kbd></button></div>');
         $('ga-card').querySelector('[data-k="next"]').focus({ preventScroll: true });
         act(function (k) { if (k === 'next') next(); });
       });
@@ -508,11 +537,195 @@
     step();
   }
 
+  // ---------- time to recall ----------
+  function took() { return S && S.t0 ? Date.now() - S.t0 : 0; }
+  function secs(ms) { return ms < 60e3 ? (Math.round(ms / 100) / 10) + ' s' : Math.floor(ms / 60e3) + ' min ' + Math.round(ms % 60e3 / 1e3) + ' s'; }
+  function timeRec(v, ms) {
+    if (!ms || !v) return;
+    if (S && S.times) S.times.push(ms);
+    var t = store.tm[v.k]; store.tm[v.k] = [ms, t ? Math.min(t[1], ms) : ms]; save();
+  }
+  function clock(ms, what) { return ms ? '<p class="ga-hint ga-clock">⏱ ' + (what || 'recalled in') + ' ' + secs(ms) + '</p>' : ''; }
+
+  // ---------- typed answers, with suggestions ----------
+  // A loose spelling for matching: consonants only, retroflex = dental, aspirates and ह dropped,
+  // ś ṣ s alike, nasals and anusvāra as n; from Devanagari or from any roman typing
+  // (karmanyevadhikaraste, karmaNyevAdhikAraste, kármaṇyevā…, कर्मण्येवा… all agree).
+  var DEVL = { 'क': 'k', 'ख': 'k', 'ग': 'g', 'घ': 'g', 'ङ': 'n', 'च': 'c', 'छ': 'c', 'ज': 'j', 'झ': 'j', 'ञ': 'n',
+    'ट': 't', 'ठ': 't', 'ड': 'd', 'ढ': 'd', 'ण': 'n', 'त': 't', 'थ': 't', 'द': 'd', 'ध': 'd', 'न': 'n',
+    'प': 'p', 'फ': 'p', 'ब': 'b', 'भ': 'b', 'म': 'n', 'य': 'y', 'र': 'r', 'ल': 'l', 'ळ': 'l', 'व': 'v',
+    'श': 's', 'ष': 's', 'स': 's', 'ह': '', 'ऋ': 'r', 'ृ': 'r', 'ं': 'n', 'ँ': 'n' };
+  function loose(s) {
+    s = s.replace(/[ऀ-ॿ]/g, function (c) { return DEVL[c] !== undefined ? DEVL[c] : ''; });
+    s = s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+      .replace(/x/g, 'ks').replace(/dny|gy/g, 'jn').replace(/w/g, 'v').replace(/z/g, 's').replace(/q/g, 'k').replace(/f/g, 'p').replace(/m/g, 'n');
+    return s.replace(/[^bcdgjklnprstvy]/g, '');
+  }
+  var PADAS = null, OPENS = null;
+  function pool(kind) {
+    if (!PADAS) {
+      var seen = {}; PADAS = []; OPENS = [];
+      all.forEach(function (v) {
+        v.p.forEach(function (x, j) { if (!seen[x]) { seen[x] = 1; PADAS.push({ t: x, l: loose(x), v: v }); } if (!j) OPENS.push({ t: x, l: loose(x), v: v }); });
+      });
+    }
+    return kind === 'open' ? OPENS : PADAS;
+  }
+  function suggest(kind, q) {
+    var l = loose(q); if (l.length < 2) return [];
+    var inScope = function (x) { return S.scope.indexOf(x.v) >= 0 ? 0 : 1; };
+    return pool(kind).filter(function (x) { return x.l.indexOf(l) === 0; })
+      .sort(function (a, b) { return inScope(a) - inScope(b) || a.v.i - b.v.i; }).slice(0, 6);
+  }
+  function typedAsk(name, cue, want, kind, done) {
+    shell(name, cue, '<div class="ga-type-in"><input type="text" id="ga-in" autocomplete="off" autocapitalize="off" spellcheck="false" lang="sa"'
+      + ' placeholder="' + (kind === 'open' ? 'Type the opening of the verse' : 'Type the pāda') + ', in any script or spelling">'
+      + '<div class="ga-sugg" id="ga-sugg"></div></div>'
+      + '<div class="ga-btns"><button type="button" data-k="dunno">I don’t know</button></div>');
+    var inp = $('ga-in'), list = [], fin = false;
+    inp.focus({ preventScroll: true });
+    function draw() {
+      list = suggest(kind, inp.value);
+      $('ga-sugg').innerHTML = list.map(function (x, i) { return '<button type="button" data-s="' + i + '">' + esc(clean(x.t)) + '</button>'; }).join('')
+        || (loose(inp.value).length >= 2 ? '<p class="ga-hint">No pāda begins like that.</p>' : '');
+    }
+    function pick(x) {
+      if (fin) return; fin = true;
+      inp.disabled = true; $('ga-card').querySelector('.ga-type-in').outerHTML = '<div class="ga-cue ga-typed">' + esc(clean(x ? x.t : '…')) + '</div>';
+      var b = $('ga-card').querySelector('[data-k="dunno"]'); if (b) b.parentNode.remove();
+      done(!!x && (typeof want === 'function' ? want(x) : bare(x.t) === bare(want)), x && x.t);
+    }
+    inp.addEventListener('input', draw);
+    inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && list.length) { ev.preventDefault(); pick(list[0]); } });
+    act(function (k, el) {
+      if (k === 'dunno') return pick(null);
+      if (el && el.dataset.s !== undefined) pick(list[+el.dataset.s]);
+    });
+  }
+
+  // ---------- antyākṣarī ----------
+  // from the last consonant of a verse, a verse that begins with it (if none in the Gītā does, the one before)
+  var STARTS = null;
+  function firstLetter(x) { var m = bare(x).match(/[अ-औक-ह]/); return m ? m[0] : ''; }
+  function antKey(v) {
+    if (!STARTS) { STARTS = {}; all.forEach(function (w) { var c = firstLetter(w.p[0]); (STARTS[c] = STARTS[c] || []).push(w); }); }
+    var cs = bare(v.p[v.p.length - 1]).match(/[क-ह]/g) || [];
+    for (var i = cs.length - 1; i >= 0; i--) if (STARTS[cs[i]]) return cs[i];
+    return '';
+  }
+  function antyakshari(v) {
+    var c = antKey(v), ws = STARTS[c].filter(function (w) { return w !== v; });
+    var mine = ws.filter(function (w) { return S.scope.indexOf(w) >= 0; });
+    var cue = verse(v) + '<p class="ga-hint">Now a verse that begins with <b class="ga-ak">' + c + '</b>' + (mine.length ? '' : ' (from any chapter)') + '.</p>';
+    var shown = (mine.length ? mine : ws).slice(0, 6);
+    var answers = function (extra) {
+      return '<div class="ga-reveal"><p class="ga-hint">' + (extra || '') + 'Verses that begin with ' + c + (mine.length ? ' in the chapters chosen' : '') + ':</p>'
+        + shown.map(function (w) { return '<p class="ga-op"><span class="ga-ref">' + ref(w) + '</span> ' + esc(clean(w.p[0])) + ' …</p>'; }).join('')
+        + ((mine.length || ws.length) > 6 ? '<p class="ga-hint">and ' + ((mine.length || ws.length) - 6) + ' more</p>' : '') + '</div>';
+    };
+    var after = function (right, html) {
+      if (right) S.ok++;
+      $('ga-card').insertAdjacentHTML('beforeend', '<div class="ga-reveal ' + (right ? 'is-ok' : 'is-no') + '"><div class="ga-verdict">' + (right ? '✓ Right' : '✗ Not this time') + '</div>' + html + '</div>'
+        + '<div class="ga-btns"><button type="button" class="ga-main" data-k="next">Next <kbd>↵</kbd></button></div>');
+      $('ga-card').querySelector('[data-k="next"]').focus({ preventScroll: true });
+      act(function (k) { if (k === 'next') next(); });
+    };
+    if (S.cfg.typed) return typedAsk('ant', cue, function (x) { return firstLetter(x.t) === c; }, 'open', function (right, chosen) {
+      var tm = took(), w = chosen && OPENS.filter(function (x) { return x.t === chosen; })[0];
+      after(right, (w ? '<p class="ga-hint">“' + esc(clean(chosen)) + '” opens <span class="ga-ref">' + ref(w.v) + '</span>.</p>' : '') + answers() + clock(tm));
+    });
+    // said aloud: the reader says whether one came
+    shell('ant', cue, '<div class="ga-btns"><button type="button" class="ga-main" data-k="show">Show verses with ' + c + ' <kbd>space</kbd></button></div>');
+    act(function (k) {
+      if (k !== 'show') return;
+      var tm = took();
+      $('ga-card').querySelector('.ga-btns').outerHTML = answers() + clock(tm)
+        + '<div class="ga-btns"><button type="button" data-q="0">I had none <kbd>1</kbd></button><button type="button" class="ga-main" data-q="2">I said one <kbd>3</kbd></button></div>';
+      $('ga-card').querySelector('[data-q="2"]').focus({ preventScroll: true });
+      act(function (k, el) { if (el && el.dataset.q !== undefined) { if (+el.dataset.q) S.ok++; next(); } });
+    });
+  }
+
+  // ---------- learn: new verses, with the words fading ----------
+  // read the verse aloud; say it with every third word hidden; with only the first syllable of
+  // each word; from its first pāda alone. Then from the first verse of the batch to this one.
+  var AKS = /^(?:[क-हक़-य़]़?्)*[क-हक़-य़]़?[ा-ौॢॣ]?[ँ-ः]?|^[अ-औॠॡ][ँ-ः]?/;
+  function faded(v, mode, off, reveal) {    // mode 0 all, 1 every third word, 2 first syllables, 3 first pāda, 4 nothing
+    var gi = 0;
+    var hid = function (t) { return '<span class="ga-hid' + (reveal ? ' ga-shown' : '') + '">' + esc(t) + '</span>'; };
+    return verse(v, { word: function (w, j) {
+      var i = gi++, t = w.replace(/^-|-$/g, '');
+      if (!t || mode === 0) return esc(t);
+      if (mode === 1) return (i + off) % 3 === 2 ? hid(t) : esc(t);
+      if (mode === 3) return j === 0 ? esc(t) : hid(t);
+      if (mode === 4) return hid(t);
+      var m = t.match(AKS), a = m ? m[0] : t.slice(0, 1);
+      return esc(a) + (t.length > a.length ? hid(t.slice(a.length)) : '');
+    } });
+  }
+  function startLearn() {
+    var cfg = readCfg();
+    if (!cfg.chaps.length) { $('ga-status').textContent = 'Choose a chapter to learn from.'; return; }
+    var batch = all.filter(function (v) { return cfg.chaps.indexOf(v.c) >= 0 && !st(v); }).slice(0, cfg.lnum || 3);
+    if (!batch.length) { $('ga-status').textContent = 'Every verse in the chapters chosen has been met already.'; return; }
+    var steps = [];
+    batch.forEach(function (v, i) {
+      [0, 1, 2, 3].forEach(function (m) { steps.push({ v: v, m: m }); });
+      if (i) steps.push({ v: v, link: batch.slice(0, i + 1) });
+    });
+    S = { cfg: { count: steps.length, types: [] }, scope: batch, n: 0, ok: 0, recent: [], times: [], learn: steps, batch: batch, peeked: {} };
+    $('ga-setup').hidden = true; $('ga-play').hidden = false;
+    learnStep();
+  }
+  var STAGE = ['Read it aloud, twice', 'Say it, with every third word hidden', 'Say it from the first syllables', 'Say it from its first pāda'];
+  function learnStep() {
+    var it = S.learn[S.n];
+    if (!it) return learnDone();
+    S.n++;
+    var v = it.v, k = 'learn';
+    var title = icon('learn') + 'Learn · ' + ref(v);
+    if (it.link) return learnCard(title, function (reveal) {   // the first pāda of the batch's first verse, nothing more
+      return '<p class="ga-hint">Now all of them together, from ' + ref(it.link[0]) + ' to ' + ref(v) + ', without stopping.</p>'
+        + it.link.map(function (w, i) { return faded(w, i ? 4 : 3, 0, reveal); }).join('');
+    }, v, true);
+    var off = S.batch.indexOf(v);
+    learnCard(title, function (reveal) {
+      return '<p class="ga-hint">' + STAGE[it.m] + '.</p>' + faded(v, it.m, off, reveal) + (it.m === 0 ? where(v) : '');
+    }, v, false, it.m);
+  }
+  function learnCard(title, body, v, link, m) {
+    counter(); S.t0 = Date.now();
+    var draw = function (reveal) {
+      $('ga-card').innerHTML = '<div class="ga-kind">' + title + '</div><div class="ga-q">' + body(reveal) + '</div>'
+        + '<div class="ga-btns">' + (m === 0 ? '' : '<button type="button" data-k="peek"' + (reveal ? ' disabled' : '') + '>Show the hidden words <kbd>2</kbd></button>')
+        + '<button type="button" class="ga-main" data-k="said">' + (m === 0 ? 'Read it twice' : 'Said it') + ' <kbd>↵</kbd></button></div>';
+      $('ga-card').querySelector('[data-k="said"]').focus({ preventScroll: true });
+    };
+    draw(false);
+    act(function (k) {
+      if (k === 'peek') { if (m === 3 || link) S.peeked[v.k] = 1; draw(true); }
+      else if (k === 'said') {
+        if (m === 3) grade(v, S.peeked[v.k] ? 1 : 2);   // learnt: back tomorrow (or within the round, if it needed a look)
+        learnStep();
+      }
+    });
+  }
+  function learnDone() {
+    var b = S.batch, peeked = b.filter(function (v) { return S.peeked[v.k]; });
+    $('ga-card').innerHTML = '<div class="ga-kind">' + icon('learn') + 'Learnt</div><div class="ga-q"><div class="ga-cue">' + b.map(ref).join(', ') + '</div>'
+      + '<p class="ga-hint">' + (b.length - peeked.length ? (b.length - peeked.length) + ' verse' + (b.length - peeked.length > 1 ? 's' : '') + ' will come back for review tomorrow. ' : '')
+      + (peeked.length ? peeked.map(ref).join(', ') + ' needed a look at the end, and will come back in your next round. ' : '') + '</p></div>'
+      + '<div class="ga-btns"><button type="button" class="ga-main" data-k="more">Learn more <kbd>↵</kbd></button><button type="button" data-k="done">Finish</button></div>';
+    act(function (k) { if (k === 'more') startLearn(); else if (k === 'done') finish(); });
+  }
+
   function summary() {
     counter();
     var known = all.filter(function (v) { return S.scope.indexOf(v) >= 0 && level(v) >= 3; }).length;
     var left = probList().length;
+    var avg = S.times && S.times.length ? S.times.reduce(function (a, b) { return a + b; }, 0) / S.times.length : 0;
     $('ga-card').innerHTML = '<div class="ga-kind">Round complete</div><div class="ga-q"><div class="ga-cue ga-big">' + S.ok + ' / ' + S.n + '</div>'
+      + (avg ? '<p class="ga-hint">On average ' + secs(avg) + ' to recall a verse.</p>' : '')
       + (S.drill ? '<p class="ga-hint">recalled well. ' + (S.cured ? S.cured + ' verse' + (S.cured > 1 ? 's' : '') + ' left the problem list. ' : '')
           + (left ? left + ' problem verse' + (left > 1 ? 's' : '') + ' remain; a verse leaves after good recall on three different days.' : 'No problem verses remain.') + '</p></div>'
         : '<p class="ga-hint">recalled well. In the chapters chosen, ' + known + ' of ' + S.scope.length + ' verses are known.'
@@ -541,7 +754,7 @@
     if (!S || !handler || ev.target.matches('input, select, textarea') || ev.metaKey || ev.ctrlKey || ev.altKey) return;
     var card = $('ga-card'), b = null;
     if (ev.key === ' ' || ev.key === 'Enter') b = card.querySelector('.ga-btns .ga-main');
-    else if (/^[1-4]$/.test(ev.key)) b = card.querySelector('[data-q="' + (ev.key - 1) + '"], .ga-pick button:not(:disabled)[data-o="' + (ev.key - 1) + '"]');
+    else if (/^[1-4]$/.test(ev.key)) b = card.querySelector('[data-q="' + (ev.key - 1) + '"], .ga-pick button:not(:disabled)[data-o="' + (ev.key - 1) + '"]' + (ev.key === '2' ? ', [data-k="peek"]:not(:disabled)' : ''));
     if (b) { ev.preventDefault(); b.click(); }
   });
 
@@ -551,7 +764,8 @@
     if (!box) { box = document.createElement('div'); box.id = 'ga-peek'; box.className = 'ga-peek'; $('ga-map').after(box); }
     var m = isProb(v) && worstMix(v);
     box.innerHTML = verse(v) + where(v) + '<p class="ga-hint">' + (s ? 'Seen ' + s[2] + ' times; ' + (s[1] <= Date.now() ? 'due now' : 'next on ' + new Date(s[1]).toLocaleDateString()) : 'Not yet asked')
-      + (isProb(v) ? '. A problem verse' + (m ? ', mixed up with ' + ref(m.w) : '') : '') + '</p>' + (m ? verse(m.w, { ans: m.r[2] > 0 ? [m.r[2] - 1, m.r[2]] : [m.r[2]] }) + where(m.w) : '');
+      + (isProb(v) ? '. A problem verse' + (m ? ', mixed up with ' + ref(m.w) : '') : '')
+      + (store.tm[v.k] ? '. Recalled last in ' + secs(store.tm[v.k][0]) + ', at best in ' + secs(store.tm[v.k][1]) : '') + '</p>' + (m ? verse(m.w, { ans: m.r[2] > 0 ? [m.r[2] - 1, m.r[2]] : [m.r[2]] }) + where(m.w) : '');
   }
 
   // installable (static/gita/abhyasa/manifest.webmanifest, sw.js): works offline once opened
@@ -578,7 +792,7 @@
 
   // progress to and from a file (to carry it to another device)
   function exportProgress() {
-    var blob = new Blob([JSON.stringify({ app: 'gita-abhyasa', saved: new Date().toISOString(), p: store.p, cf: store.cf, sl: store.sl, pb: store.pb, pc: store.pc })], { type: 'application/json' });
+    var blob = new Blob([JSON.stringify({ app: 'gita-abhyasa', saved: new Date().toISOString(), p: store.p, cf: store.cf, sl: store.sl, pb: store.pb, pc: store.pc, tm: store.tm })], { type: 'application/json' });
     var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'gita-abhyasa-progress.json';
     document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
@@ -591,6 +805,7 @@
       Object.keys(d.cf || {}).forEach(function (k) { var c = store.cf[k] = store.cf[k] || {}; Object.keys(d.cf[k]).forEach(function (w) { if (!c[w] || d.cf[k][w][0] > c[w][0]) c[w] = d.cf[k][w]; }); });
       Object.keys(d.sl || {}).forEach(function (k) { var c = store.sl[k] = store.sl[k] || {}; Object.keys(d.sl[k]).forEach(function (j) { c[j] = Math.max(c[j] || 0, d.sl[k][j]); }); });
       Object.keys(d.pb || {}).forEach(function (k) { store.pb[k] = Math.max(store.pb[k] || 0, d.pb[k]); });
+      Object.keys(d.tm || {}).forEach(function (k) { if (!store.tm[k]) store.tm[k] = d.tm[k]; else store.tm[k][1] = Math.min(store.tm[k][1], d.tm[k][1]); });
       Object.keys(d.pc || {}).forEach(function (k) { if (!store.pc[k] || d.pc[k][0] > store.pc[k][0]) store.pc[k] = d.pc[k]; });
       save(); map(); $('ga-status').textContent = 'Progress loaded.';
     }).catch(function () { $('ga-status').textContent = 'That file is not a saved progress.'; });
