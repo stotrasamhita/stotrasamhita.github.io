@@ -290,10 +290,54 @@
   }
 
   // ---------- cards ----------
+  // ---------- the chanted verse (stotrasamhita/gita-vani: one mp3 a verse, with the śruti drone) ----------
+  // Fetched ahead as a blob, so a tap plays at once (and inside the tap, as phones require);
+  // the offline worker keeps what has been heard. One audio element, reused.
+  var VANI = root.dataset.vani, AU = null, AUK = null, ready = {}, getting = {};
+  var aurl = function (v) { var c = (v.c < 10 ? '0' : '') + v.c; return VANI + 'audio/' + c + '/' + c + '.' + ('00' + v.v).slice(-3) + '.mp3'; };
+  function warm(v) {
+    if (!VANI || !v || ready[v.k] || getting[v.k]) return;
+    getting[v.k] = fetch(aurl(v)).then(function (r) { if (!r.ok) throw r.status; return r.blob(); })
+      .then(function (b) { ready[v.k] = URL.createObjectURL(b); }).catch(function () { delete getting[v.k]; });
+  }
+  function sayBtn(v) {
+    if (!VANI) return '';
+    return '<button type="button" class="ga-say' + (AUK === v.k && AU && !AU.paused ? ' on' : '') + '" data-say="' + v.k + '" title="Listen (p)" aria-label="Listen to ' + v.k + '">'
+      + '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5v14l11-7z"/><path class="st" d="M7 7h10v10H7z"/></svg></button>';
+  }
+  function marks() { document.querySelectorAll('.ga-say').forEach(function (b) { b.classList.toggle('on', !!AU && !AU.paused && b.dataset.say === AUK); }); }
+  function say(k) {
+    if (!AU) { AU = new Audio(); ['play', 'pause', 'ended'].forEach(function (e) { AU.addEventListener(e, marks); }); }
+    if (AUK === k && !AU.paused) { AU.pause(); return; }
+    AUK = k; AU.src = ready[k] || aurl(byKey[k]); AU.currentTime = 0;
+    var pr = AU.play(); if (pr && pr.catch) pr.catch(function () {});
+    warm(byKey[k]);
+  }
+  function hush() { if (AU && !AU.paused) AU.pause(); }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.ga-say'); if (!b) return;
+    ev.preventDefault(); ev.stopPropagation(); say(b.dataset.say);
+  }, true);
+  // "auto": every answer plays as it is shown (a choice kept on this device)
+  function autoBtn() { return VANI ? '<button type="button" class="ga-auto' + (store.auto ? ' on' : '') + '" title="Play each answer as it is shown">auto</button>' : ''; }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.ga-auto'); if (!b) return;
+    ev.preventDefault(); ev.stopPropagation();
+    store.auto = !store.auto; save();
+    document.querySelectorAll('.ga-auto').forEach(function (x) { x.classList.toggle('on', !!store.auto); });
+    if (store.auto) { var s = $('ga-card').querySelector('.ga-say'); if (s && !(AU && !AU.paused)) say(s.dataset.say); }
+  }, true);
+  if (VANI) new MutationObserver(function () {
+    var c = $('ga-card'), b = c.querySelector('.ga-say:not([data-seen])');
+    c.querySelectorAll('.ga-say').forEach(function (x) { x.setAttribute('data-seen', ''); });
+    if (!c.querySelector('.ga-say')) hush();          // a new question: the last answer stops
+    else if (b && store.auto) say(b.dataset.say);
+  }).observe($('ga-card'), { childList: true, subtree: true });
+
   function where(v) {
     var sp = v.s !== null && v.s !== undefined ? D.speakers[v.s] + ' उवाच' + (v.u ? ', ' + D.speakers[v.u[1]] + ' उवाच' : '') : '';
-    return '<div class="ga-where"><span class="ga-ref">' + dn(v.c) + '.' + dn(v.v) + '</span> ' + esc(v.ch.name)
-      + (sp ? ' · ' + esc(sp) : '') + ' · <a href="' + SITE + v.ch.url.replace(/^\//, '') + (v.id ? '#' + v.id : '') + '" target="_blank" rel="noopener">see it in the text</a></div>';
+    return '<div class="ga-where">' + sayBtn(v) + '<span class="ga-ref">' + dn(v.c) + '.' + dn(v.v) + '</span> ' + esc(v.ch.name)
+      + (sp ? ' · ' + esc(sp) : '') + ' · <a href="' + SITE + v.ch.url.replace(/^\//, '') + (v.id ? '#' + v.id : '') + '" target="_blank" rel="noopener">see it in the text</a>' + autoBtn() + '</div>';
   }
   function verse(v, opts) {     // opts.ans: indices of pādas to highlight as the answer
     opts = opts || {};
@@ -329,6 +373,7 @@
   }
   function ask(t, v, g0) {
     var name = t;
+    warm(v); if (all[v.i + 1]) warm(all[v.i + 1]); if (v.i) warm(all[v.i - 1]);
     var p = v.p, n = p.length;
     if (t === 'fork') return fork(v);
     if (t === 'walk') return walk(v);
@@ -699,6 +744,7 @@
     if (!it) return learnDone();
     S.n++;
     var v = it.v, k = 'learn';
+    warm(v); if (S.learn[S.n]) warm(S.learn[S.n].v);
     var title = icon('learn') + 'Learn · ' + ref(v);
     if (it.link) return learnCard(title, function (reveal) {   // the first pāda of the batch's first verse, nothing more
       return '<p class="ga-hint">Now all of them together, from ' + ref(it.link[0]) + ' to ' + ref(v) + ', without stopping.</p>'
@@ -771,6 +817,7 @@
     var card = $('ga-card'), b = null;
     if (ev.key === ' ' || ev.key === 'Enter') b = card.querySelector('.ga-btns .ga-main');
     else if (ev.key === 't') b = card.querySelector('[data-k="type"]');
+    else if (ev.key === 'p') { var sb = card.querySelector('.ga-say'); if (sb) { ev.preventDefault(); say(sb.dataset.say); } return; }
     else if (/^[1-4]$/.test(ev.key)) b = card.querySelector('[data-q="' + (ev.key - 1) + '"], .ga-pick button:not(:disabled)[data-o="' + (ev.key - 1) + '"]' + (ev.key === '2' ? ', [data-k="peek"]:not(:disabled)' : ''));
     if (b) { ev.preventDefault(); b.click(); }
   });

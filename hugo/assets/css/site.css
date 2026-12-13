@@ -565,6 +565,13 @@ body.has-mj-bar { padding-bottom: 56px; }
 .ga-where .ga-ref { font-family: var(--f-deva); color: var(--gold); font-weight: 600; }
 .ga-where a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 .ga-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.ga-say { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--accent); display: inline-grid; place-items: center; padding: 0; margin-right: 8px; vertical-align: middle; cursor: pointer; }
+.ga-say svg { width: 14px; height: 14px; fill: currentColor; }
+.ga-say .st, .ga-say.on .pl { display: none; }
+.ga-say.on .st { display: inline; }
+.ga-say.on { background: var(--accent); color: var(--card); border-color: var(--accent); }
+.ga-auto { margin-left: 10px; border: 0; background: none; color: var(--muted); font: 12px var(--f-ui); padding: 2px 4px; cursor: pointer; opacity: .7; }
+.ga-auto.on { color: var(--accent); opacity: 1; text-decoration: underline; }
 .ga-btns button.ga-switch { margin-left: auto; border: 0; background: none; color: var(--muted); font: 13px var(--f-ui); padding: 6px 4px; }
 .ga-btns button.ga-switch:hover { color: var(--accent); }
 .ga-btns kbd { font: 11px var(--f-ui); opacity: .7; margin-left: 6px; border: 1px solid currentColor; border-radius: 3px; padding: 0 3px; }

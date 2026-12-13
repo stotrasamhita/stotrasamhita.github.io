@@ -1,6 +1,6 @@
 /* गीताभ्यासः offline worker, scope /gita/abhyasa/. The page is fetched fresh when
    online (so updates arrive) and served from the cache when not; its CSS, JS,
-   verse data and fonts are served from the cache and refreshed behind. Progress
+   verse data and fonts are served from the cache and refreshed behind; the chanted verses are kept once heard. Progress
    is in localStorage, not here. */
 // the live site at /, staging at /staging/ (its own cache, under another prefix so neither clears the other's)
 var BASE = self.location.pathname.replace(/gita\/abhyasa\/sw\.js$/, ''), STG = BASE !== '/';
@@ -28,6 +28,12 @@ self.addEventListener('fetch', function (e) {
     if (!url.pathname.startsWith(PAGE)) return;
     e.respondWith(fetch(req).then(function (r) { return keep(PAGE, r); })
       .catch(function () { return caches.match(PAGE); }));
+    return;
+  }
+  // the chanted verses (/gita-vani/): kept once heard; a ranged request is answered from the cache or the network
+  if (same && /\.mp3$/.test(url.pathname)) {
+    if (req.headers.has('range')) { e.respondWith(caches.match(url.href).then(function (hit) { return hit || fetch(req); })); return; }
+    e.respondWith(caches.match(req).then(function (hit) { return hit || fetch(req).then(function (r) { if (r.status === 200) keep(req, r); return r; }); }));
     return;
   }
   if (same && !/\.(css|js|json|png|ico|woff2?)$/.test(url.pathname)) return;
