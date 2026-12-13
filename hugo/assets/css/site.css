@@ -467,6 +467,10 @@ body.has-mj-bar { padding-bottom: 56px; }
 /* गीताभ्यासः (layouts/abhyasa.html, js/gita-abhyasa.js) */
 .ga { width: 100%; max-width: 900px; margin: 0 0 64px; }
 .ga-lede { color: var(--muted); max-width: 60ch; }
+.ga-motto { margin: 10px 0 14px; padding: 2px 0 2px 16px; border-left: 3px solid var(--gold); font-family: var(--f-deva); font-size: 19px; line-height: 1.7; color: var(--head); }
+.ga-motto .ga-l:nth-of-type(2) { padding-left: 1.2em; }
+.ga-motto cite { display: block; font-style: normal; font-size: 13px; margin-top: 2px; }
+.ga-motto cite a { color: var(--gold); }
 .ga h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 28px 0 10px; font-weight: 600; }
 .ga-chaps { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px; }
 .ga-chap, .ga-type { display: flex; gap: 8px; align-items: flex-start; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); cursor: pointer; }
@@ -520,6 +524,8 @@ body.has-mj-bar { padding-bottom: 56px; }
 .ga-hint { color: var(--muted); font-size: 14px; margin: 6px 0; }
 .ga-verse { font-family: var(--f-deva); font-size: 20px; line-height: 1.75; margin: 6px 0; }
 .ga-l { display: block; }
+.ga-long .ga-l:nth-of-type(even) { padding-left: 1.2em; }
+.ga-uv { display: block; font-size: 13px; color: var(--muted); margin: 2px 0; }
 .ga-ans { background: var(--soft); box-shadow: inset 0 -2px 0 var(--soft-line); border-radius: 3px; padding: 0 2px; }
 .ga-reveal { border-top: 1px dashed var(--line); margin-top: 14px; padding-top: 10px; }
 .ga-verdict { font-weight: 600; }

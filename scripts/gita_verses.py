@@ -72,7 +72,7 @@ def chapter(path):
     text = path.read_text(encoding="utf-8")
     fm = json.loads(text[: text.index("\n}\n") + 2])
     name = fm["title"].split("—")[-1].strip()
-    verses, speaker = [], None
+    verses, speaker, pending = [], None, None
     for m in re.finditer(r'<p class="uvacha">(.*?)</p>|<div class="verse-block-wrapper"(?: id="([^"]*)")?[^>]*>(.*?)(?=<div class="verse-block-wrapper"|<p |$)',
                          text, re.S):
         if m.group(1) is not None:
@@ -85,7 +85,11 @@ def chapter(path):
             continue
         nm = NUM.search(lines[-1])
         if not nm:
-            continue                               # not a numbered verse
+            # a half-verse printed without a number opens the next verse, whose
+            # other half another speaker says (1.21 हृषीकेशं तदा वाक्यमिदमाह महीपते ।
+            # अर्जुन उवाच । सेनयोरुभयोर्मध्ये…; 1.28 कृपया परयाऽऽविष्टो…)
+            pending = {"p": [p.rstrip("।").strip() for l in lines for p in halves(l)], "s": speaker, "id": m.group(2) or ""}
+            continue
         lines[-1] = lines[-1][:nm.start()].rstrip()
         num = int("".join(str("०१२३४५६७८९".index(d)) for d in nm.group(1)))
         if len(lines) >= 4:
@@ -96,7 +100,14 @@ def chapter(path):
         if verses and verses[-1]["v"] == num:      # a verse printed in two blocks
             verses[-1]["p"] += padas
             continue
-        verses.append({"v": num, "s": speaker, "p": padas, "id": m.group(2) or ""})
+        verse = {"v": num, "s": speaker, "p": padas, "id": m.group(2) or ""}
+        if pending:
+            # "u": [the pāda where the speaker changes, the new speaker]
+            verse = {"v": num, "s": pending["s"], "p": pending["p"] + padas, "id": pending["id"] or verse["id"]}
+            if pending["s"] != speaker:
+                verse["u"] = [len(pending["p"]), speaker]
+            pending = None
+        verses.append(verse)
     return name, verses
 
 

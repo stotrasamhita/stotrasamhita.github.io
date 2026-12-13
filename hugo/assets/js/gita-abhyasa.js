@@ -185,14 +185,21 @@
 
   // ---------- cards ----------
   function where(v) {
-    var sp = v.s !== null && v.s !== undefined ? D.speakers[v.s] + ' उवाच' : '';
+    var sp = v.s !== null && v.s !== undefined ? D.speakers[v.s] + ' उवाच' + (v.u ? ', ' + D.speakers[v.u[1]] + ' उवाच' : '') : '';
     return '<div class="ga-where"><span class="ga-ref">' + dn(v.c) + '.' + dn(v.v) + '</span> ' + esc(v.ch.name)
       + (sp ? ' · ' + esc(sp) : '') + ' · <a href="' + v.ch.url + (v.id ? '#' + v.id : '') + '" target="_blank" rel="noopener">see it in the text</a></div>';
   }
-  function verse(v, opts) {     // opts.hide: indices of pādas to show as the answer; opts.mark: highlight
+  function verse(v, opts) {     // opts.ans: indices of pādas to highlight as the answer
     opts = opts || {};
     var lines = [], p = v.p;
+    // an anuṣṭubh half-verse on one line; the long pādas of a triṣṭubh one to a line, as in the text
+    var long = p.some(function (x) { return syl(x) > 9; });
+    if (long) return '<div class="ga-verse ga-long">' + p.map(function (x, j) {
+      var cls = (opts.ans || []).indexOf(j) >= 0 ? ' class="ga-ans"' : '';
+      return uv(v, j) + '<span class="ga-l"><span' + cls + '>' + esc(x) + '</span>' + (j === p.length - 1 ? ' ॥' + dn(v.v) + '॥' : j % 2 ? ' ।' : '') + '</span>';
+    }).join('') + '</div>';
     for (var i = 0; i < p.length; i += 2) {
+      lines.push(uv(v, i));
       var half = [i, i + 1].filter(function (j) { return j < p.length; }).map(function (j) {
         var cls = (opts.ans || []).indexOf(j) >= 0 ? ' class="ga-ans"' : '';
         return '<span' + cls + '>' + esc(p[j]) + '</span>';
@@ -201,6 +208,8 @@
     }
     return '<div class="ga-verse">' + lines.join('') + '</div>';
   }
+  // where another speaker takes up the verse (1.21, 1.28: "u": [pāda, speaker])
+  function uv(v, j) { return v.u && v.u[0] === j ? '<span class="ga-uv">' + esc(D.speakers[v.u[1]]) + ' उवाच</span>' : ''; }
   var clean = function (s) { return s.replace(/^-|-$/g, '…'); };
   function shell(kind, prompt, body) {
     counter();
@@ -232,7 +241,7 @@
     if (t === 'num') { cue = '<div class="ga-cue ga-big">' + dn(v.c) + '.' + dn(v.v) + '</div><p class="ga-hint">' + esc(v.ch.name) + '</p>'; show = verse(v); }
     if (t === 'gap') {
       var g = 1 + Math.floor(Math.random() * (n - 1));
-      var masked = { p: p.map(function (x, i) { return i === g ? '＿＿＿＿＿' : x; }), v: v.v };
+      var masked = { p: p.map(function (x, i) { return i === g ? '＿＿＿＿＿' : x; }), v: v.v, u: v.u };
       cue = verse(masked); show = verse(v, { ans: [g] });
     }
     if (t === 'next') {
@@ -318,7 +327,7 @@
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   // the verse so far, the last pāda shown marked, then a gap for the answer
   function sofar(v, j, cross) {
-    var vis = { p: v.p.slice(0, j + 1).concat(cross ? [] : ['？']), v: v.v };
+    var vis = { p: v.p.slice(0, j + 1).concat(cross ? [] : ['？']), v: v.v, u: v.u };
     return cross ? verse(vis, { ans: [j] }) : verse(vis, { ans: [j] }).replace(/ ॥[^॥]*॥/, '');
   }
   function choices(x, rs) {
