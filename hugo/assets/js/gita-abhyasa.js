@@ -39,14 +39,17 @@
 
   var store = { p: {}, cfg: {} };
   try { store = JSON.parse(localStorage.getItem(KEY)) || store; store.p = store.p || {}; store.cfg = store.cfg || {}; } catch (e) {}
+  // problem verses: cf {verse: {verse it was mixed up with: [times, its pāda, the other's pāda]}},
+  // sl {verse: {pāda: slips}}, pb {verse: weight when it last left the list}, pc {verse: [good days, last good day]}
+  ['cf', 'sl', 'pb', 'pc'].forEach(function (k) { store[k] = store[k] || {}; });
   function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
 
-  var D, all = [];          // every verse: {c, v, s, p, id, k, ch, i}
+  var D, all = [], byKey = {};          // every verse: {c, v, s, p, id, k, ch, i}
   fetch(root.dataset.src).then(function (r) { return r.json(); }).then(function (data) {
     D = data;
     data.chapters.forEach(function (ch) {
       ch.verses.forEach(function (v) {
-        v.c = ch.n; v.ch = ch; v.k = ch.n + '.' + v.v; v.i = all.length; all.push(v);
+        v.c = ch.n; v.ch = ch; v.k = ch.n + '.' + v.v; v.i = all.length; all.push(v); byKey[v.k] = v;
       });
     });
     setup();
@@ -73,13 +76,18 @@
       var boxes = $('ga-chaps').querySelectorAll('input'), on = Array.prototype.some.call(boxes, function (b) { return !b.checked; });
       boxes.forEach(function (b) { b.checked = on; });
     });
-    $('ga-go').addEventListener('click', start);
+    $('ga-go').addEventListener('click', function () { start(false); });
+    $('ga-drill').addEventListener('click', function () { start(true); });
+    if (cfg.mix === false) $('ga-mix').checked = false;
+    $('ga-probs').addEventListener('click', function (ev) {
+      var c = ev.target.closest('[data-i]'); if (c) peek(all[+c.dataset.i]);
+    });
     $('ga-stop').addEventListener('click', finish);
     $('ga-export').addEventListener('click', exportProgress);
     $('ga-import').addEventListener('change', importProgress);
     $('ga-reset').addEventListener('click', function () {
       if (!confirm('Clear the progress of every verse on this device?')) return;
-      store.p = {}; save(); map();
+      store.p = {}; ['cf', 'sl', 'pb', 'pc'].forEach(function (k) { store[k] = {}; }); save(); map();
     });
     $('ga-map').addEventListener('click', function (ev) {
       var c = ev.target.closest('[data-i]'); if (!c) return;
@@ -89,7 +97,7 @@
   }
   function readCfg() {
     var pick = function (id) { return Array.prototype.filter.call($(id).querySelectorAll('input'), function (b) { return b.checked; }).map(function (b) { return b.value; }); };
-    store.cfg = { chaps: pick('ga-chaps').map(Number), types: pick('ga-types').concat(pick('ga-tough')), count: +$('ga-count').value, order: $('ga-order').value };
+    store.cfg = { chaps: pick('ga-chaps').map(Number), types: pick('ga-types').concat(pick('ga-tough')), count: +$('ga-count').value, order: $('ga-order').value, mix: $('ga-mix').checked };
     save();
     return store.cfg;
   }
@@ -104,13 +112,73 @@
         var s = st(v), b = s ? s[0] : -1;
         if (s) { seen++; if (s[1] <= now) due++; }
         if (b >= 3) known++; if (b >= 5) heart++;
-        return '<i class="b' + (b < 0 ? 0 : b >= 5 ? 5 : b >= 3 ? 3 : 1) + '" data-i="' + v.i + '" title="' + v.k + '"></i>';
+        return '<i class="b' + (b < 0 ? 0 : b >= 5 ? 5 : b >= 3 ? 3 : 1) + (isProb(v) ? ' pv' : '') + '" data-i="' + v.i + '" title="' + v.k + '"></i>';
       }).join('') + '</span></div>';
     }).join('');
     $('ga-sum').textContent = '· ' + known + ' of ' + all.length + ' known, ' + heart + ' by heart';
     $('ga-due').textContent = due ? due + ' due for review' : (seen ? 'nothing due now' : '');
+    problems();
+  }
+
+  // ---------- problem verses ----------
+  var PROB = 3, CURE = 3;
+  function mixups(v) { var c = store.cf[v.k] || {}; return Object.keys(c).reduce(function (t, k) { return t + c[k][0]; }, 0); }
+  function weight(v) { var s = st(v); return (s ? s[3] : 0) + mixups(v); }
+  function isProb(v) { return weight(v) - (store.pb[v.k] || 0) >= PROB; }
+  function probList() {
+    return all.filter(isProb).sort(function (a, b) {
+      return ((store.pc[a.k] || [0])[0] - (store.pc[b.k] || [0])[0]) || (weight(b) - weight(a));
+    });
+  }
+  function worstMix(v) {          // the verse it is most often mixed up with
+    var c = store.cf[v.k] || {}, ks = Object.keys(c).filter(function (k) { return byKey[k]; }).sort(function (a, b) { return c[b][0] - c[a][0]; });
+    return ks.length ? { w: byKey[ks[0]], r: c[ks[0]] } : null;
+  }
+  var ref = function (v) { return dn(v.c) + '.' + dn(v.v); };
+  function problems() {
+    var ps = probList();
+    $('ga-pbox').hidden = !ps.length;
+    if (!ps.length) return;
+    $('ga-psum').textContent = '· ' + ps.length;
+    $('ga-probs').innerHTML = ps.slice(0, 12).map(function (v) {
+      var s = st(v), lapses = s ? s[3] : 0, m = worstMix(v), good = (store.pc[v.k] || [0])[0], dots = '';
+      for (var i = 0; i < CURE; i++) dots += '<span class="' + (i < good ? 'on' : '') + '"></span>';
+      return '<button type="button" class="ga-prob" data-i="' + v.i + '"><span class="ga-ref">' + ref(v) + '</span> '
+        + '<span class="ga-pf">' + esc(clean(v.p[0]).replace(/…$/, '')) + ' …</span><small>'
+        + (lapses ? 'forgotten ' + lapses + '×' : '') + (lapses && m ? ' · ' : '')
+        + (m ? 'mixed up with <span class="ga-ref">' + ref(m.w) + '</span>' + (m.r[0] > 1 ? ' (' + m.r[0] + '×)' : '') : '')
+        + '</small><span class="ga-dots" title="good days">' + dots + '</span></button>';
+    }).join('') + (ps.length > 12 ? '<p class="ga-hint">and ' + (ps.length - 12) + ' more</p>' : '');
+  }
+  function today() { return new Date().toDateString(); }
+  function cureStep(v, q) {        // called before a grade is recorded
+    if (!isProb(v)) { delete store.pc[v.k]; return; }
+    var pc = store.pc[v.k] || [0, ''];
+    if (q === 0) pc = [0, ''];
+    else if (q >= 2 && pc[1] !== today()) pc = [pc[0] + 1, today()];
+    if (pc[0] >= CURE) { store.pb[v.k] = weight(v); delete store.pc[v.k]; if (S) S.cured++; }
+    else store.pc[v.k] = pc;
+  }
+  function weakPada(v) {           // the pāda most often missed in the look-alike questions (not the first)
+    var c = store.sl[v.k] || {}, ks = Object.keys(c).filter(function (k) { return +k > 0 && +k < v.p.length; })
+      .sort(function (a, b) { return c[b] - c[a]; });
+    return ks.length ? +ks[0] : -1;
+  }
+  function compare(v) {            // keep apart a verse and the one it gets mixed up with
+    var m = worstMix(v), w = m.w, ka = m.r[1], kb = m.r[2];
+    var hl = function (k) { return k > 0 ? [k - 1, k] : [k]; };
+    var cue = ka > 0 ? '“' + esc(clean(v.p[ka - 1])) + '” goes on to “' + esc(clean(v.p[ka])) + '”' : '';
+    counter();
+    $('ga-card').innerHTML = '<div class="ga-kind">' + icon('fork') + 'Keep these apart</div>'
+      + '<p class="ga-hint">' + (cue ? 'In <span class="ga-ref">' + ref(v) + '</span> ' + cue + ', but in <span class="ga-ref">' + ref(w) + '</span> it is “' + esc(clean(w.p[kb])) + '”.'
+        : 'These two get mixed up: read them side by side, out loud.') + '</p>'
+      + '<div class="ga-pair"><div>' + verse(v, { ans: hl(ka) }) + where(v) + '</div><div>' + verse(w, { ans: hl(kb) }) + where(w) + '</div></div>'
+      + '<div class="ga-btns"><button type="button" class="ga-main" data-k="go">Now the verse itself <kbd>↵</kbd></button></div>';
+    $('ga-card').querySelector('[data-k="go"]').focus({ preventScroll: true });
+    act(function (k) { if (k === 'go') next(); });
   }
   function grade(v, q) {          // q: 0 again, 1 hard, 2 good, 3 easy
+    cureStep(v, q);
     var now = Date.now(), s = st(v) || [0, now, 0, 0], b = s[0];
     s[2]++;
     if (q === 0) { if (b > 0) s[3]++; b = 0; s[1] = now + 60e3; }
@@ -124,11 +192,25 @@
 
   // ---------- a session ----------
   var S = null;
-  function start() {
+  function start(drill) {
     var cfg = readCfg();
+    if (drill) return startDrill(cfg);
     if (!cfg.chaps.length || !cfg.types.length) { $('ga-status').textContent = 'Choose at least one chapter and one kind of question.'; return; }
     var scope = all.filter(function (v) { return cfg.chaps.indexOf(v.c) >= 0; });
-    S = { cfg: cfg, scope: scope, n: 0, ok: 0, recent: [], introduced: 0 };
+    S = { cfg: cfg, scope: scope, n: 0, ok: 0, recent: [], introduced: 0, cured: 0 };
+    $('ga-setup').hidden = true; $('ga-play').hidden = false;
+    next();
+  }
+  // a drill: for each problem verse (the eight furthest from leaving the list) the verse it gets
+  // mixed up with beside it, then the whole verse pāda by pāda; later the pāda it slips at
+  function startDrill(cfg) {
+    var ps = probList().slice(0, 8);
+    if (!ps.length) return;
+    var q = [];
+    ps.forEach(function (v) { if (worstMix(v)) q.push({ t: 'cmp', v: v }); q.push({ t: 'walk', v: v }); });
+    ps.forEach(function (v) { q.push({ t: 'gap', v: v, g: weakPada(v) }); });
+    var graded = q.filter(function (x) { return x.t !== 'cmp'; }).length;
+    S = { cfg: { count: graded, types: ['walk', 'gap'], mix: false }, scope: ps, n: 0, ok: 0, recent: [], introduced: 0, cured: 0, drill: q };
     $('ga-setup').hidden = true; $('ga-play').hidden = false;
     next();
   }
@@ -142,6 +224,10 @@
   function choose() {
     var now = Date.now(), scope = S.scope, recent = S.recent;
     var fresh = function (v) { return recent.indexOf(v.k) < 0; };
+    if (S.cfg.mix !== false && S.n % 5 === 4) {     // one question in five: a problem verse
+      var pv = probList().filter(function (v) { return fresh(v) && scope.indexOf(v) >= 0; });
+      if (pv.length) return pv[0];
+    }
     var due = scope.filter(function (v) { var s = st(v); return s && s[1] <= now && fresh(v); })
       .sort(function (a, b) { return st(a)[1] - st(b)[1]; });
     if (due.length) return due[0];
@@ -163,6 +249,14 @@
   }
   function next() {
     if (!S) return;
+    S.qslip = {};
+    if (S.drill) {
+      var it = S.drill.shift();
+      if (!it) return summary();
+      if (it.t === 'cmp') return compare(it.v);
+      S.n++;
+      return it.t === 'gap' ? ask('gap', it.v, it.g) : ask(it.t, it.v);
+    }
     if (S.cfg.count && S.n >= S.cfg.count) return summary();
     var v = choose();
     S.recent.push(v.k); if (S.recent.length > Math.min(6, S.scope.length - 1)) S.recent.shift();
@@ -218,7 +312,7 @@
     var top = $('ga-play').getBoundingClientRect().top;
     if (top < 0 || top > innerHeight / 2) window.scrollBy(0, top - 90);
   }
-  function ask(t, v) {
+  function ask(t, v, g0) {
     var name = t;
     var p = v.p, n = p.length;
     if (t === 'fork') return fork(v);
@@ -240,7 +334,9 @@
     if (t === 'last') { cue = '<div class="ga-cue">… ' + esc(clean(p[n - 1])) + '</div><p class="ga-hint">Say the whole verse from its beginning.</p>'; show = verse(v, { ans: range(0, n - 1) }); }
     if (t === 'num') { cue = '<div class="ga-cue ga-big">' + dn(v.c) + '.' + dn(v.v) + '</div><p class="ga-hint">' + esc(v.ch.name) + '</p>'; show = verse(v); }
     if (t === 'gap') {
-      var g = 1 + Math.floor(Math.random() * (n - 1));
+      // the pāda it slips at, when there is one (always in a drill, half the time otherwise)
+      var weak = g0 !== undefined ? g0 : (Math.random() < 0.5 ? weakPada(v) : -1);
+      var g = weak > 0 ? weak : 1 + Math.floor(Math.random() * (n - 1));
       var masked = { p: p.map(function (x, i) { return i === g ? '＿＿＿＿＿' : x; }), v: v.v, u: v.u };
       cue = verse(masked); show = verse(v, { ans: [g] });
     }
@@ -341,23 +437,34 @@
     return '<div class="ga-slip"><p class="ga-hint">“' + esc(clean(o.a)) + '” follows “' + esc(clean(y.q)) + '” in '
       + '<span class="ga-ref">' + dn(y.w.c) + '.' + dn(y.w.v) + '</span>:</p>' + verse(y.w, { ans: [y.k] }) + '</div>';
   }
-  function confused(o) {           // the verse the wrong choice came from comes up again soon
-    var w = o.from.w, s = st(w);
-    if (s && s[1] > Date.now() + 60e3) { s[1] = Date.now() + 60e3; save(); }
+  function confused(o, x) {        // remember the slip; the verse the wrong choice came from comes up again soon
+    var a = x.w, w = o.from.w, s = st(w);
+    var sl = store.sl[a.k] = store.sl[a.k] || {};
+    sl[x.k] = (sl[x.k] || 0) + 1;
+    if (w !== a) {                 // at most one mix-up a question for each verse
+      var cf = store.cf[a.k] = store.cf[a.k] || {}, r = cf[w.k] || [0], once = S.qslip = S.qslip || {};
+      cf[w.k] = [r[0] + (once[a.k] ? 0 : 1), x.k, o.from.k];
+      once[a.k] = 1;
+    }
+    if (s && s[1] > Date.now() + 60e3) s[1] = Date.now() + 60e3;
+    save();
   }
   function fork(v) {
     // the turn with the strongest look-alikes (by a little chance among the best two)
     var xs = v.p.map(function (q, j) { return jx(v, j); }).filter(Boolean).map(function (x) {
       var rs = rivals(x); return { x: x, rs: rs, sc: rs.reduce(function (t, o) { return t + o.sc; }, 0) };
     }).sort(function (a, b) { return b.sc - a.sc; });
-    var c = xs[Math.random() < 0.7 || xs.length < 2 ? 0 : 1], x = c.x, cross = x.w !== v;
+    var c = xs[Math.random() < 0.7 || xs.length < 2 ? 0 : 1];
+    var wk = weakPada(v), wx = xs.filter(function (z) { return z.x.w === v && z.x.k === wk; })[0];
+    if (wx && Math.random() < 0.7) c = wx;                   // where it has slipped before
+    var x = c.x, cross = x.w !== v;
     var ch = choices(x, c.rs);
     shell('fork', sofar(v, x.j, cross) + '<p class="ga-hint">' + (cross ? 'Which pāda begins the next verse?' : 'Which pāda comes next?') + '</p>', ch.html);
     act(function (k, el) {
       if (!el || el.dataset.o === undefined) return;
       var o = ch.opts[+el.dataset.o], right = !!o.right;
       mark(el, right, '[data-o="' + ch.opts.indexOf(ch.opts.filter(function (z) { return z.right; })[0]) + '"]');
-      if (!right) confused(o);
+      if (!right) confused(o, x);
       result(x.w, right, verse(x.w, { ans: [x.k] }) + (right ? '' : slip(o)));
     });
   }
@@ -370,7 +477,7 @@
         if (!el || el.dataset.o === undefined) return;
         var o = ch.opts[+el.dataset.o], right = !!o.right;
         mark(el, right, '[data-o="' + ch.opts.indexOf(ch.opts.filter(function (z) { return z.right; })[0]) + '"]');
-        if (!right) { wrong++; confused(o); slips += slip(o); }
+        if (!right) { wrong++; confused(o, x); slips += slip(o); }
         if (++j < v.p.length - 1) {
           if (right) return setTimeout(step, 450);
           $('ga-card').insertAdjacentHTML('beforeend', slip(o) + '<div class="ga-btns"><button type="button" class="ga-main" data-k="go">Go on <kbd>↵</kbd></button></div>');
@@ -393,11 +500,23 @@
   function summary() {
     counter();
     var known = all.filter(function (v) { return S.scope.indexOf(v) >= 0 && level(v) >= 3; }).length;
+    var left = probList().length;
     $('ga-card').innerHTML = '<div class="ga-kind">Round complete</div><div class="ga-q"><div class="ga-cue ga-big">' + S.ok + ' / ' + S.n + '</div>'
-      + '<p class="ga-hint">recalled well. In the chapters chosen, ' + known + ' of ' + S.scope.length + ' verses are known.</p></div>'
+      + (S.drill ? '<p class="ga-hint">recalled well. ' + (S.cured ? S.cured + ' verse' + (S.cured > 1 ? 's' : '') + ' left the problem list. ' : '')
+          + (left ? left + ' problem verse' + (left > 1 ? 's' : '') + ' remain; a verse leaves after good recall on three different days.' : 'No problem verses remain.') + '</p></div>'
+        : '<p class="ga-hint">recalled well. In the chapters chosen, ' + known + ' of ' + S.scope.length + ' verses are known.'
+          + (S.cured ? ' ' + S.cured + ' verse' + (S.cured > 1 ? 's' : '') + ' left the problem list.' : '') + '</p></div>')
       + '<div class="ga-btns"><button type="button" class="ga-main" data-k="more">Ten more <kbd>↵</kbd></button><button type="button" data-k="done">Finish</button></div>';
     $('ga-card').querySelector('.ga-main').focus({ preventScroll: true });
-    act(function (k) { if (k === 'more') { S.cfg.count = S.n + 10; next(); } else if (k === 'done') finish(); });
+    if (S.drill) {
+      var b = $('ga-card').querySelector('[data-k="more"]');
+      if (left) b.firstChild.textContent = 'Again '; else b.remove();
+      if (!left) $('ga-card').querySelector('[data-k="done"]').classList.add('ga-main');
+    }
+    act(function (k) {
+      if (k === 'more') { if (S.drill) startDrill(); else { S.cfg.count = S.n + 10; next(); } }
+      else if (k === 'done') finish();
+    });
   }
 
   // one handler at a time for the card's buttons and keys
@@ -419,7 +538,9 @@
   function peek(v) {
     var s = st(v), box = $('ga-peek');
     if (!box) { box = document.createElement('div'); box.id = 'ga-peek'; box.className = 'ga-peek'; $('ga-map').after(box); }
-    box.innerHTML = verse(v) + where(v) + '<p class="ga-hint">' + (s ? 'Seen ' + s[2] + ' times; ' + (s[1] <= Date.now() ? 'due now' : 'next on ' + new Date(s[1]).toLocaleDateString()) : 'Not yet asked') + '</p>';
+    var m = isProb(v) && worstMix(v);
+    box.innerHTML = verse(v) + where(v) + '<p class="ga-hint">' + (s ? 'Seen ' + s[2] + ' times; ' + (s[1] <= Date.now() ? 'due now' : 'next on ' + new Date(s[1]).toLocaleDateString()) : 'Not yet asked')
+      + (isProb(v) ? '. A problem verse' + (m ? ', mixed up with ' + ref(m.w) : '') : '') + '</p>' + (m ? verse(m.w, { ans: m.r[2] > 0 ? [m.r[2] - 1, m.r[2]] : [m.r[2]] }) + where(m.w) : '');
   }
 
   // installable (static/gita/abhyasa/manifest.webmanifest, sw.js): works offline once opened
@@ -446,7 +567,7 @@
 
   // progress to and from a file (to carry it to another device)
   function exportProgress() {
-    var blob = new Blob([JSON.stringify({ app: 'gita-abhyasa', saved: new Date().toISOString(), p: store.p })], { type: 'application/json' });
+    var blob = new Blob([JSON.stringify({ app: 'gita-abhyasa', saved: new Date().toISOString(), p: store.p, cf: store.cf, sl: store.sl, pb: store.pb, pc: store.pc })], { type: 'application/json' });
     var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'gita-abhyasa-progress.json';
     document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
@@ -455,6 +576,11 @@
     f.text().then(function (t) {
       var d = JSON.parse(t); if (!d || d.app !== 'gita-abhyasa' || !d.p) throw 0;
       Object.keys(d.p).forEach(function (k) { var a = store.p[k], b = d.p[k]; if (!a || (b[2] || 0) > (a[2] || 0)) store.p[k] = b; });
+      // problem verses: the larger count of each mix-up and slip, the later point of leaving the list
+      Object.keys(d.cf || {}).forEach(function (k) { var c = store.cf[k] = store.cf[k] || {}; Object.keys(d.cf[k]).forEach(function (w) { if (!c[w] || d.cf[k][w][0] > c[w][0]) c[w] = d.cf[k][w]; }); });
+      Object.keys(d.sl || {}).forEach(function (k) { var c = store.sl[k] = store.sl[k] || {}; Object.keys(d.sl[k]).forEach(function (j) { c[j] = Math.max(c[j] || 0, d.sl[k][j]); }); });
+      Object.keys(d.pb || {}).forEach(function (k) { store.pb[k] = Math.max(store.pb[k] || 0, d.pb[k]); });
+      Object.keys(d.pc || {}).forEach(function (k) { if (!store.pc[k] || d.pc[k][0] > store.pc[k][0]) store.pc[k] = d.pc[k]; });
       save(); map(); $('ga-status').textContent = 'Progress loaded.';
     }).catch(function () { $('ga-status').textContent = 'That file is not a saved progress.'; });
     ev.target.value = '';
