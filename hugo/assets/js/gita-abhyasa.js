@@ -426,6 +426,15 @@
     var vis = { p: v.p.slice(0, j + 1).concat(cross ? [] : ['？']), v: v.v, u: v.u };
     return cross ? verse(vis, { ans: [j] }) : verse(vis, { ans: [j] }).replace(/ ॥[^॥]*॥/, '');
   }
+  // the verse so far could also begin another verse (१८.३० and १६.७ both open प्रवृत्तिं च निवृत्तिं च):
+  // then the card names the verse, and the other verse's pāda is a fair wrong choice
+  function twin(v, j) {
+    var pre = v.p.slice(0, j + 1).map(bare).join('|');
+    return all.some(function (w) { return w !== v && w.p.length > j + 1 && w.p.slice(0, j + 1).map(bare).join('|') === pre; });
+  }
+  function named(v, j) {
+    return twin(v, j) ? '<p class="ga-hint ga-named">In <span class="ga-ref">' + ref(v) + '</span> · ' + esc(v.ch.name) + ':</p>' : '';
+  }
   function choices(x, rs) {
     var opts = shuffle([{ a: x.a, right: 1 }].concat(rs.map(function (o) { return { a: o.y.a, from: o.y }; })));
     return { opts: opts, html: '<div class="ga-choices ga-pick">' + opts.map(function (o, i) {
@@ -459,7 +468,7 @@
     if (wx && Math.random() < 0.7) c = wx;                   // where it has slipped before
     var x = c.x, cross = x.w !== v;
     var ch = choices(x, c.rs);
-    shell('fork', sofar(v, x.j, cross) + '<p class="ga-hint">' + (cross ? 'Which pāda begins the next verse?' : 'Which pāda comes next?') + '</p>', ch.html);
+    shell('fork', named(v, x.j) + sofar(v, x.j, cross) + '<p class="ga-hint">' + (cross ? 'Which pāda begins the next verse?' : 'Which pāda comes next?') + '</p>', ch.html);
     act(function (k, el) {
       if (!el || el.dataset.o === undefined) return;
       var o = ch.opts[+el.dataset.o], right = !!o.right;
@@ -472,7 +481,7 @@
     var j = 0, wrong = 0, slips = '';
     function step() {
       var x = jx(v, j), ch = choices(x, rivals(x));
-      shell('walk', sofar(v, j, false) + '<p class="ga-hint">Pāda ' + dn(j + 2) + ' of ' + dn(v.p.length) + (wrong ? ' · ' + wrong + ' slip' + (wrong > 1 ? 's' : '') : '') + '</p>', ch.html);
+      shell('walk', named(v, j) + sofar(v, j, false) + '<p class="ga-hint">Pāda ' + dn(j + 2) + ' of ' + dn(v.p.length) + (wrong ? ' · ' + wrong + ' slip' + (wrong > 1 ? 's' : '') : '') + '</p>', ch.html);
       act(function (k, el) {
         if (!el || el.dataset.o === undefined) return;
         var o = ch.opts[+el.dataset.o], right = !!o.right;
