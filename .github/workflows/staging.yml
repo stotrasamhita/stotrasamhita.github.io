@@ -1,0 +1,18 @@
+name: Rebuild with staging
+# A push to the staging branch rebuilds the site from master's workflow (pages.yml), which
+# builds master at / and staging at /staging/. The deploy always runs on master.
+on:
+  push:
+    branches: [staging]
+
+permissions:
+  actions: write
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run Build and deploy site on master
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref master -R "$GITHUB_REPOSITORY"

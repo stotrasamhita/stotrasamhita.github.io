@@ -41,7 +41,7 @@
 
   function load() {
     if (pf) return Promise.resolve(pf);
-    return import('/pagefind/pagefind.js').then(function (m) { pf = m; return m.options({ excerptLength: 24 }).then(function () { return m; }); });
+    return import(location.pathname.replace(/search\/?$/, '') + 'pagefind/pagefind.js').then(function (m) { pf = m; return m.options({ excerptLength: 24 }).then(function () { return m; }); });
   }
 
   function run(q) {

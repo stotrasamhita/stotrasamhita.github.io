@@ -9,7 +9,8 @@
 (function () {
   var root = document.getElementById('ga');
   if (!root) return;
-  var KEY = 'gita-abhyasa', DAY = 864e5, IV = [0, 1, 3, 7, 16, 35, 90];
+  // on staging (/staging/) progress is kept apart from the live page's, starting from a copy of it
+  var STG = !!root.dataset.staging, KEY = STG ? 'gita-abhyasa-staging' : 'gita-abhyasa', DAY = 864e5, IV = [0, 1, 3, 7, 16, 35, 90];
   var TYPES = [
     ['cont', 'Continue the verse', 'from its first pāda'],
     ['chap', 'Which chapter', 'from any one pāda'],
@@ -33,12 +34,13 @@
   };
   var icon = function (t) { return '<svg class="ga-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICON[t] + '"/></svg>'; };
   var DIG = '०१२३४५६७८९';
+  var SITE = root.dataset.base.replace(/gita\/abhyasa\/$/, '');   // the site's root: / live, /staging/ on staging
   var dn = function (n) { return String(n).replace(/\d/g, function (d) { return DIG[d]; }); };
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
   var store = { p: {}, cfg: {} };
-  try { store = JSON.parse(localStorage.getItem(KEY)) || store; store.p = store.p || {}; store.cfg = store.cfg || {}; } catch (e) {}
+  try { store = JSON.parse(localStorage.getItem(KEY) || (STG && localStorage.getItem('gita-abhyasa'))) || store; store.p = store.p || {}; store.cfg = store.cfg || {}; } catch (e) {}
   // problem verses: cf {verse: {verse it was mixed up with: [times, its pāda, the other's pāda]}},
   // sl {verse: {pāda: slips}}, pb {verse: weight when it last left the list}, pc {verse: [good days, last good day]}
   ['cf', 'sl', 'pb', 'pc'].forEach(function (k) { store[k] = store[k] || {}; });
@@ -281,7 +283,7 @@
   function where(v) {
     var sp = v.s !== null && v.s !== undefined ? D.speakers[v.s] + ' उवाच' + (v.u ? ', ' + D.speakers[v.u[1]] + ' उवाच' : '') : '';
     return '<div class="ga-where"><span class="ga-ref">' + dn(v.c) + '.' + dn(v.v) + '</span> ' + esc(v.ch.name)
-      + (sp ? ' · ' + esc(sp) : '') + ' · <a href="' + v.ch.url + (v.id ? '#' + v.id : '') + '" target="_blank" rel="noopener">see it in the text</a></div>';
+      + (sp ? ' · ' + esc(sp) : '') + ' · <a href="' + SITE + v.ch.url.replace(/^\//, '') + (v.id ? '#' + v.id : '') + '" target="_blank" rel="noopener">see it in the text</a></div>';
   }
   function verse(v, opts) {     // opts.ans: indices of pādas to highlight as the answer
     opts = opts || {};
@@ -554,13 +556,13 @@
 
   // installable (static/gita/abhyasa/manifest.webmanifest, sw.js): works offline once opened
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/gita/abhyasa/sw.js', { scope: '/gita/abhyasa/' }).catch(function () {});
+    navigator.serviceWorker.register(root.dataset.base + 'sw.js', { scope: root.dataset.base }).catch(function () {});
     // this page's own bundles (fingerprinted names) and fonts, so the first visit already works offline
     if (window.caches) navigator.serviceWorker.ready.then(function () {
       var urls = Array.prototype.map.call(document.querySelectorAll('link[rel=stylesheet][href], script[src]'), function (el) { return el.href || el.src; })
         .filter(function (u) { return u.indexOf(location.origin) === 0 || u.indexOf('https://fonts.googleapis.com/') === 0; });
       if (window.SS_SANSCRIPT) urls.push(window.SS_SANSCRIPT);
-      caches.open('gita-abhyasa-v1').then(function (c) { urls.forEach(function (u) { c.match(u).then(function (hit) { if (!hit) c.add(u).catch(function () {}); }); }); });
+      caches.open(STG ? 'gaabhyasa-staging-v1' : 'gita-abhyasa-v1').then(function (c) { urls.forEach(function (u) { c.match(u).then(function (hit) { if (!hit) c.add(u).catch(function () {}); }); }); });
     });
   }
   var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;

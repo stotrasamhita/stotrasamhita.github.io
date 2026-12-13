@@ -6,5 +6,5 @@
 {{ if eq .Layout "search" }}{{ $js = $js | append (resources.Get "js/search.js") }}{{ end }}
 {{ if eq .Layout "abhyasa" }}{{ $js = $js | append (resources.Get "js/gita-abhyasa.js") }}{{ end }}
 {{ $b := $js | resources.Concat (printf "js/%s.js" (cond (eq .Layout "browse") "browse-all" (cond (eq .Layout "search") "search-all" (cond (eq .Layout "abhyasa") "abhyasa-all" "site")))) }}
-{{ if hugo.IsProduction }}{{ $b = $b | minify | fingerprint }}{{ end }}
+{{ if or hugo.IsProduction (eq hugo.Environment "staging") }}{{ $b = $b | minify | fingerprint }}{{ end }}
 <script src="{{ $b.RelPermalink }}" defer></script>

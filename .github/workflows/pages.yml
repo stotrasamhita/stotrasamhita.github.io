@@ -2,7 +2,7 @@ name: Build and deploy site
 on:
   push:
     branches: [master]
-  workflow_dispatch:
+  workflow_dispatch:      # also run by staging.yml when the staging branch is pushed
 
 permissions:
   contents: read
@@ -35,6 +35,33 @@ jobs:
       # data-pagefind-body (texts and tables of contents) into _site/pagefind/.
       - name: Build search index
         run: npx -y pagefind@1.5.2 --site _site
+
+      # Staging: the staging branch, when there is one, built at /staging/ (its own search
+      # index, no analytics, noindex, a banner on every page) to check changes before they
+      # go to master. staging.yml runs this workflow on master whenever staging is pushed.
+      - name: Look for a staging branch
+        id: stg
+        run: |
+          if git ls-remote --exit-code --heads origin staging >/dev/null; then echo "has=1" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Check out staging
+        if: steps.stg.outputs.has
+        uses: actions/checkout@v4
+        with:
+          ref: staging
+          path: staging-src
+
+      - name: Build staging
+        if: steps.stg.outputs.has
+        working-directory: staging-src/hugo
+        # links written as /… in the templates are made to point inside /staging/
+        env:
+          HUGO_CANONIFYURLS: 'true'
+        run: hugo --minify --environment staging --baseURL https://stotrasamhita.github.io/staging/ --destination ../../_site/staging
+
+      - name: Build staging search index
+        if: steps.stg.outputs.has
+        run: npx -y pagefind@1.5.2 --site _site/staging
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

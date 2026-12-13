@@ -5,6 +5,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+{{ if eq hugo.Environment "staging" }}<div class="staging-bar">Staging: changes waiting to go live · <a href="https://stotrasamhita.github.io{{ strings.TrimPrefix "/staging" .RelPermalink }}">the live page</a></div>{{ end }}
 {{ partial "mast.html" . }}
 {{/* Texts and their tables of contents go into the Pagefind search index
      (built after Hugo in pages.yml); listing and prose pages stay out. */}}
