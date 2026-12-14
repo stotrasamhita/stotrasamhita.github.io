@@ -354,7 +354,7 @@
     if (!TR) { loadTr(); return '<p class="ga-tr" data-tr="' + v.k + '"></p>'; }
     var m = TR.v[v.k]; if (!m) return '<p class="ga-tr ga-tr-none">No meaning for this verse yet.</p>';
     return '<p class="ga-tr" data-tr="' + v.k + '">' + esc(m[0]) + (m[1] ? ' <span class="ga-trg">(' + m[1].replace('-', '–') + ', rendered together)</span>' : '')
-      + (m[2] ? ' <span class="ga-trg">· draft</span>' : '') + '</p>';
+      + ' <span class="ga-trg">— after Mahādeva Śāstrī (1901), in modern English' + (m[2] ? '; draft' : '') + '</span></p>';
   }
   function loadTr() {
     if (trGet) return;
