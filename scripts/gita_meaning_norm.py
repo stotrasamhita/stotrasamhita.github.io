@@ -23,13 +23,16 @@ Kshetra Kshetrajna Adhibhuta Adhidaiva Adhidaivata Adhiyajna Adhyatma Akshara Av
 Dharma Adharma Svarga Maya Manas Buddhi Ahamkara Nirvana Sannyasa Sannyasin Hari Mahesvara Visvarupa Devatas""".split()
 # right as they are, though near a name: never to be 'corrected'
 KEEP = """Guru Gurus Amrita Vaisvanara Danavas Daityas Sadhyas Suras Kama Vasava Vedanta Mahadeva Saint Paths Kshetras Yogas
-Uttamaujas Matrikas Pretas Kauravas Achyuta Purushottama Janaka Vedanta Sama Maya Yoga-Maya""".split()
+Uttamaujas Bhoja Marichi Diti Parantapa Visvas Ushmapas Matrikas Pretas Kauravas Achyuta Purushottama Janaka Vedanta Sama Maya Yoga-Maya""".split()
 NAMESET = set(NAMES) | set(KEEP)
 LOW = {re.sub(r"[^a-z]", "", n.lower()): n for n in NAMES + KEEP}
-TERMS = "prana pranayama pinda tyaga brahmanas rishis yajna mantra maharatha maharathas samsara sannyasa sannyasin akasa asat sat guna gunas buddhi manas".split()
+TERMS = "kratu prana pranayama pinda tyaga brahmanas rishis yajna mantra maharatha maharathas samsara sannyasa sannyasin akasa asat sat guna gunas buddhi manas".split()
 FIX = {"T^ik": "Rik", "FiVidns": "Pandu's", "Pkndu": "Pandu", "P&wrfava": "Pandava", "Pjlwrfavas": "Pandavas", "Oiii": "Om",
        "Aladhusudana": "Madhusudana", "Brglhmanas": "Brahmanas", "Br4hmana": "Brahmana", "Brcihma": "Brahma",
-       "S22": "see", "Lsvara": "Isvara", "Vish;Ri": "Vishnu", "rAni/avas": "Pandavas", "tl\\c": "the", "tl\\o": "the", "saj^cs": "sages", "M&y&": "Maya", "p\\)idsi": "pinda", "M^tnkas": "Matrikas", "sai;c": "sage",
+       "S22": "see", "Lsvara": "Isvara", "Vish;Ri": "Vishnu", "rAni/avas": "Pandavas", "tl\\c": "the", "tl\\o": "the", "saj^cs": "sages", "M&y&": "Maya", "iishis": "Rishis", "ivishis": "Rishis", "iiharata": "Bharata", "kratii": "kratu", "pervadcst": "pervade", "Immeasureable": "Immeasurable",
+       "Dhntar4shras": "Dhritarashtra's", "Dhritarsl,shra's": "Dhritarashtra's", "Dhritarfitshto": "Dhritarashtra",
+       "Dlmtar&sh/ra": "Dhritarashtra", "intelHgence": "intelligence", "sa;;zkara": "sankara", "cuhninates": "culminates",
+       "perfectionwin": "perfection", "Adhibiita": "Adhibhuta", "sawnysa": "sannyasa", "Tfi,masic": "Tamasic", "wricked": "wicked", "tiio": "the", "ssers": "seers", "(suchy": "(such)", "truthknower": "truth-knower", "Tik": "Rik", "p\\)idsi": "pinda", "M^tnkas": "Matrikas", "sai;c": "sage",
        "Stldra": "Sudra", "*A'": "'A'", "Vish«u*s": "Vishnu's", "'^ho": "Who", "gu7;a": "guna", "1)^": "be", "dvanAva": "dvandva", "scripture-hiw": "scripture-law"}
 GARB = re.compile(r"[^A-Za-z'\-]")
 
@@ -39,6 +42,7 @@ def fixname(w, vocab):
     pre, body, post = core.groups()
     poss = ''
     if body.endswith("'s"): body, poss = body[:-2], "'s"
+    if body in FIX: return pre + FIX[body] + poss + post
     if not body or body in NAMESET or ',' in body or (('-' in body or body[:1].islower()) and not GARB.search(body.replace('-', ''))): return w
     if body in ('LUST', 'WRATH'): return w
     if body in FIX: return pre + FIX[body] + poss + post
@@ -111,12 +115,74 @@ def modern(t, vocab):
         out.append(pre + case(x, new) + post if new else w)
     return ''.join(out)
 
+def suspects(t, vocab):
+    """The words of t that look like the scan's errors: specks, stray letters, words the book never uses."""
+    out = []
+    for w in t.split():
+        x = re.sub(r"^[\"'(]+|[\"'),.;:?!—–]+$", "", w)
+        if x in ('&c', 'etc'): continue
+        if not x or x in ('—', '–', '-'): 
+            if re.fullmatch(r"[-.,;:'\"]{2,}", w): out.append(w)
+            continue
+        if GARB.search(x.replace('-', '')) or re.search(r"\d", x): out.append(w); continue
+        if len(x) == 1 and x not in ('a', 'A', 'I', 'O'): out.append(w); continue
+        if any(not real(p, vocab) for p in x.split('-') if p): out.append(w)
+    return out
+
+def real(w, vocab):
+    """A word, a name, or a regular derivative of one (endeavouring, unmanliness, supportless, Pandu's)."""
+    if w.endswith("'s"): w = w[:-2]
+    if w in NAMESET or w.lower() in TERMS: return True
+    lw = w.lower()
+    if vocab.get(lw, 0) >= 2: return True
+    forms = {lw.replace('our', 'or'), re.sub(r"is(e|ed|es|ing|ation)$", r"iz\1", lw), re.sub(r"ll(ed|ing|ous|er)$", r"l\1", lw),
+             re.sub(r"([^aeiou])re$", r"\1er", lw)}
+    for pre in ('un', 'in', 'non', 'self', 're', 'dis', 'well', 'ever', 'all', 'over', 'out'):
+        if lw.startswith(pre) and len(lw) > len(pre) + 3: forms.add(lw[len(pre):])
+    for suf, add in (('ness', ''), ('less', ''), ('ly', ''), ('ment', ''), ('ive', 'e'), ('ive', ''), ('ed', ''), ('ed', 'e'),
+                     ('er', ''), ('er', 'e'), ('ers', ''), ('s', ''), ('es', ''), ('ing', ''), ('ing', 'e'), ('ising', 'ize')):
+        for f in list(forms):
+            if f.endswith(suf) and len(f) > len(suf) + 2: forms.add(f[:-len(suf)] + add)
+    return any(vocab.get(f, 0) >= 2 for f in forms) or any(f in NAMESET for f in (w, w.capitalize()))
+
 def settle(a, b, vocab):
-    """Of the two scans' readings, the one whose words are more often real."""
-    score = lambda s: sum(1 for w in s.split() if GARB.search(re.sub(r"^[\"'(]+|[\"'),.;:?!]+$", "", w).replace('-', ''))
-                          or (re.sub(r"[^a-z]", "", w.lower()) not in vocab and fixname(w, vocab) == w and w[:1].isupper()))
+    """Of the two scans' readings, the one with fewer suspect words (then the one with longer known words)."""
     a, b = a.strip(), b.strip()
-    return b if b and score(b) < score(a) else a
+    if not b: return a
+    if not a: return b
+    sa, sb = len(suspects(a, vocab)), len(suspects(b, vocab))
+    if sa != sb: return a if sa < sb else b
+    known = lambda s: sum(len(w) for w in re.findall(r"[A-Za-z]+", s) if vocab.get(w.lower(), 0) >= 2 or w in NAMESET)
+    return b if known(b) > known(a) else a
+
+# the OCR's usual confusions, tried one at a time on a word that is not a word
+EDITS = [("ii", "u"), ("ii", "fi"), ("ii", "ti"), ("rn", "m"), ("tl", "ti"), ("li", "h"), ("h", "li"), ("hn", "lmi"), ("c", "e"),
+         ("e", "c"), ("n", "o"), ("i", "l"), ("l", "i"), ("1", "l"), ("3", "e"), ("0", "o"), ("S", "s"), ("tt", "t")]
+
+def repair(w, vocab):
+    m = re.match(r"^([\"'(]*)([A-Za-z0-9]+)([\"'),.;:?!]*)$", w)
+    if not m: return w
+    pre, x, post = m.groups()
+    if real(x, vocab) or len(x) < 3: return w
+    if x.endswith('t') and real(x[:-1], vocab): return pre + x[:-1] + post      # a footnote dagger read as t
+    for a, b in EDITS:
+        i = x.find(a)
+        while i >= 0:
+            y = x[:i] + b + x[i + len(a):]
+            if real(y, vocab) and (vocab.get(y.lower(), 0) >= 5 or y in NAMESET): return pre + y + post
+            i = x.find(a, i + 1)
+    return w
+
+def check(t, n, vocab):
+    """Why a normalised meaning (of n verses) still wants a look; empty if it reads clean."""
+    why = []
+    bad = suspects(t, vocab)
+    if bad: why.append('OCR: ' + ' '.join(bad[:6]))
+    if re.search(r"[\w-]$", t): why.append('may be cut short')
+    if t[:1].islower(): why.append('starts mid-sentence')
+    if len(t) < 45 * n: why.append('very short')
+    if len(t) > 320 * n: why.append('may include commentary')
+    return why
 
 # a gloss of the commentary that the draft kept after the verse: a phrase of the verse, then ':' (OCR ';')
 GLOSS = re.compile(r"(?<=[.?!]) (?:[A-Z][\w'\- ]{0,40}(?:[;:]| ?, etc\.)|Such being the case|Moreover|Wherefore\?|The reply follows|Why\?)")
@@ -137,6 +203,14 @@ def normalise(t, vocab):
     t = re.sub(r"(?<=\s)[\*\^■§†‡]+(?=\s|$)", "", t)          # footnote marks
     t = ' '.join(fixname(w, vocab) for w in t.split())
     t = re.sub(r"\bMc\b", "Me", t)
+    toks = []
+    for w in t.split():
+        core = w.strip('"\'(),.;:?!')
+        if core in ('t', 'J', 'f', 'i', 'v') or (core == '' and w not in ('—', '–', '-', '"', "'")):   # daggers, specks
+            if toks and re.search(r"[,.;:?!]$", w) and not re.search(r"[,.;:?!]$", toks[-1]): toks[-1] += w[-1]
+            continue
+        toks.append(repair(w, vocab))
+    t = ' '.join(toks)
     t = re.sub(r"\b([Dd])o thou not\b", r"\1o not", t)        # do thou not grieve: do not grieve
     # the imperative with thou: know thou, do thou fight, be thou: know, fight, be
     t = re.sub(r"\b([Dd])o thou (\w)", lambda m: (m.group(2).upper() if m.group(1) == 'D' else m.group(2)), t)
@@ -147,4 +221,5 @@ def normalise(t, vocab):
     if t.count('"') % 2: t = t.replace('"', '')
     t = re.sub(r'" (?=\w)', '"', t)
     t = re.sub(r"\s+([,;:\.\?!])", r"\1", re.sub(r"\s+", " ", t)).strip()
+    t = re.sub(r'([.?!]")(?=[A-Z])', r"\1 ", t)
     return t
