@@ -11,3 +11,5 @@ _asset_bundler_cache
 hugo/public/
 hugo/resources/
 hugo/.hugo_build.lock
+# Python bytecode
+__pycache__/

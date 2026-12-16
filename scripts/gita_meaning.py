@@ -9,7 +9,8 @@ repo (translations/mahadeva-sastri-1901/mahadeva-sastri-1901.md).
 translates together ("1.20-22"), or "" for one verse; state is 2 if the meaning still shows
 OCR errors or looks incomplete (listed in to-check.md beside the draft), 1 while the block
 still holds the draft's marks. The text is normalised for display (scripts/gita_meaning_norm.py):
-names put right, the scans' disagreements settled, the English of 1901 made modern.
+names put right and spelt in IAST (iast.tsv beside the draft), the scans' disagreements
+settled, the English of 1901 made modern.
 """
 import collections
 import gzip
@@ -19,7 +20,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from gita_meaning_norm import normalise, check                    # noqa: E402
+from gita_meaning_norm import normalise, check, iast, read_iast                   # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 OUT = REPO_ROOT / "hugo" / "static" / "data" / "gita-meaning.json"
@@ -28,6 +29,7 @@ OUT = REPO_ROOT / "hugo" / "static" / "data" / "gita-meaning.json"
 def main(gita):
     src = Path(gita) / "translations" / "mahadeva-sastri-1901" / "mahadeva-sastri-1901.md"
     text = src.read_text(encoding="utf-8")
+    spell = read_iast(src.parent / "iast.tsv")      # the names in IAST, as listed beside the draft
     # the book's own words, counted over both scans' readings: a word seen often is a real word
     vocab = collections.Counter(w.lower() for w in re.findall(r"(?<![^\s(\"'])[A-Za-z]+(?=[\s,.;:?!)\"']|$)", text))
     # and an English word list (scripts/data/README.md), so a real word is never taken for an OCR error
@@ -49,6 +51,7 @@ def main(gita):
         t = normalise(t, vocab)
         why = check(t, int(b) - int(a) + 1, vocab)
         if why: report.append((label, why, scan))
+        t = iast(t, spell)
         for v in range(int(a), int(b) + 1):
             out["%s.%d" % (ch, v)] = [t, label if b != a else "", 2 if why else rough]
     # the list for proofreading, beside the draft in the gita repo

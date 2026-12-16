@@ -17,7 +17,7 @@
     ['next', 'The next verse', 'from the whole verse before it'],
     ['gap', 'The missing pāda', 'one pāda left out'],
     ['prev', 'The previous verse', 'from the verse after it'],
-    ['num', 'From its number', '२.४७ → the verse'],
+    ['num', 'From its number', '2.47 → the verse'],
     ['last', 'From the last pāda', 'back to its beginning'],
     ['ant', 'Antyākṣarī', 'a verse from the last syllable'],
     ['fork', 'Which pāda comes next', 'at the verse’s most confusable turn', 1],
@@ -40,7 +40,8 @@
   var icon = function (t) { return '<svg class="ga-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICON[t] + '"/></svg>'; };
   var DIG = '०१२३४५६७८९';
   var SITE = root.dataset.base.replace(/gita\/abhyasa\/$/, '');   // the site's root: / live, /staging/ on staging
-  var dn = function (n) { return String(n).replace(/\d/g, function (d) { return DIG[d]; }); };
+  // numbers in Devanagari (१२.५) or as 12.5, as the reader chooses (store.cfg.num)
+  var dn = function (n) { return store.cfg.num === 'en' ? String(n) : String(n).replace(/\d/g, function (d) { return DIG[d]; }); };
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
@@ -65,26 +66,53 @@
 
   // ---------- setup ----------
   function setup() {
-    var cfg = store.cfg, chosen = cfg.chaps || [1];
-    $('ga-chaps').innerHTML = '<button type="button" class="ga-all" data-all="1">All</button>' + D.chapters.map(function (ch) {
-      return '<label class="ga-chap"><input type="checkbox" value="' + ch.n + '"' + (chosen.indexOf(ch.n) >= 0 ? ' checked' : '') + '>'
-        + '<span><b>' + dn(ch.n) + '</b> ' + esc(ch.name) + '</span></label>';
-    }).join('');
-    var types = cfg.types || ['cont', 'chap', 'next', 'gap'];
-    var chip = function (t) {
-      return '<label class="ga-type"><input type="checkbox" value="' + t[0] + '"' + (types.indexOf(t[0]) >= 0 ? ' checked' : '') + '>'
-        + icon(t[0]) + '<span><b>' + t[1] + '</b><small>' + t[2] + '</small></span></label>';
-    };
-    $('ga-types').innerHTML = TYPES.filter(function (t) { return !t[3]; }).map(chip).join('');
-    $('ga-tough').innerHTML = TYPES.filter(function (t) { return t[3]; }).map(chip).join('');
+    var cfg = store.cfg;
+    drawChoices();
+    $('ga-setup').addEventListener('change', function (ev) {
+      if (ev.target.id === 'ga-num') { store.cfg.num = ev.target.value; save(); drawChoices(true); map(); resumeOffer(); }
+      folds();
+    });
     if (cfg.count !== undefined) $('ga-count').value = cfg.count;
     if (cfg.order) $('ga-order').value = cfg.order;
+    if (cfg.num) $('ga-num').value = cfg.num;
     $('ga-chaps').addEventListener('click', function (ev) {
       if (!ev.target.closest('[data-all]')) return;
       var boxes = $('ga-chaps').querySelectorAll('input'), on = Array.prototype.some.call(boxes, function (b) { return !b.checked; });
       boxes.forEach(function (b) { b.checked = on; });
+      folds();
     });
     $('ga-go').addEventListener('click', function () { start(false); });
+    $('ga-res').addEventListener('click', resume);
+    resumeOffer();
+    setupRest();
+  }
+  // the chapters and kinds of question, keeping what is ticked (or, at first, what was chosen last time)
+  function drawChoices(keep) {
+    var cfg = store.cfg, ticked = function (id) { return Array.prototype.filter.call($(id).querySelectorAll('input'), function (b) { return b.checked; }).map(function (b) { return b.value; }); };
+    var chosen = keep ? ticked('ga-chaps').map(Number) : cfg.chaps || [1];
+    var types = keep ? ticked('ga-types').concat(ticked('ga-tough')) : cfg.types || ['cont', 'chap', 'next', 'gap'];
+    $('ga-chaps').innerHTML = '<button type="button" class="ga-all" data-all="1">All</button>' + D.chapters.map(function (ch) {
+      return '<label class="ga-chap"><input type="checkbox" value="' + ch.n + '"' + (chosen.indexOf(ch.n) >= 0 ? ' checked' : '') + '>'
+        + '<span><b>' + dn(ch.n) + '</b> ' + esc(ch.name) + '</span></label>';
+    }).join('');
+    var chip = function (t) {
+      return '<label class="ga-type"><input type="checkbox" value="' + t[0] + '"' + (types.indexOf(t[0]) >= 0 ? ' checked' : '') + '>'
+        + icon(t[0]) + '<span><b>' + t[1] + '</b><small>' + t[2].replace(/\d+/g, dn) + '</small></span></label>';
+    };
+    $('ga-types').innerHTML = TYPES.filter(function (t) { return !t[3]; }).map(chip).join('');
+    $('ga-tough').innerHTML = TYPES.filter(function (t) { return t[3]; }).map(chip).join('');
+    folds();
+  }
+  // the one-line summaries the folded choices show
+  function folds() {
+    var cs = Array.prototype.filter.call($('ga-chaps').querySelectorAll('input'), function (b) { return b.checked; }).map(function (b) { return +b.value; });
+    var ts = Array.prototype.filter.call($('ga-setup').querySelectorAll('.ga-types input'), function (b) { return b.checked; }).map(function (b) { return b.value; });
+    $('ga-chsum').textContent = !cs.length ? 'none chosen' : cs.length === D.chapters.length ? 'all ' + dn(cs.length)
+      : cs.length === 1 ? dn(cs[0]) + ' ' + D.chapters.filter(function (c) { return c.n === cs[0]; })[0].name : cs.map(dn).join(', ');
+    $('ga-tysum').textContent = !ts.length ? 'none chosen' : TYPES.filter(function (t) { return ts.indexOf(t[0]) >= 0; }).map(function (t) { return t[1]; }).join(' · ');
+  }
+  function setupRest() {
+    var cfg = store.cfg;
     $('ga-drill').addEventListener('click', function () { start(true); });
     if (cfg.mix === false) $('ga-mix').checked = false;
     if (cfg.lnum) $('ga-lnum').value = cfg.lnum;
@@ -107,7 +135,7 @@
   }
   function readCfg() {
     var pick = function (id) { return Array.prototype.filter.call($(id).querySelectorAll('input'), function (b) { return b.checked; }).map(function (b) { return b.value; }); };
-    store.cfg = { chaps: pick('ga-chaps').map(Number), types: pick('ga-types').concat(pick('ga-tough')), count: +$('ga-count').value, order: $('ga-order').value, mix: $('ga-mix').checked, typed: !!(store.cfg && store.cfg.typed), lnum: +$('ga-lnum').value };
+    store.cfg = { chaps: pick('ga-chaps').map(Number), types: pick('ga-types').concat(pick('ga-tough')), count: +$('ga-count').value, order: $('ga-order').value, mix: $('ga-mix').checked, typed: !!(store.cfg && store.cfg.typed), lnum: +$('ga-lnum').value, num: $('ga-num').value };
     save();
     return store.cfg;
   }
@@ -189,6 +217,7 @@
   }
   function grade(v, q) {          // q: 0 again, 1 hard, 2 good, 3 easy
     cureStep(v, q);
+    if (S && !st(v) && q >= 2) S.knew = (S.knew || 0) + 1;
     var now = Date.now(), s = st(v) || [0, now, 0, 0], b = s[0];
     s[2]++;
     if (q === 0) { if (b > 0) s[3]++; b = 0; s[1] = now + 60e3; }
@@ -205,9 +234,14 @@
   function start(drill) {
     var cfg = readCfg();
     if (drill) return startDrill(cfg);
-    if (!cfg.chaps.length || !cfg.types.length) { $('ga-status').textContent = 'Choose at least one chapter and one kind of question.'; return; }
+    if (!cfg.chaps.length || !cfg.types.length) {
+      $('ga-status').textContent = 'Choose at least one chapter and one kind of question.';
+      $(cfg.chaps.length ? 'ga-ftypes' : 'ga-fchaps').open = true;
+      return;
+    }
     var scope = all.filter(function (v) { return cfg.chaps.indexOf(v.c) >= 0; });
-    S = { cfg: cfg, scope: scope, n: 0, ok: 0, recent: [], introduced: 0, cured: 0, times: [] };
+    S = { cfg: cfg, scope: scope, n: 0, ok: 0, recent: [], introduced: 0, knew: 0, asked: {}, cured: 0, times: [] };
+    delete store.res; save();
     $('ga-setup').hidden = true; $('ga-play').hidden = false;
     next();
   }
@@ -226,6 +260,8 @@
   }
   function finish() {
     var s = S; S = null;
+    if (s && !s.drill && !s.learn) { delete store.res; save(); }
+    resumeOffer();
     $('ga-play').hidden = true; $('ga-setup').hidden = false;
     $('ga-status').textContent = s && s.n ? 'Last round: ' + s.ok + ' of ' + s.n + ' recalled.' : '';
     map();
@@ -233,7 +269,8 @@
   }
   function choose() {
     var now = Date.now(), scope = S.scope, recent = S.recent;
-    var fresh = function (v) { return recent.indexOf(v.k) < 0; };
+    var near = recent.slice(-6), fresh = function (v) { return near.indexOf(v.k) < 0; };
+    var asked = S.asked || {}, times = function (v) { return asked[v.k] || 0; };
     if (S.cfg.mix !== false && S.n % 5 === 4) {     // one question in five: a problem verse
       var pv = probList().filter(function (v) { return fresh(v) && scope.indexOf(v) >= 0; });
       if (pv.length) return pv[0];
@@ -242,12 +279,15 @@
       .sort(function (a, b) { return st(a)[1] - st(b)[1]; });
     if (due.length) return due[0];
     var unseen = scope.filter(function (v) { return !st(v); });
-    if (unseen.length && S.introduced < 5 + S.n / 4) {
+    // new verses a few at a time, but those recalled well at first sight do not count: one who
+    // already knows the chapter meets new verses all the round
+    if (unseen.length && S.introduced - (S.knew || 0) < 5 + S.n / 4) {
       return S.cfg.order === 'rand' ? unseen[Math.floor(Math.random() * unseen.length)] : unseen[0];
     }
-    // nothing due: review ahead among verses already met, the least known and soonest due first
-    var pool = scope.filter(function (v) { return st(v) && fresh(v); }).sort(function (a, b) {
-      return (level(a) - level(b)) || (st(a)[1] - st(b)[1]);
+    // nothing due: review ahead among verses already met and not asked in the last dozen questions,
+    // those asked least in this round first, then the least known and soonest due
+    var pool = scope.filter(function (v) { return st(v) && recent.indexOf(v.k) < 0; }).sort(function (a, b) {
+      return (times(a) - times(b)) || (level(a) - level(b)) || (st(a)[1] - st(b)[1]);
     });
     if (!pool.length) {          // few verses met so far: anything but the one just asked
       var last = recent[recent.length - 1];
@@ -269,16 +309,47 @@
     }
     if (S.cfg.count && S.n >= S.cfg.count) return summary();
     var v = choose();
-    S.recent.push(v.k); if (S.recent.length > Math.min(6, S.scope.length - 1)) S.recent.shift();
+    S.recent.push(v.k); if (S.recent.length > Math.min(12, S.scope.length - 1)) S.recent.shift();
     if (!st(v)) S.introduced++;
+    S.asked = S.asked || {}; S.asked[v.k] = (S.asked[v.k] || 0) + 1;
     var types = S.cfg.types.filter(function (t) { return TYPES.some(function (x) { return x[0] === t; }); }).filter(function (t) { return usable(t, v); });
     var t = types[Math.floor(Math.random() * types.length)] || 'cont';
     S.n++;
+    keep(v, t);
     ask(t, v);
   }
+  // ---------- an unfinished round, to resume (only the latest; offered for a week) ----------
+  function keep(v, t) {
+    store.res = { cfg: S.cfg, n: S.n, ok: S.ok, recent: S.recent, introduced: S.introduced, knew: S.knew || 0, asked: S.asked,
+      cured: S.cured, times: S.times.slice(-100), k: v.k, t: t, at: Date.now() };
+    save();
+  }
+  function resumable() {
+    var r = store.res;
+    if (!r || !byKey[r.k] || Date.now() - r.at > 7 * DAY) return null;
+    if (r.cfg.count && r.n > r.cfg.count) return null;
+    return r;
+  }
+  function resumeOffer() {
+    var r = resumable();
+    $('ga-resume').hidden = !r;
+    if (!r) return;
+    $('ga-resinfo').textContent = 'the round left at ' + (r.cfg.count ? dn(r.n - 1) + ' of ' + dn(r.cfg.count) : dn(r.n - 1))
+      + ' · ch. ' + (r.cfg.chaps.length === D.chapters.length ? 'all' : r.cfg.chaps.map(dn).join(', '));
+  }
+  function resume() {
+    var r = resumable(); if (!r) return resumeOffer();
+    var v = byKey[r.k];
+    S = { cfg: r.cfg, scope: all.filter(function (w) { return r.cfg.chaps.indexOf(w.c) >= 0; }), n: r.n, ok: r.ok, recent: r.recent || [],
+      introduced: r.introduced || 0, knew: r.knew || 0, asked: r.asked || {}, cured: r.cured || 0, times: r.times || [] };
+    S.cfg.typed = store.cfg.typed;
+    S.qslip = {};
+    $('ga-setup').hidden = true; $('ga-play').hidden = false;
+    ask(r.t, v);
+  }
   function usable(t, v) {
-    if (t === 'next') return !!all[v.i + 1];
-    if (t === 'prev') return !!all[v.i - 1];
+    if (t === 'next') return !!all[v.i - 1];     // v is the verse recalled, from the one before it
+    if (t === 'prev') return !!all[v.i + 1];     // or from the one after it
     if (t === 'ant') return !!antKey(v);
     if (t === 'gap') return v.p.length > 2;
     if (t === 'fork') return v.p.length > 1 || !!all[v.i + 1];
@@ -441,15 +512,15 @@
       var masked = { p: p.map(function (x, i) { return i === g ? '＿＿＿＿＿' : x; }), v: v.v, u: v.u };
       cue = verse(masked); show = verse(v, { ans: [g] });
     }
+    // the next (or previous) verse: v, the verse chosen, is the one to recall (and the one whose
+    // progress is kept); the verse before (or after) it is the cue
     if (t === 'next') {
-      var w = all[v.i + 1];
-      cue = verse(v) + '<p class="ga-hint">' + (w.c !== v.c ? 'The next chapter begins:' : 'And then?') + '</p>';
-      show = verse(w); shownV = w;
+      var w = all[v.i - 1];
+      cue = verse(w) + '<p class="ga-hint">' + (w.c !== v.c ? 'The next chapter begins:' : 'And then?') + '</p>';
     }
     if (t === 'prev') {
-      var u = all[v.i - 1];
-      cue = verse(v) + '<p class="ga-hint">' + (u.c !== v.c ? 'The chapter before ends:' : 'And before it?') + '</p>';
-      show = verse(u); shownV = u;
+      var u = all[v.i + 1];
+      cue = verse(u) + '<p class="ga-hint">' + (u.c !== v.c ? 'The chapter before ends:' : 'And before it?') + '</p>';
     }
     if (t === 'ant') return antyakshari(v);
     // the answer, when typed: the pāda (or the opening pāda of the verse) asked for
@@ -824,6 +895,7 @@
 
   function summary() {
     counter();
+    if (!S.drill && !S.learn) { delete store.res; save(); }
     var known = all.filter(function (v) { return S.scope.indexOf(v) >= 0 && level(v) >= 3; }).length;
     var left = probList().length;
     var avg = S.times && S.times.length ? S.times.reduce(function (a, b) { return a + b; }, 0) / S.times.length : 0;

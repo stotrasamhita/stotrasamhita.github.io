@@ -498,6 +498,24 @@ body.has-mj-bar { padding-bottom: 56px; }
 :root[data-theme="dark"] .ga-go, :root[data-theme="dark"] .ga-main { color: #1E1826; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ga-go, :root:not([data-theme="light"]) .ga-main { color: #1E1826; } }
 .ga-status { color: var(--muted); }
+/* the chapters and kinds of question, folded to one line each so Begin shows without scrolling */
+#ga-setup { margin-top: -30px; }    /* closer to the header than the site's 52px, so Begin shows on a phone */
+.ga-fold { border: 1px solid var(--line); border-radius: 10px; background: var(--card); margin-top: 8px; }
+.ga-fold + .ga-row { margin-top: 14px; }
+.ga-fold > summary { list-style: none; cursor: pointer; padding: 8px 14px; display: flex; gap: 10px; align-items: baseline; }
+.ga-fold > summary::-webkit-details-marker { display: none; }
+.ga-fold > summary b { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; flex: none; }
+.ga-fsum { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }
+#ga-chsum { font-family: var(--f-deva); }
+.ga-fold > summary::after { content: "change ▸"; flex: none; font-size: 13px; color: var(--accent); }
+.ga-fold[open] > summary::after { content: "done ▾"; }
+.ga-fold[open] > summary { border-bottom: 1px solid var(--line); }
+.ga-fold > .ga-chaps, .ga-fold > .ga-types, .ga-fold > .ga-sub, .ga-fold > .ga-hint { margin-left: 12px; margin-right: 12px; }
+.ga-fold > .ga-chaps:first-of-type, .ga-fold > .ga-types:first-of-type { margin-top: 12px; }
+.ga-fold > :last-child { margin-bottom: 12px; }
+.ga-resume { display: flex; gap: 12px; align-items: center; margin: 0 0 10px; padding: 8px 10px; border: 1px solid var(--accent); border-radius: 10px; background: var(--soft); }
+.ga-resume .ga-go { padding: 7px 16px; flex: none; }
+.ga-resume .ga-hint { font-size: 14px; line-height: 1.35; }
 .ga-sum { text-transform: none; letter-spacing: 0; font-weight: 400; }
 .ga-map { display: grid; gap: 3px; }
 .ga-mrow { display: flex; gap: 8px; align-items: center; }

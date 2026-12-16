@@ -75,7 +75,7 @@ WITH_THOU = {'art': 'are', 'hast': 'have', 'wast': 'were', 'wert': 'were', 'dost
 IMPER = ("know hear see fight arise be behold abandon take learn tell perform cast yield seek resort give look act become "
          "listen understand fix remember worship mark practise rest abide renounce conquer slay go devote offer come stand "
          "dwell think meditate engage strive enjoy attain").split()
-OLD = {'whoso': 'whoever', 'unto': 'to', 'oughtst': 'ought', 'oughtest': 'ought'}
+OLD = {'whoso': 'whoever', 'unto': 'to', 'oughtst': 'ought', 'oughtest': 'ought', 'oughtes': 'ought', 'thinkest': 'think', 'methinks': 'I think'}
 ETH = {'hath': 'has', 'doth': 'does', 'saith': 'says', 'goeth': 'goes'}
 PRON = {'thou': 'you', 'thee': 'you', 'thy': 'your', 'thine': 'your', 'ye': 'you', 'thyself': 'yourself', 'yourselves': 'yourselves'}
 
@@ -223,3 +223,25 @@ def normalise(t, vocab):
     t = re.sub(r"\s+([,;:\.\?!])", r"\1", re.sub(r"\s+", " ", t)).strip()
     t = re.sub(r'([.?!]")(?=[A-Z])', r"\1 ", t)
     return t
+
+
+def read_iast(path):
+    """The IAST list beside the draft (iast.tsv): {spelling, lowercased: IAST}."""
+    m = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip() and not line.startswith("#"):
+            a, b = line.split("\t")
+            m[a.strip().lower()] = b.strip()
+    return m
+
+
+def iast(t, table):
+    """Names and Sanskrit words in their IAST spelling (Krishna: Kṛṣṇa), whole words only,
+    a capital at the start kept; each part of a hyphened word on its own (Sama-Veda)."""
+    t = re.sub(r"Dhritarsl,shra", "Dhritarashtra", t)
+    t = t.replace("Kunti-Bhoja", "Kuntibhoja")
+    def one(m):
+        w = m.group(0); x = table.get(w.lower())
+        if not x: return w
+        return x[:1].upper() + x[1:] if w[:1].isupper() else x[:1].lower() + x[1:]
+    return re.sub(r"[A-Za-z]+", one, t)

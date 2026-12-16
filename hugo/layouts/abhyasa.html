@@ -13,17 +13,26 @@
 </header>
 <div class="ga" id="ga" data-src="{{ "data/gita-verses.json" | absURL }}" data-base="{{ "gita/abhyasa/" | absURL }}" data-vani="https://stotrasamhita.github.io/gita-vani/"{{ if eq hugo.Environment "staging" }} data-staging="1"{{ end }} data-mean="{{ "data/gita-meaning.json" | absURL }}">
   <section id="ga-setup" class="ga-setup">
-    <h2>Chapters</h2>
-    <div class="ga-chaps" id="ga-chaps"></div>
-    <h2>Questions</h2>
-    <div class="ga-types" id="ga-types"></div>
-    <h3 class="ga-sub">Tough: choose among look-alike pādas</h3>
-    <p class="ga-hint">The wrong choices are pādas that follow a pāda ending in the same word somewhere else in the Gītā, the places where recitation tends to slip.</p>
-    <div class="ga-types" id="ga-tough"></div>
+    <div class="ga-resume" id="ga-resume" hidden>
+      <button type="button" class="ga-go" id="ga-res">Resume</button>
+      <span class="ga-hint" id="ga-resinfo"></span>
+    </div>
+    <details class="ga-fold" id="ga-fchaps">
+      <summary><b>Chapters</b> <span class="ga-fsum" id="ga-chsum"></span></summary>
+      <div class="ga-chaps" id="ga-chaps"></div>
+    </details>
+    <details class="ga-fold" id="ga-ftypes">
+      <summary><b>Questions</b> <span class="ga-fsum" id="ga-tysum"></span></summary>
+      <div class="ga-types" id="ga-types"></div>
+      <h3 class="ga-sub">Tough: choose among look-alike pādas</h3>
+      <p class="ga-hint">The wrong choices are pādas that follow a pāda ending in the same word somewhere else in the Gītā, the places where recitation tends to slip.</p>
+      <div class="ga-types" id="ga-tough"></div>
+    </details>
     <div class="ga-row">
-      <label>Questions <select id="ga-count"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option><option value="0">no end</option></select></label>
-      <label>New verses <select id="ga-order"><option value="seq">in order</option><option value="rand">at random</option></select></label>
       <button type="button" class="ga-go" id="ga-go">Begin</button>
+      <label>How many <select id="ga-count"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option><option value="0">no end</option></select></label>
+      <label>New verses <select id="ga-order"><option value="seq">in order</option><option value="rand">at random</option></select></label>
+      <label>Numbers <select id="ga-num"><option value="dn">१२.५</option><option value="en">12.5</option></select></label>
       <span class="ga-status" id="ga-status"></span>
     </div>
     <h2>Learn new verses</h2>
@@ -56,6 +65,7 @@
         <li><b>Tough questions.</b> Choose the next pāda among look-alikes: pādas that follow a pāda ending in the same word elsewhere in the Gītā, the very places where recitation tends to slip. Or go through a whole verse that way.</li>
         <li><b>Spacing.</b> After each verse you say how well you recalled it. A verse recalled well comes back after a day, then 3, 7, 16, 35 and 90 days; a verse you could not recall comes back within the round.</li>
         <li><b>Problem verses.</b> Verses forgotten, or mixed up with another, three times or more are gathered for extra practice: the two verses side by side, then the verse pāda by pāda, then the pāda where it slips.</li>
+        <li><b>Resume.</b> A round left unfinished (the page closed, the phone put away) is offered again with Resume, at the question you left; only the latest, for a week. Begin starts a new round in its place.</li>
         <li><b>Your progress</b> stays in this browser, on this device. Save it to a file to carry it to another device. The page can be installed as an app and works offline.</li>
       </ul>
       <p>कण्ठस्थीकरणम्, learning by heart, has a very important place in our learning and in our saṃskṛti. A verse held in the heart stays with us, and comes back to us when we need it.</p>
