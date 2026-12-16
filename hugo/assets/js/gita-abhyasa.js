@@ -51,6 +51,9 @@
   // sl {verse: {pāda: slips}}, pb {verse: weight when it last left the list}, pc {verse: [good days, last good day]}
   // tm {verse: [last time to recall, best], in ms}
   ['cf', 'sl', 'pb', 'pc', 'tm'].forEach(function (k) { store[k] = store[k] || {}; });
+  // until Dec 2026 the meaning button also switched "auto" on: once, for those who turned meanings on, auto goes back off
+  if (store.mean && !store.autofix) store.auto = false;
+  store.autofix = 1;
   function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
 
   var D, all = [], byKey = {};          // every verse: {c, v, s, p, id, k, ch, i}
@@ -404,10 +407,10 @@
   // "auto": every answer plays as it is shown (a choice kept on this device)
   function autoBtn() { return VANI ? '<button type="button" class="ga-auto' + (store.auto ? ' on' : '') + '" title="Play each answer as it is shown">auto</button>' : ''; }
   document.addEventListener('click', function (ev) {
-    var b = ev.target.closest('.ga-auto'); if (!b) return;
+    var b = ev.target.closest('.ga-auto'); if (!b || b.classList.contains('ga-mbtn')) return;   // not the meaning button, styled alike
     ev.preventDefault(); ev.stopPropagation();
     store.auto = !store.auto; save();
-    document.querySelectorAll('.ga-auto').forEach(function (x) { x.classList.toggle('on', !!store.auto); });
+    document.querySelectorAll('.ga-auto:not(.ga-mbtn)').forEach(function (x) { x.classList.toggle('on', !!store.auto); });
     if (store.auto) { var s = $('ga-card').querySelector('.ga-say'); if (s && !(AU && !AU.paused)) say(s.dataset.say); }
   }, true);
   if (VANI) new MutationObserver(function () {
