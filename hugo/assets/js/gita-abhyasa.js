@@ -51,9 +51,7 @@
   // sl {verse: {pāda: slips}}, pb {verse: weight when it last left the list}, pc {verse: [good days, last good day]}
   // tm {verse: [last time to recall, best], in ms}
   ['cf', 'sl', 'pb', 'pc', 'tm'].forEach(function (k) { store[k] = store[k] || {}; });
-  // until Dec 2026 the meaning button also switched "auto" on: once, for those who turned meanings on, auto goes back off
-  if (store.mean && !store.autofix) store.auto = false;
-  store.autofix = 1;
+  delete store.auto; delete store.autofix;      // "auto" (each answer played as shown) is gone: a tap on ▶ plays
   function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
 
   var D, all = [], byKey = {};          // every verse: {c, v, s, p, id, k, ch, i}
@@ -404,25 +402,14 @@
     var b = ev.target.closest('.ga-say'); if (!b) return;
     ev.preventDefault(); ev.stopPropagation(); say(b.dataset.say);
   }, true);
-  // "auto": every answer plays as it is shown (a choice kept on this device)
-  function autoBtn() { return VANI ? '<button type="button" class="ga-auto' + (store.auto ? ' on' : '') + '" title="Play each answer as it is shown">auto</button>' : ''; }
-  document.addEventListener('click', function (ev) {
-    var b = ev.target.closest('.ga-auto'); if (!b || b.classList.contains('ga-mbtn')) return;   // not the meaning button, styled alike
-    ev.preventDefault(); ev.stopPropagation();
-    store.auto = !store.auto; save();
-    document.querySelectorAll('.ga-auto:not(.ga-mbtn)').forEach(function (x) { x.classList.toggle('on', !!store.auto); });
-    if (store.auto) { var s = $('ga-card').querySelector('.ga-say'); if (s && !(AU && !AU.paused)) say(s.dataset.say); }
-  }, true);
+  // a new question: the last answer stops
   if (VANI) new MutationObserver(function () {
-    var c = $('ga-card'), b = c.querySelector('.ga-say:not([data-seen])');
-    c.querySelectorAll('.ga-say').forEach(function (x) { x.setAttribute('data-seen', ''); });
-    if (!c.querySelector('.ga-say')) hush();          // a new question: the last answer stops
-    else if (b && store.auto) say(b.dataset.say);
+    if (!$('ga-card').querySelector('.ga-say')) hush();
   }).observe($('ga-card'), { childList: true, subtree: true });
 
   // ---------- the meaning (Mahadeva Sastri, 1901; data/gita-meaning.json), shown on asking ----------
   var MEAN = root.dataset.mean, TR = null, trGet = null;
-  function meanBtn() { return MEAN ? '<button type="button" class="ga-auto ga-mbtn' + (store.mean ? ' on' : '') + '" title="Show the meaning in English">meaning</button>' : ''; }
+  function meanBtn() { return MEAN ? '<button type="button" class="ga-mbtn' + (store.mean ? ' on' : '') + '" title="Show the meaning in English">meaning</button>' : ''; }
   function meaning(v) {
     if (!MEAN || !store.mean) return '';
     if (!TR) { loadTr(); return '<p class="ga-tr" data-tr="' + v.k + '"></p>'; }
@@ -452,7 +439,7 @@
   function where(v) {
     var sp = v.s !== null && v.s !== undefined ? D.speakers[v.s] + ' उवाच' + (v.u ? ', ' + D.speakers[v.u[1]] + ' उवाच' : '') : '';
     return '<div class="ga-where">' + sayBtn(v) + '<span class="ga-ref">' + dn(v.c) + '.' + dn(v.v) + '</span> ' + esc(v.ch.name)
-      + (sp ? ' · ' + esc(sp) : '') + ' · <a href="' + SITE + v.ch.url.replace(/^\//, '') + (v.id ? '#' + v.id : '') + '" target="_blank" rel="noopener">see it in the text</a>' + autoBtn() + meanBtn() + '</div>' + meaning(v);
+      + (sp ? ' · ' + esc(sp) : '') + ' · <a href="' + SITE + v.ch.url.replace(/^\//, '') + (v.id ? '#' + v.id : '') + '" target="_blank" rel="noopener">see it in the text</a>' + meanBtn() + '</div>' + meaning(v);
   }
   function verse(v, opts) {     // opts.ans: indices of pādas to highlight as the answer
     opts = opts || {};

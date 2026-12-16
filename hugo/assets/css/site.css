@@ -592,8 +592,8 @@ body.has-mj-bar { padding-bottom: 56px; }
 .ga-auerr { color: var(--muted); font-size: 12px; }
 .ga-tr { font: 15px/1.55 var(--f-text); color: var(--ink); margin: 8px 0 0; padding-left: 10px; border-left: 2px solid var(--line); }
 .ga-tr-none, .ga-trg { color: var(--muted); font-size: 13px; }
-.ga-auto { margin-left: 10px; border: 0; background: none; color: var(--muted); font: 12px var(--f-ui); padding: 2px 4px; cursor: pointer; opacity: .7; }
-.ga-auto.on { color: var(--accent); opacity: 1; text-decoration: underline; }
+.ga-mbtn { margin-left: 10px; border: 0; background: none; color: var(--muted); font: 12px var(--f-ui); padding: 2px 4px; cursor: pointer; opacity: .7; }
+.ga-mbtn.on { color: var(--accent); opacity: 1; text-decoration: underline; }
 .ga-btns button.ga-switch { margin-left: auto; border: 0; background: none; color: var(--muted); font: 13px var(--f-ui); padding: 6px 4px; }
 .ga-btns button.ga-switch:hover { color: var(--accent); }
 .ga-btns kbd { font: 11px var(--f-ui); opacity: .7; margin-left: 6px; border: 1px solid currentColor; border-radius: 3px; padding: 0 3px; }
