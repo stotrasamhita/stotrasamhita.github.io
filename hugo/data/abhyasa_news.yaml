@@ -2,14 +2,18 @@
 #   - date: 2026-12-20
 #     items:
 #       - one line each (HTML allowed)
-# Day 0, the first day, keeps its panchanga date and the dedication.
+#       - text: a line with sub-points
+#         sub: [first, second]
+# The first day (day0) keeps its panchanga date and the dedication.
 - date: 2026-12-16
   items:
-    - "From a student's suggestions: <b>Resume</b> a round left unfinished, at the question you left."
-    - "Chapters and kinds of question fold into one line each, so Begin shows on a phone without scrolling."
-    - "Verse numbers as १२.५ or 12.5, your choice (beside Begin)."
-    - "The names and Sanskrit words in the meanings are in IAST (Kṛṣṇa, Pāṇḍavas, Kṣetrajña)."
-    - "The next and the previous verse: a fresh verse each time; the same verse no longer keeps coming back."
+    - text: "Grateful to Sree Varshini for beta testing and giving many useful suggestions that are now implemented:"
+      sub:
+        - "<b>Resume</b> a round left unfinished, at the question you left."
+        - "Chapters and kinds of question fold into one line each, so Begin shows on a phone without scrolling."
+        - "Verse numbers as १२.५ or 12.5, your choice (beside Begin)."
+        - "The names and Sanskrit words in the meanings are in IAST (Kṛṣṇa, Pāṇḍavas, Kṣetrajña)."
+        - "The next and the previous verse: a fresh verse each time; the same verse no longer keeps coming back."
     - "No auto-play: a tap on ▶ plays the answer."
 - date: 2026-12-15
   items:

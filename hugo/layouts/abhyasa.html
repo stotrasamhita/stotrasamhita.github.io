@@ -61,9 +61,9 @@
       <summary>What’s new</summary>
       {{- range $.Site.Data.abhyasa_news }}
       {{- $d := time .date }}
-      <h3 class="ga-sub">{{ if .day0 }}Day 0 · {{ end }}{{ $d.Day }} {{ $d.Month }} {{ $d.Year }}</h3>
+      <h3 class="ga-sub">{{ $d.Day }} {{ $d.Month }} {{ $d.Year }}</h3>
       {{- with .panchanga }}<p class="ga-pc">{{ . }}</p>{{ end }}
-      <ul>{{ range .items }}<li>{{ . | safeHTML }}</li>{{ end }}</ul>
+      <ul>{{ range .items }}<li>{{ if reflect.IsMap . }}{{ .text | safeHTML }}<ul>{{ range .sub }}<li>{{ . | safeHTML }}</li>{{ end }}</ul>{{ else }}{{ . | safeHTML }}{{ end }}</li>{{ end }}</ul>
       {{- if .day0 }}<p class="ga-ded">We dedicate this at the Lotus Feet of our Jagadgurus.</p>{{ end }}
       {{- end }}
     </details>
