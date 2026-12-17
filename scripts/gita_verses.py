@@ -7,11 +7,16 @@ chapter, number, speaker and four pādas, read from the chapter pages the sync w
     scripts/gita_verses.py
 
 An anuṣṭubh half-verse is one line on the page; it is cut into its two pādas after the
-eighth syllable (at the word break when the syllable ends a word, otherwise inside
-the word, marked with a hyphen: वाक्य-|मुवाच).
+eighth syllable (ॐ counts as one):
+- at the word break, when the syllable ends a word;
+- when the next syllable opens with a cluster made in sandhi, after its first consonant,
+  which ends the word before (the र् or स् of a visarga, a final त् or न्: दुर्बुद्धेर्|युद्धे,
+  पुत्रास्|तथैव, अनारम्भान्|नैष्कर्म्यं; checked against the gita repo's word splits);
+- otherwise inside the word, marked with a hyphen (वाक्य-|-मुवाच, where vākyam meets uvāca).
 """
 import json
 import re
+import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -32,7 +37,9 @@ def syllable_ends(s):
     ends, i, n = [], 0, len(s)
     while i < n:
         ch = s[i]
-        if re.match("[" + VOWEL + "]", ch):
+        if ch == "ॐ":                              # om: one syllable
+            i += 1
+        elif re.match("[" + VOWEL + "]", ch):
             i += 1
         elif re.match("[" + CONS + "]", ch):
             i += 1
@@ -64,6 +71,16 @@ def halves(line):
         return [line[:cut + len(m.group(1))].strip(), rest[m.end():].strip()]
     if line[cut:cut + 1] == " ":
         return [line[:cut].strip(), rest.strip()]
+    # a cluster made in sandhi: its first consonant ends the word before (a visarga's र्/स्/श्/ष्,
+    # a final त्, न्, ...); the rest open the next pāda. A lone consonant before य or व may instead be
+    # a vowel's sandhi inside the next word's syllable (ह्य from हि अ): kept whole, and reported
+    c = re.match("[" + CONS + "]़?" + VIRAMA, rest)
+    if c:
+        nxt = rest[c.end():c.end() + 1]
+        if nxt in ("य", "व") and c.group(0)[0] not in "रसशष":
+            print("check the pāda break: %s | %s" % (line[:cut], rest), file=sys.stderr)
+        else:
+            return [line[:cut] + c.group(0), rest[c.end():]]
     # the pāda ends inside a word: the next pāda takes the consonants that open its syllable
     return [line[:cut] + "-", "-" + rest]
 

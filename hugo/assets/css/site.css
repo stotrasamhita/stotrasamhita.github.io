@@ -621,3 +621,5 @@ body.has-mj-bar { padding-bottom: 56px; }
 /* the staging build (/staging/, pages.yml) says so on every page */
 .staging-bar { position: sticky; top: 0; z-index: 100; background: repeating-linear-gradient(135deg, #F2C14E 0 14px, #E9B235 14px 28px); color: #2a1f00; font: 600 13px/1.4 var(--f-ui); text-align: center; padding: 4px 10px; }
 .staging-bar a { color: inherit; text-decoration: underline; }
+/* Gītābhyāsa: confetti for a right answer, over everything and never in the way of a tap */
+.ga-fx { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 60; }

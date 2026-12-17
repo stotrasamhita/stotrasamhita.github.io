@@ -469,7 +469,7 @@
       var half = [i, i + 1].filter(function (j) { return j < p.length; }).map(function (j) {
         var cls = (opts.ans || []).indexOf(j) >= 0 ? ' class="ga-ans"' : '';
         return '<span' + cls + '>' + txt(p[j], j) + '</span>';
-      }).join(p[i] && /-$/.test(p[i]) ? '' : ' ');
+      }).join(p[i] && /[-्]$/.test(p[i]) ? '' : ' ');    // one word across the break: दुर्बुद्धेर्|युद्धे, वाक्य-|-मिदम्
       lines.push('<span class="ga-l">' + half.replace(/-<\/span>( ?)<span([^>]*)>-/g, '</span>$1<span$2>') + (i + 2 >= p.length ? ' ॥' + dn(v.v) + '॥' : ' ।') + '</span>');
     }
     return '<div class="ga-verse">' + lines.join('') + '</div>';
@@ -547,7 +547,7 @@
       act(function (k, el) {
         if (!el || el.dataset.q === undefined) return;
         var q = +el.dataset.q;
-        grade(shownV, q); if (q >= 2) S.ok++;
+        grade(shownV, q); if (q >= 2) win(); else S.run = 0;
         next();
       });
     });
@@ -564,8 +564,45 @@
     el.classList.add(right ? 'ok' : 'no');
     var r = $('ga-card').querySelector(sel); if (r) r.classList.add('ok');
   }
+  // ---------- a right answer: counted, and a little confetti (more for five in a row) ----------
+  function win() {
+    S.ok++; S.run = (S.run || 0) + 1;
+    confetti(S.run % 5 === 0 ? 120 : 28);
+  }
+  var FX = null;
+  function confetti(n) {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!FX) {
+      var c = document.createElement('canvas'); c.className = 'ga-fx'; c.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(c);
+      var cs = getComputedStyle(document.documentElement), col = function (v, d) { return (cs.getPropertyValue(v) || '').trim() || d; };
+      FX = { c: c, x: c.getContext('2d'), bits: [], on: false,
+        cols: [col('--accent', '#8C2B70'), col('--gold', '#B07A12'), '#E8742A', '#2F8F5B', '#D64F7E', '#3C6FD0'] };
+    }
+    var W = innerWidth, H = innerHeight, big = n > 60;
+    for (var i = 0; i < n; i++) {
+      var a = -Math.PI / 2 + (Math.random() - 0.5) * (big ? 2.2 : 1.5), sp = (big ? 9 : 7) * (0.55 + Math.random() * 0.6);
+      FX.bits.push({ x: W * (big ? 0.15 + 0.7 * Math.random() : 0.5 + (Math.random() - 0.5) * 0.2), y: H * (big ? 0.75 : 0.42),
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: Math.random() * 6.3, vr: (Math.random() - 0.5) * 0.4,
+        w: 5 + Math.random() * 5, h: 3 + Math.random() * 3, c: FX.cols[i % FX.cols.length], t: 0, life: 70 + Math.random() * 40 });
+    }
+    if (!FX.on) { FX.on = true; requestAnimationFrame(frame); }
+  }
+  function frame() {
+    var c = FX.c, x = FX.x, dpr = window.devicePixelRatio || 1;
+    if (c.width !== Math.round(innerWidth * dpr) || c.height !== Math.round(innerHeight * dpr)) { c.width = Math.round(innerWidth * dpr); c.height = Math.round(innerHeight * dpr); }
+    x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, innerWidth, innerHeight);
+    FX.bits = FX.bits.filter(function (b) {
+      b.t++; b.vy += 0.22; b.vx *= 0.985; b.vy *= 0.985; b.x += b.vx; b.y += b.vy; b.r += b.vr;
+      x.globalAlpha = Math.max(0, Math.min(1, (b.life - b.t) / 20));
+      x.save(); x.translate(b.x, b.y); x.rotate(b.r); x.fillStyle = b.c; x.fillRect(-b.w / 2, -b.h / 2, b.w, b.h * Math.abs(Math.cos(b.t / 6))); x.restore();
+      return b.t < b.life && b.y < innerHeight + 20;
+    });
+    if (FX.bits.length) requestAnimationFrame(frame); else { FX.on = false; x.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+
   function result(v, right, show) {
-    grade(v, right ? 2 : 0); if (right) S.ok++;
+    grade(v, right ? 2 : 0); if (right) win(); else S.run = 0;
     if (show.indexOf('ga-clock') < 0) { var tm = took(); timeRec(v, tm); show += clock(tm); }
     $('ga-card').insertAdjacentHTML('beforeend', '<div class="ga-reveal ' + (right ? 'is-ok' : 'is-no') + '"><div class="ga-verdict">'
       + (right ? '✓ Right' : '✗ Not this time') + '</div>' + show + where(v) + '</div>'
@@ -580,7 +617,8 @@
   // the same word, then the same ending; a choice that starts like the answer is preferred.
   var JX = null;
   var bare = function (s) { return s.replace(/^-|-$/g, ''); };
-  var lastw = function (s) { var w = bare(s).split(' '); return w[w.length - 1]; };
+  // a pāda's last word, its visarga as it stands before a pause (बुद्धिर्|… is बुद्धिः)
+  var lastw = function (s) { var w = bare(s).split(' '); return w[w.length - 1].replace(/[रसशष]्$/, 'ः'); };
   var firstw = function (s) { return bare(s).split(' ')[0]; };
   // syllables: vowels standing alone, and consonants not closed by a virāma (8 in an anuṣṭubh pāda, 11 in a triṣṭubh)
   var syl = function (s) { return (s.match(/[\u0905-\u0914]|[\u0915-\u0939\u0958-\u095F](?!\u094D)/g) || []).length; };
@@ -694,7 +732,7 @@
         }
         // the whole verse done: no slip is Well, one is With effort, more is Not at all
         var q = wrong ? (wrong > 1 ? 0 : 1) : 2, tm = Date.now() - S.w0;
-        grade(v, q); if (q >= 2) S.ok++; timeRec(v, tm);
+        grade(v, q); if (q >= 2) win(); else S.run = 0; timeRec(v, tm);
         $('ga-card').insertAdjacentHTML('beforeend', '<div class="ga-reveal ' + (wrong ? 'is-no' : 'is-ok') + '"><div class="ga-verdict">'
           + (wrong ? '✗ ' + wrong + ' slip' + (wrong > 1 ? 's' : '') + ' in this verse' : '✓ The whole verse, without a slip') + '</div>'
           + verse(v) + where(v) + clock(tm, 'the whole verse in') + slips + '</div><div class="ga-btns"><button type="button" class="ga-main" data-k="next">Next <kbd>↵</kbd></button></div>');
@@ -793,7 +831,7 @@
         + ((mine.length || ws.length) > 6 ? '<p class="ga-hint">and ' + ((mine.length || ws.length) - 6) + ' more</p>' : '') + '</div>';
     };
     var after = function (right, html) {
-      if (right) S.ok++;
+      if (right) win(); else S.run = 0;
       $('ga-card').insertAdjacentHTML('beforeend', '<div class="ga-reveal ' + (right ? 'is-ok' : 'is-no') + '"><div class="ga-verdict">' + (right ? '✓ Right' : '✗ Not this time') + '</div>' + html + '</div>'
         + '<div class="ga-btns"><button type="button" class="ga-main" data-k="next">Next <kbd>↵</kbd></button></div>');
       $('ga-card').querySelector('[data-k="next"]').focus({ preventScroll: true });
@@ -815,7 +853,7 @@
       $('ga-card').querySelector('.ga-btns').outerHTML = answers() + clock(tm)
         + '<div class="ga-btns"><button type="button" data-q="0">I had none <kbd>1</kbd></button><button type="button" class="ga-main" data-q="2">I said one <kbd>3</kbd></button></div>';
       $('ga-card').querySelector('[data-q="2"]').focus({ preventScroll: true });
-      act(function (k, el) { if (el && el.dataset.q !== undefined) { if (+el.dataset.q) S.ok++; next(); } });
+      act(function (k, el) { if (el && el.dataset.q !== undefined) { if (+el.dataset.q) win(); else S.run = 0; next(); } });
     });
     }
     (S.cfg.typed ? typed : aloud)();
@@ -897,6 +935,7 @@
 
   function summary() {
     counter();
+    if (S.ok && !S.cheered) { S.cheered = 1; confetti(S.ok >= S.n * 0.7 ? 160 : 70); }
     if (!S.drill && !S.learn) { delete store.res; save(); }
     var known = all.filter(function (v) { return S.scope.indexOf(v) >= 0 && level(v) >= 3; }).length;
     var left = probList().length;
@@ -915,7 +954,7 @@
       if (!left) $('ga-card').querySelector('[data-k="done"]').classList.add('ga-main');
     }
     act(function (k) {
-      if (k === 'more') { if (S.drill) startDrill(); else { S.cfg.count = S.n + 10; next(); } }
+      if (k === 'more') { S.cheered = 0; if (S.drill) startDrill(); else { S.cfg.count = S.n + 10; next(); } }
       else if (k === 'done') finish();
     });
   }
