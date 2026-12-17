@@ -548,6 +548,10 @@ body.has-mj-bar { padding-bottom: 56px; }
 .ga-about p, .ga-about li { line-height: 1.6; }
 .ga-about ul { padding-left: 1.2em; }
 .ga-about li { margin: 4px 0; }
+.ga-news .ga-sub { margin-top: 14px; }
+.ga-pc { margin: 0; color: var(--gold); font-size: 14px; }
+.ga-ded { font-style: italic; color: var(--head); margin-top: 6px; }
+.ga-share { margin-left: 6px; vertical-align: 1px; border: 1px solid var(--accent); color: var(--accent); background: none; border-radius: 99px; padding: 2px 12px; font: 600 13px var(--f-ui); cursor: pointer; }
 .ga-mean { color: var(--muted); font-style: italic; }
 .ga-hid { color: transparent; border-bottom: 2px dotted var(--muted); }
 .ga-hid.ga-shown { color: var(--muted); border-bottom-color: transparent; }

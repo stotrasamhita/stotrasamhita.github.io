@@ -9,7 +9,11 @@
     <span class="ga-l">स मुक्तः स सुखी लोके कर्मणा नोपलिप्यते ॥</span>
     <cite><a href="{{ "gita/mahatmyam-varaha-puranam/" | relURL }}#mahatmyam-varaha-puranam-b0011">गीतामाहात्म्यम् (वराहपुराणम्) २</a></cite>
   </blockquote>
-  <p class="ga-lede">Recall any verse: continue from its opening, place it in its chapter, go on to the next. Verses you find hard come back sooner.</p>
+  <p class="ga-lede">Recall any verse: continue from its opening, place it in its chapter, go on to the next. Verses you find hard come back sooner.
+    <button type="button" class="ga-share" id="ga-share"
+      data-url="https://stotrasamhita.github.io/gita/abhyasa/"
+      data-text="गीताभ्यासः: practise reciting the Bhagavad Gītā by heart. Continue a verse, place it in its chapter, recall the next one; hear it chanted and read its meaning. Free, no sign-in, works offline.">Share</button>
+    <span class="ga-hint" id="ga-shared" role="status"></span></p>
 </header>
 <div class="ga" id="ga" data-src="{{ "data/gita-verses.json" | absURL }}" data-base="{{ "gita/abhyasa/" | absURL }}" data-vani="https://stotrasamhita.github.io/gita-vani/"{{ if eq hugo.Environment "staging" }} data-staging="1"{{ end }} data-mean="{{ "data/gita-meaning.json" | absURL }}">
   <section id="ga-setup" class="ga-setup">
@@ -53,6 +57,16 @@
     <p class="ga-legend"><span class="b0"></span> not yet <span class="b1"></span> learning <span class="b3"></span> known <span class="b5"></span> by heart · <span class="ga-due" id="ga-due"></span></p>
     <p class="ga-tools"><button type="button" id="ga-export">Save progress to a file</button> <label class="ga-file">Load progress<input type="file" id="ga-import" accept="application/json"></label> <button type="button" id="ga-reset">Clear progress</button> <button type="button" id="ga-install" hidden>Install as an app</button></p>
     <p class="ga-hint ga-ios" id="ga-ios" hidden>To install on an iPhone or iPad: Share, then “Add to Home Screen”.</p>
+    <details class="ga-about ga-news">
+      <summary>What’s new</summary>
+      {{- range $.Site.Data.abhyasa_news }}
+      {{- $d := time .date }}
+      <h3 class="ga-sub">{{ if .day0 }}Day 0 · {{ end }}{{ $d.Day }} {{ $d.Month }} {{ $d.Year }}</h3>
+      {{- with .panchanga }}<p class="ga-pc">{{ . }}</p>{{ end }}
+      <ul>{{ range .items }}<li>{{ . | safeHTML }}</li>{{ end }}</ul>
+      {{- if .day0 }}<p class="ga-ded">We dedicate this at the Lotus Feet of our Jagadgurus.</p>{{ end }}
+      {{- end }}
+    </details>
     <details class="ga-about">
       <summary>About this page</summary>
       <p>Many of us memorised chapters of the Gītā for school competitions and the like. This page is a chance to revive them, and to keep them: choose the chapters you know, and it asks you verse by verse.</p>

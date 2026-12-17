@@ -1,0 +1,33 @@
+# What's new on Gītābhyāsa (layouts/abhyasa.html), newest first. Add a day at the top:
+#   - date: 2026-12-20
+#     items:
+#       - one line each (HTML allowed)
+# Day 0, the first day, keeps its panchanga date and the dedication.
+- date: 2026-12-16
+  items:
+    - "From a student's suggestions: <b>Resume</b> a round left unfinished, at the question you left."
+    - "Chapters and kinds of question fold into one line each, so Begin shows on a phone without scrolling."
+    - "Verse numbers as १२.५ or 12.5, your choice (beside Begin)."
+    - "The names and Sanskrit words in the meanings are in IAST (Kṛṣṇa, Pāṇḍavas, Kṣetrajña)."
+    - "The next and the previous verse: a fresh verse each time; the same verse no longer keeps coming back."
+    - "No auto-play: a tap on ▶ plays the answer."
+- date: 2026-12-15
+  items:
+    - "The <b>meaning</b> of each answer in English, after A. Mahādeva Śāstrī's translation (1901), in modern English. Still being proofread."
+- date: 2026-12-13
+  items:
+    - "Hear each answer <b>chanted</b> (▶), with the śruti drone."
+    - "<b>Learn new verses</b>: read a verse, then say it as its words fade."
+    - "New questions: the previous verse, and antyākṣarī."
+    - "Answer by <b>typing</b>, in any script (⌨ Type it on a question), and see the time you took to recall."
+    - "<b>Problem verses</b>: verses forgotten or mixed up three times or more, gathered for extra practice."
+    - "A verse whose opening is shared with another is named, so the question is fair."
+    - "1.21 and 1.28 asked as whole verses; long pādas one to a line; an About section."
+- date: 2026-12-12
+  day0: true
+  panchanga: "Kali 5128 · Parābhava saṃvatsara · Mārgaśīrṣa śukla tṛtīyā"
+  items:
+    - "Gītābhyāsa begins: practice for reciting the Bhagavad Gītā by heart. Continue a verse from its first pāda, place it in its chapter, go on to the next, fill a missing pāda, recite it from its number or from its last pāda."
+    - "Verses you find hard come back sooner; those you know, after 1, 3, 7, 16, 35 and 90 days."
+    - "Tough questions: choose the next pāda among look-alikes."
+    - "Install it as an app; it works offline. Your progress stays on your device."

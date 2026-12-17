@@ -54,6 +54,18 @@
   delete store.auto; delete store.autofix;      // "auto" (each answer played as shown) is gone: a tap on ▶ plays
   function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
 
+  // share: the phone's share sheet where there is one, else the blurb and the link copied
+  (function () {
+    var b = $('ga-share'); if (!b) return;
+    b.addEventListener('click', function () {
+      var text = b.dataset.text, url = b.dataset.url, say = function (m) { $('ga-shared').textContent = m; };
+      if (navigator.share) return navigator.share({ title: 'गीताभ्यासः', text: text, url: url }).catch(function () {});
+      var all = text + '\n' + url;
+      (navigator.clipboard ? navigator.clipboard.writeText(all) : Promise.reject()).then(function () { say('Copied: paste it in a message.'); },
+        function () { window.prompt('Copy this to share:', all); });
+    });
+  })();
+
   var D, all = [], byKey = {};          // every verse: {c, v, s, p, id, k, ch, i}
   fetch(root.dataset.src).then(function (r) { return r.json(); }).then(function (data) {
     D = data;
