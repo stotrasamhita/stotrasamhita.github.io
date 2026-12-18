@@ -484,6 +484,8 @@ body.has-mj-bar { padding-bottom: 56px; }
 .ga-ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .ga-type .ga-ic { color: var(--gold); margin-top: 1px; }
 .ga-type:has(input:checked) .ga-ic { color: var(--accent); }
+.ga-type:has(input:disabled) { opacity: .45; cursor: not-allowed; border-color: var(--line); background: var(--card); }
+.ga-type:has(input:disabled) .ga-ic { color: var(--muted); }
 .ga-sub { font-size: 15px; margin: 18px 0 2px; }
 .ga-kind .ga-ic { width: 18px; height: 18px; vertical-align: -4px; margin-right: 7px; }
 .ga-pick { grid-template-columns: 1fr; max-width: 560px; }

@@ -5,10 +5,13 @@
 #       - text: a line with sub-points
 #         sub: [first, second]
 # The first day (day0) keeps its panchanga date and the dedication.
-- date: 2026-12-17
+- date: 2026-12-18
   items:
     - "Confetti for a right answer, and more for five in a row and at the end of a round (none if your device asks for reduced motion)."
     - "Pāda breaks put right: a pāda no longer begins with the र् or स् of the visarga before it (दुर्बुद्धेर् · युद्धे, not दुर्बुद्धे · र्युद्धे); 17.23 breaks at निर्देशो."
+    - "With one chapter chosen, “Which chapter” is greyed out and not asked."
+- date: 2026-12-17
+  items:
     - "A <b>Share</b> button, and this What’s new."
 - date: 2026-12-16
   items:

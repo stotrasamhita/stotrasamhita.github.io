@@ -119,7 +119,14 @@
   // the one-line summaries the folded choices show
   function folds() {
     var cs = Array.prototype.filter.call($('ga-chaps').querySelectorAll('input'), function (b) { return b.checked; }).map(function (b) { return +b.value; });
-    var ts = Array.prototype.filter.call($('ga-setup').querySelectorAll('.ga-types input'), function (b) { return b.checked; }).map(function (b) { return b.value; });
+    // "Which chapter" has only one answer when one chapter is chosen: greyed out, and left out of the round
+    var ch = $('ga-types').querySelector('input[value="chap"]');
+    if (ch) {
+      ch.disabled = cs.length === 1;
+      ch.closest('label').title = ch.disabled ? 'Choose two or more chapters for this question' : '';
+      ch.closest('label').querySelector('small').textContent = ch.disabled ? 'needs two or more chapters' : TYPES[1][2];
+    }
+    var ts = Array.prototype.filter.call($('ga-setup').querySelectorAll('.ga-types input'), function (b) { return b.checked && !b.disabled; }).map(function (b) { return b.value; });
     $('ga-chsum').textContent = !cs.length ? 'none chosen' : cs.length === D.chapters.length ? 'all ' + dn(cs.length)
       : cs.length === 1 ? dn(cs[0]) + ' ' + D.chapters.filter(function (c) { return c.n === cs[0]; })[0].name : cs.map(dn).join(', ');
     $('ga-tysum').textContent = !ts.length ? 'none chosen' : TYPES.filter(function (t) { return ts.indexOf(t[0]) >= 0; }).map(function (t) { return t[1]; }).join(' · ');
@@ -247,8 +254,10 @@
   function start(drill) {
     var cfg = readCfg();
     if (drill) return startDrill(cfg);
-    if (!cfg.chaps.length || !cfg.types.length) {
-      $('ga-status').textContent = 'Choose at least one chapter and one kind of question.';
+    var kinds = cfg.types.filter(function (t) { return t !== 'chap' || cfg.chaps.length > 1; });
+    if (!cfg.chaps.length || !kinds.length) {
+      $('ga-status').textContent = cfg.chaps.length && cfg.types.length ? 'With one chapter, “Which chapter” has only one answer: choose another kind of question too.'
+        : 'Choose at least one chapter and one kind of question.';
       $(cfg.chaps.length ? 'ga-ftypes' : 'ga-fchaps').open = true;
       return;
     }
@@ -361,6 +370,7 @@
     ask(r.t, v);
   }
   function usable(t, v) {
+    if (t === 'chap') return !(S.cfg.chaps && S.cfg.chaps.length < 2);   // one chapter: nothing to ask
     if (t === 'next') return !!all[v.i - 1];     // v is the verse recalled, from the one before it
     if (t === 'prev') return !!all[v.i + 1];     // or from the one after it
     if (t === 'ant') return !!antKey(v);
