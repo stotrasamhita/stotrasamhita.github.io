@@ -476,13 +476,27 @@
     }).join('') + '</div>';
     for (var i = 0; i < p.length; i += 2) {
       lines.push(uv(v, i));
+      var d = rejoin(p[i], p[i + 1], (v.j || []).indexOf(i) >= 0);
       var half = [i, i + 1].filter(function (j) { return j < p.length; }).map(function (j) {
         var cls = (opts.ans || []).indexOf(j) >= 0 ? ' class="ga-ans"' : '';
-        return '<span' + cls + '>' + txt(p[j], j) + '</span>';
-      }).join(p[i] && /[-्]$/.test(p[i]) ? '' : ' ');    // one word across the break: दुर्बुद्धेर्|युद्धे, वाक्य-|-मिदम्
+        return '<span' + cls + '>' + txt(d[j - i], j) + '</span>';
+      }).join(d[2] ? '' : ' ');    // one word across the break: दुर्बुद्धेर्|युद्धे, वाक्यम्|इदमाह, वाक्य-|-मिदम्
       lines.push('<span class="ga-l">' + half.replace(/-<\/span>( ?)<span([^>]*)>-/g, '</span>$1<span$2>') + (i + 2 >= p.length ? ' ॥' + dn(v.v) + '॥' : ' ।') + '</span>');
     }
     return '<div class="ga-verse">' + lines.join('') + '</div>';
+  }
+  // a half-verse as printed: the pādas are cut at the word (वाक्यम् | इदमाह, बुद्धिर् | एकेह,
+  // जिघ्रन्न् | अश्नन्), and the line joins them in sandhi again: वाक्य|मिदमाह, जिघ्रन्|नश्नन्
+  // -> [a, b, joined without a space?]. v.j lists the pādas so joined; the rest keep their space,
+  // as the text prints some (नित्यम् | अनुतिष्ठन्ति)
+  var MATRA = { 'अ': '', 'आ': 'ा', 'इ': 'ि', 'ई': 'ी', 'उ': 'ु', 'ऊ': 'ू', 'ऋ': 'ृ', 'ॠ': 'ॄ', 'ए': 'े', 'ऐ': 'ै', 'ओ': 'ो', 'औ': 'ौ' };
+  function rejoin(a, b, joined) {
+    if (b === undefined || !joined) return [a, b, /-$/.test(a)];
+    var m = /([\u0915-\u0939\u0958-\u095f]\u093c?)\u094d$/.exec(a);   // a final consonant
+    if (m && MATRA[b.charAt(0)] !== undefined) {
+      return [a.slice(0, m.index), m[1] + MATRA[b.charAt(0)] + b.slice(1), true];
+    }
+    return [a, b, true];
   }
   // where another speaker takes up the verse (1.21, 1.28: "u": [pāda, speaker])
   function uv(v, j) { return v.u && v.u[0] === j ? '<span class="ga-uv">' + esc(D.speakers[v.u[1]]) + ' उवाच</span>' : ''; }
@@ -521,7 +535,7 @@
       // the pāda it slips at, when there is one (always in a drill, half the time otherwise)
       var weak = g0 !== undefined ? g0 : (Math.random() < 0.5 ? weakPada(v) : -1);
       var g = weak > 0 ? weak : 1 + Math.floor(Math.random() * (n - 1));
-      var masked = { p: p.map(function (x, i) { return i === g ? '＿＿＿＿＿' : x; }), v: v.v, u: v.u };
+      var masked = { p: p.map(function (x, i) { return i === g ? '＿＿＿＿＿' : x; }), v: v.v, u: v.u, j: (v.j || []).filter(function (k) { return k !== g && k + 1 !== g; }) };
       cue = verse(masked); show = verse(v, { ans: [g] });
     }
     // the next (or previous) verse: v, the verse chosen, is the one to recall (and the one whose
@@ -669,7 +683,7 @@
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   // the verse so far, the last pāda shown marked, then a gap for the answer
   function sofar(v, j, cross) {
-    var vis = { p: v.p.slice(0, j + 1).concat(cross ? [] : ['？']), v: v.v, u: v.u };
+    var vis = { p: v.p.slice(0, j + 1).concat(cross ? [] : ['？']), v: v.v, u: v.u, j: (v.j || []).filter(function (k) { return k < j; }) };
     return cross ? verse(vis, { ans: [j] }) : verse(vis, { ans: [j] }).replace(/ ॥[^॥]*॥/, '');
   }
   // the verse so far could also begin another verse (१८.३० and १६.७ both open प्रवृत्तिं च निवृत्तिं च):

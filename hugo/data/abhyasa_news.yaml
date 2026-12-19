@@ -5,6 +5,10 @@
 #       - text: a line with sub-points
 #         sub: [first, second]
 # The first day (day0) keeps its panchanga date and the dedication.
+- date: 2026-12-19
+  items:
+    - "Every pāda now ends at a word, checked against the Gītā’s word splits: where sandhi joins two words across the break, the joining letter stays with the first pāda and the next begins with its own vowel (वाक्यम् · इदमाह, not वाक्य- · -मिदमाह). The verse still reads as printed. Only seven breaks fall inside a compound, as in दुःखसंयोग- · -वियोगं."
+    - "Gītā 5.8 no longer shows stray braces (जिघ्रन्नश्नन्)."
 - date: 2026-12-18
   items:
     - "Confetti for a right answer, and more for five in a row and at the end of a round (none if your device asks for reduced motion)."

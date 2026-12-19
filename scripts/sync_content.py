@@ -322,6 +322,13 @@ def sync_gita(repo_dir, scripts_dir, tmp_dir):
     build_ir(scripts_dir / "tex_to_ir.py", tex_files, ir_dir, cwd=repo_dir.parent)
     build_hugo(scripts_dir / "ir_to_hugo.py", ir_dir, hugo_dir, extra_args=["--pdf-variants", "", "--split-chapters"])
     sync_flat_dir(hugo_dir / repo_dir.name, HUGO_CONTENT / "gita")
+    # TeX's grouping braces can come through around Devanagari: 5.8's {\mbox{}न्न}, which
+    # keeps the न्न a ligature in the PDF, reached the page as जिघ्र{न्न}श्नन्
+    for page in (HUGO_CONTENT / "gita").rglob("*.md"):
+        text = page.read_text(encoding="utf-8")
+        fixed = re.sub("\\{([\u0900-\u097F]+)\\}", r"\1", text)
+        if fixed != text:
+            page.write_text(fixed, encoding="utf-8")
 
 
 def sync_adhyatma_ramayanam(repo_dir, scripts_dir, tmp_dir):
@@ -420,7 +427,7 @@ def main():
     run([sys.executable, str(REPO_ROOT / "scripts" / "manjari.py"),
          "--stotra-repo", str(args.repos_dir / "stotra-sangrahah")])
     # the Gītā verses for the practice page (/gita/abhyasa/) follow the synced chapters
-    run([sys.executable, str(REPO_ROOT / "scripts" / "gita_verses.py")])
+    run([sys.executable, str(REPO_ROOT / "scripts" / "gita_verses.py"), "--gita-repo", str(args.repos_dir / "gita")])
     state["sync_content.py"] = self_sha
     save_state(state)
     print(f"changed: {changed_count}")
