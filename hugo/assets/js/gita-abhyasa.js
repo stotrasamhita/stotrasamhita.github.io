@@ -141,6 +141,7 @@
       var c = ev.target.closest('[data-i]'); if (c) peek(all[+c.dataset.i]);
     });
     $('ga-stop').addEventListener('click', finish);
+    $('ga-later').addEventListener('click', later);
     $('ga-export').addEventListener('click', exportProgress);
     $('ga-import').addEventListener('change', importProgress);
     $('ga-reset').addEventListener('click', function () {
@@ -289,6 +290,14 @@
     map();
     window.scrollTo(0, 0);
   }
+  // leave the round for now: it stays saved (as after every question) and Resume offers it
+  function later() {
+    S = null;
+    resumeOffer();
+    $('ga-play').hidden = true; $('ga-setup').hidden = false;
+    $('ga-status').textContent = 'Your place is kept: tap Resume when you come back. Closing the page keeps it too.';
+    window.scrollTo(0, 0);
+  }
   function choose() {
     var now = Date.now(), scope = S.scope, recent = S.recent;
     var near = recent.slice(-6), fresh = function (v) { return near.indexOf(v.k) < 0; };
@@ -379,6 +388,7 @@
     return true;
   }
   function counter() {
+    $('ga-later').hidden = !!(S.drill || S.learn || !store.res);   // only an ordinary round is kept
     $('ga-count-now').textContent = S.cfg.count ? S.n + ' / ' + S.cfg.count : String(S.n);
     $('ga-meter').style.width = S.cfg.count ? (100 * S.n / S.cfg.count) + '%' : '0';
   }
