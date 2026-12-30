@@ -36,7 +36,8 @@ def site_pages():
             if fm.get("layout") == "redirect" or not fm.get("source_file"):
                 continue
             rel = md.relative_to(CONTENT).with_suffix("")
-            url = "/" + "/".join(rel.parts[:-1] + (fm.get("slug") or rel.parts[-1],)) + "/"
+            slug = re.sub(r"[()]", "", fm.get("slug") or rel.parts[-1])    # Hugo leaves the brackets out of the address
+            url = "/" + "/".join(rel.parts[:-1] + (slug,)) + "/"
             pages.setdefault((sec, fm["source_file"]), (url, fm["title"]))
     return pages
 

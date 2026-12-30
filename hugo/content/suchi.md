@@ -144,7 +144,7 @@
       },
       {
        "t": "आदित्यहृदयम् (भविष्योत्तरपुराणोक्तम्)",
-       "url": "/stotra/navagraha/aditya-hrdayam(-bhavishyottara)/",
+       "url": "/stotra/navagraha/aditya-hrdayam-bhavishyottara/",
        "q": "अपुत्रो लभते पुत्रान् निर्धनो धनमाप्नुयात्"
       },
       {
@@ -352,7 +352,7 @@
       },
       {
        "t": "आदित्यहृदयम् (भविष्योत्तरपुराणोक्तम्)",
-       "url": "/stotra/navagraha/aditya-hrdayam(-bhavishyottara)/",
+       "url": "/stotra/navagraha/aditya-hrdayam-bhavishyottara/",
        "q": "सिद्धिकामो लभेत् सिद्धिं कन्याकामस्तु कन्यकाम्",
        "n": "a bride"
       },
@@ -471,7 +471,7 @@
       },
       {
        "t": "आदित्यहृदयम् (भविष्योत्तरपुराणोक्तम्)",
-       "url": "/stotra/navagraha/aditya-hrdayam(-bhavishyottara)/",
+       "url": "/stotra/navagraha/aditya-hrdayam-bhavishyottara/",
        "q": "सर्वव्याधिमहारोगभूतबाधास्तथैव च",
        "n": "skin diseases, cholera, fevers; the eyes, if read on Sundays"
       },
@@ -700,19 +700,19 @@
       },
       {
        "t": "सरस्वतीस्तोत्रम् अगस्त्यमुनि-प्रोक्तम्",
-       "url": "/stotra/saraswati/saraswati-stotram(-agastya)/",
+       "url": "/stotra/saraswati/saraswati-stotram-agastya/",
        "q": "सायं प्रातः पठेन्नित्यं षण्मासात् सिद्धिरुच्यते",
        "n": "evening and morning, six months; siddhi in general"
       },
       {
        "t": "सिद्धसरस्वतीस्तोत्रं श्रीमद्-ब्रह्मविरचितम्",
-       "url": "/stotra/saraswati/saraswati-stotram(-brahma)/",
+       "url": "/stotra/saraswati/saraswati-stotram-brahma/",
        "q": "सारस्वतो जनः पाठात् सकृदिष्टार्थलाभवान्",
        "n": "on trayodaśī, twenty-one times"
       },
       {
        "t": "सरस्वतीस्तोत्रं बृहस्पतिविरचितम्",
-       "url": "/stotra/saraswati/saraswati-stotram(-brihaspati)/",
+       "url": "/stotra/saraswati/saraswati-stotram-brihaspati/",
        "q": "तस्य कण्ठे सदा वासं करिष्यामि न संशयः",
        "n": "at the three sandhyās"
       },
@@ -724,7 +724,7 @@
       },
       {
        "t": "सरस्वतीस्तोत्रम्",
-       "url": "/stotra/saraswati/saraswati-stotram(-shvetapadmasana)/",
+       "url": "/stotra/saraswati/saraswati-stotram-shvetapadmasana/",
        "q": "ये स्तुवन्ति त्रिकालेषु सर्वविद्यां लभन्ति ते",
        "n": "three times a day"
       },
@@ -882,7 +882,7 @@
       },
       {
        "t": "श्रीस्तोत्रम् (अग्निपुराणान्तर्गतम्)",
-       "url": "/stotra/lakshmi/shri-stotram(-agni-puranam)/",
+       "url": "/stotra/lakshmi/shri-stotram-agni-puranam/",
        "q": "सुस्थिरत्वं च राज्यस्य सङ्ग्रामविजयादिकम्",
        "n": "Indra's boon; for the reciter भुक्तिमुक्तिदम्"
       },
@@ -923,7 +923,7 @@
       },
       {
        "t": "आदित्यहृदयम् (भविष्योत्तरपुराणोक्तम्)",
-       "url": "/stotra/navagraha/aditya-hrdayam(-bhavishyottara)/",
+       "url": "/stotra/navagraha/aditya-hrdayam-bhavishyottara/",
        "q": "यज्जपान्मुच्यते जन्तुर्दारिद्र्यादाशु दुस्तरात्"
       },
       {
@@ -1234,7 +1234,7 @@
       },
       {
        "t": "आदित्यहृदयम् (भविष्योत्तरपुराणोक्तम्)",
-       "url": "/stotra/navagraha/aditya-hrdayam(-bhavishyottara)/",
+       "url": "/stotra/navagraha/aditya-hrdayam-bhavishyottara/",
        "q": "सर्वसिद्धिमवाप्नोति सर्वत्र विजयी भवेत्"
       },
       {
@@ -1351,7 +1351,7 @@
       },
       {
        "t": "आदित्यहृदयम् (भविष्योत्तरपुराणोक्तम्)",
-       "url": "/stotra/navagraha/aditya-hrdayam(-bhavishyottara)/",
+       "url": "/stotra/navagraha/aditya-hrdayam-bhavishyottara/",
        "q": "न तं व्यालाः प्रबाधन्ते न व्याधिभ्यो भयं भवेत्"
       },
       {
@@ -1389,7 +1389,7 @@
       },
       {
        "t": "सरस्वतीस्तोत्रम् अगस्त्यमुनि-प्रोक्तम्",
-       "url": "/stotra/saraswati/saraswati-stotram(-agastya)/",
+       "url": "/stotra/saraswati/saraswati-stotram-agastya/",
        "q": "चोरव्याघ्रभयं नास्ति पठतां शृण्वतामपि"
       },
       {
@@ -1475,7 +1475,7 @@
       },
       {
        "t": "दशरथकृत शनैश्चराष्टकम्",
-       "url": "/stotra/navagraha/shanaishchara-ashtakam(-dasharatha)/",
+       "url": "/stotra/navagraha/shanaishchara-ashtakam-dasharatha/",
        "q": "शनैश्चरकृता पीडा न कदाचिद् भविष्यति",
        "n": "Saturn; on rising"
       },
@@ -1821,7 +1821,7 @@
       },
       {
        "t": "आदित्यहृदयम् (भविष्योत्तरपुराणोक्तम्)",
-       "url": "/stotra/navagraha/aditya-hrdayam(-bhavishyottara)/",
+       "url": "/stotra/navagraha/aditya-hrdayam-bhavishyottara/",
        "q": "पातकानि च सर्वाणि दहत्येव न संशयः"
       },
       {
@@ -2074,7 +2074,7 @@
       },
       {
        "t": "दक्षिणामूर्तिस्तोत्रं वृषभदेवकृतम्",
-       "url": "/stotra/shiva/dakshinamurti-stotram(-vrishabha-deva-krtam)/",
+       "url": "/stotra/shiva/dakshinamurti-stotram-vrishabha-deva-krtam/",
        "q": "व्रजति चिरं ज्ञानवान् शम्भुलोकम्"
       },
       {
@@ -2248,13 +2248,13 @@
       },
       {
        "t": "आदित्यहृदयम् (भविष्योत्तरपुराणोक्तम्)",
-       "url": "/stotra/navagraha/aditya-hrdayam(-bhavishyottara)/",
+       "url": "/stotra/navagraha/aditya-hrdayam-bhavishyottara/",
        "q": "द्वादशादित्यनामानि प्रातःकाले पठेन्नरः",
        "n": "the twelve names"
       },
       {
        "t": "दशरथकृत शनैश्चराष्टकम्",
-       "url": "/stotra/navagraha/shanaishchara-ashtakam(-dasharatha)/",
+       "url": "/stotra/navagraha/shanaishchara-ashtakam-dasharatha/",
        "q": "एतानि दश नामानि प्रातरुत्थाय यः पठेत्",
        "n": "the ten names"
       },
@@ -2314,7 +2314,7 @@
       },
       {
        "t": "आदित्यहृदयम् (भविष्योत्तरपुराणोक्तम्)",
-       "url": "/stotra/navagraha/aditya-hrdayam(-bhavishyottara)/",
+       "url": "/stotra/navagraha/aditya-hrdayam-bhavishyottara/",
        "q": "प्रातःस्नाने कृते पार्थ एकाग्रकृतमानसः",
        "n": "after the morning bath"
       }
@@ -2420,7 +2420,7 @@
      "items": [
       {
        "t": "आदित्यहृदयम् (भविष्योत्तरपुराणोक्तम्)",
-       "url": "/stotra/navagraha/aditya-hrdayam(-bhavishyottara)/",
+       "url": "/stotra/navagraha/aditya-hrdayam-bhavishyottara/",
        "q": "यस्त्विदं पठते भक्त्या भानोर्वारे महात्मनः"
       },
       {
@@ -2575,7 +2575,7 @@
      "items": [
       {
        "t": "दशरथकृत शनैश्चराष्टकम्",
-       "url": "/stotra/navagraha/shanaishchara-ashtakam(-dasharatha)/",
+       "url": "/stotra/navagraha/shanaishchara-ashtakam-dasharatha/",
        "q": "प्रीणाति मन्त्रैर्निजवासरे च तस्मै नमः श्रीरविनन्दनाय"
       },
       {
@@ -2703,7 +2703,7 @@
      "items": [
       {
        "t": "सिद्धसरस्वतीस्तोत्रं श्रीमद्-ब्रह्मविरचितम्",
-       "url": "/stotra/saraswati/saraswati-stotram(-brahma)/",
+       "url": "/stotra/saraswati/saraswati-stotram-brahma/",
        "q": "पक्षद्वये त्रयोदश्याम् एकविंशतिसङ्ख्यया",
        "n": "both fortnights, twenty-one times"
       }
@@ -2972,12 +2972,12 @@
       },
       {
        "t": "सिद्धसरस्वतीस्तोत्रं श्रीमद्-ब्रह्मविरचितम्",
-       "url": "/stotra/saraswati/saraswati-stotram(-brahma)/",
+       "url": "/stotra/saraswati/saraswati-stotram-brahma/",
        "e": "custom"
       },
       {
        "t": "सरस्वतीस्तोत्रं बृहस्पतिविरचितम्",
-       "url": "/stotra/saraswati/saraswati-stotram(-brihaspati)/",
+       "url": "/stotra/saraswati/saraswati-stotram-brihaspati/",
        "e": "custom"
       },
       {
