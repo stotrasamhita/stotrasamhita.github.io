@@ -1,0 +1,46 @@
+{{ define "main" }}
+{{/* Which stotra for what, when and where. The page is written by
+     scripts/suchi.py from the tables of the book. */}}
+{{ partial "crumbs.html" . }}
+<header class="page-head">
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="desc">{{ . }}</div>{{ end }}
+  <div class="pdf-tools">
+    <input id="suchi-q" type="search" placeholder="Filter, e.g. Friday, śrāddha, काशी" aria-label="Filter the lists">
+    {{ range .Params.tables }}
+    <nav class="pdf-toc suchi-toc" aria-label="{{ .en }}"><b>{{ .en }}</b>{{ range .groups }}<a href="#{{ .id }}">{{ index (split .en ": ") 0 }}</a>{{ end }}</nav>
+    {{ end }}
+  </div>
+</header>
+<div class="suchi">
+  {{ range .Params.tables }}
+  <section class="pdf-sec" id="{{ .id }}"><h2>{{ .en }} <span class="dv">{{ .deva }}</span></h2>
+    {{ range .groups }}
+    <div class="suchi-g" id="{{ .id }}" data-q="{{ .en }} {{ .deva }}">
+      {{ $n := split .en ": " }}<h3><span class="dv">{{ .deva }}</span> {{ index $n 0 }}{{ with index $n 1 }} <span class="nt">{{ . }}</span>{{ end }}</h3>
+      <ul>{{ range .items }}<li data-q="{{ .t }}{{ with .url }} {{ path.Base . }}{{ end }} {{ .n }}">{{ if .url }}<a class="t" href="{{ .url }}">{{ partial "title.html" .t }}</a>{{ else }}<span class="t">{{ partial "title.html" .t }}</span>{{ end }}{{ with .e }} <span class="ev">{{ . }}</span>{{ end }}{{ with .n }} <span class="nt">{{ . }}</span>{{ end }}{{ with .q }}<span class="q" lang="sa">{{ . }}</span>{{ end }}</li>{{ end }}</ul>
+    </div>
+    {{ end }}
+  </section>
+  {{ end }}
+</div>
+<script>
+(function () {
+  var q = document.getElementById('suchi-q'); if (!q) return;
+  var norm = function (s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/sh/g, 's').replace(/ch/g, 'c').replace(/[-’']/g, ''); };
+  function filter() {
+    var raw = q.value.trim(), v = norm(raw);
+    var hit = function (el) { var t = el.getAttribute('data-q'); return !v || norm(t).indexOf(v) >= 0 || (window.ssScript && ssScript.contains(t, raw)); };
+    document.querySelectorAll('.suchi-g').forEach(function (g) {
+      var all = hit(g), any = false;
+      g.querySelectorAll('li').forEach(function (li) { var on = all || hit(li); li.hidden = !on; any = any || on; });
+      g.hidden = !any;
+    });
+    document.querySelectorAll('.suchi-toc').forEach(function (n) { n.hidden = !!v; });
+    document.querySelectorAll('.suchi .pdf-sec').forEach(function (s) { s.hidden = !s.querySelector('.suchi-g:not([hidden])'); });
+  }
+  q.addEventListener('input', filter);
+  document.addEventListener('DOMContentLoaded', function () { if (window.ssScript) ssScript.onReady(filter); });
+})();
+</script>
+{{ end }}

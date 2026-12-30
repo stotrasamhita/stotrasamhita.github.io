@@ -17,7 +17,7 @@ Many of the stotras can also be heard, chanted verse by verse with the text on s
 
 ## Repositories
 
-- [Stotra Sangrahah](https://github.com/stotrasamhita/stotra-sangrahah): the stotras, as single PDFs and as one book
+- [Stotra Sangrahah](https://github.com/stotrasamhita/stotra-sangrahah): the stotras, as single PDFs and as two books, a smaller and a complete one
 - [Namavali Manjari](https://github.com/stotrasamhita/namavali-manjari): nāmāvalīs of 1000, 300 and 108 names
 - [Puja Vidhanam](https://github.com/stotrasamhita/puja-vidhanam): pūjās, vratas and kathās
 - [Vedamantra Book](https://github.com/stotrasamhita/vedamantra-book): veda mantras and sūktas, the Taittirīya Brāhmaṇa, Āraṇyaka and Kāṭhaka

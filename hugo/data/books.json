@@ -1,7 +1,7 @@
 [
  {
-  "title": "Stotra Sangrahah",
-  "desc": "This is a massive book containing (nearly) all the stotras on the StotraSamhita website. It can be printed out in A5 format (with mirror margins, \"A5-print\") or for reading on 8\" tablets (A5). There is also a Kindle version of the PDF, which works perfect on 6\" devices such as the Kindle Paperwhite (highly recommended!).",
+  "title": "Stotra Sangrahah (Revised Edition)",
+  "desc": "The daily companion: some 160 stotras, chosen for regular recitation and arranged by deity, about 500 pages. The A5 print edition has mirror margins; the A5 edition is for 8″ tablets and the Kindle edition for 6″ devices such as the Paperwhite. Until 2026 this title held nearly all the stotras on this site; they are now in the Stotra Mahodadhi, below. The letter-size PDFs in other scripts are of that earlier, larger book.",
   "pdfs": [
    {
     "label": "A5 print",
@@ -40,6 +40,19 @@
   ],
   "split": [],
   "anchor": "stotra-sangrahah"
+ },
+ {
+  "title": "Stotra Mahodadhi",
+  "desc": "स्तोत्रमहोदधिः, the “great ocean”: over 280 stotras by deity, from the short and simple to the long, then the hymns of 108 and 1000 names, with line drawings of the deities. The metre and source are given under the titles, and there are indices by kind, deity, metre, source, author, purpose and first line. The [stotras by use](/stotra-suchi/) are also on this site.",
+  "pdfs": [
+   {
+    "label": "Kindle Scribe",
+    "href": "https://github.com/stotrasamhita/stotra-sangrahah/raw/master/stotramahodadhi-itihaasa.pdf"
+   }
+  ],
+  "scripts": [],
+  "split": [],
+  "anchor": "stotra-mahodadhi"
  },
  {
   "title": "Veda Mantra Book",

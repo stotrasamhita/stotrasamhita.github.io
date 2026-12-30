@@ -40,6 +40,7 @@ collections:
 # Typeset books on /major-books/.
 books:
   - {deva: स्तोत्रसङ्ग्रहः, en: Stotra Saṅgrahaḥ, anchor: stotra-sangrahah, c: ['#7E1A2E', '#2E0811']}
+  - {deva: स्तोत्रमहोदधिः, en: Stotra Mahodadhiḥ, anchor: stotra-mahodadhi, c: ['#1F4E5F', '#0A1D24']}
   - {deva: वेदमन्त्राः, en: Veda-mantra book, anchor: veda-mantra-book, c: ['#5A5326', '#211E0B']}
   - {deva: ब्राह्मणम्, en: Taittirīya Brāhmaṇa, anchor: brahmanam-book, c: ['#2F5D50', '#0F2620']}
   - {deva: आरण्यकम्, en: Taittirīya Āraṇyaka, anchor: aranyaka-book, c: ['#3D4F6E', '#141B2C']}

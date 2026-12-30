@@ -422,6 +422,23 @@ main > .crumbs { margin-bottom: -34px; }
 .pdf-list .ls { display: flex; gap: 6px; flex: none; }
 .pdf-list .ls a { font-size: 12px; padding: 1px 8px; border: 1px solid var(--line); border-radius: 5px; color: var(--accent); white-space: nowrap; }
 .pdf-list .ls a:hover { border-color: var(--accent); }
+
+/* Stotras by use (/stotra-suchi/) */
+.suchi-toc { align-items: baseline; }
+.suchi-toc b { font-weight: 600; font-size: 13.5px; min-width: 66px; }
+.suchi .dv, .suchi .t, .suchi .q { font-family: var(--f-text); }
+.suchi h2 .dv { color: var(--muted); font-size: 22px; margin-left: 8px; }
+.suchi-g { scroll-margin-top: 90px; margin-top: 24px; }
+.suchi-g h3 { font-size: 14px; letter-spacing: 0; text-transform: none; margin: 0 0 4px; }
+.suchi-g h3 .nt { font-weight: 400; margin-left: 4px; }
+.suchi-g h3 .dv { font-size: 19px; color: var(--head); margin-right: 6px; }
+.suchi-g ul { list-style: none; margin: 0; padding: 0; columns: 2 420px; column-gap: 40px; }
+.suchi-g li { break-inside: avoid; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.suchi-toc[hidden], .suchi-g li[hidden], .suchi-g[hidden], .suchi .pdf-sec[hidden] { display: none; }
+.suchi-g .t { font-size: 16.5px; }
+.suchi-g .ev { font-size: 12px; padding: 0 7px; border: 1px solid var(--line); border-radius: 5px; color: var(--muted); white-space: nowrap; }
+.suchi-g .nt { font-size: 13.5px; color: var(--muted); }
+.suchi-g .q { display: block; font-size: 15px; color: var(--muted); }
 /* On a phone the info box (video, metadata) comes before the text; the
    downloads and related stotras stay after it. */
 @media (max-width: 900px) {

@@ -461,6 +461,9 @@ def main():
     # the Stotra-manjari reading lists (/stotramanjari-N/) follow the books and the pages
     run([sys.executable, str(REPO_ROOT / "scripts" / "manjari.py"),
          "--stotra-repo", str(args.repos_dir / "stotra-sangrahah")])
+    # which stotra for what, when and where (/stotra-suchi/), from the tables of the book
+    run([sys.executable, str(REPO_ROOT / "scripts" / "suchi.py"),
+         "--stotra-repo", str(args.repos_dir / "stotra-sangrahah")])
     # the Gītā verses for the practice page (/gita/abhyasa/) follow the synced chapters
     run([sys.executable, str(REPO_ROOT / "scripts" / "gita_verses.py"), "--gita-repo", str(args.repos_dir / "gita")])
     state["sync_content.py"] = self_sha
