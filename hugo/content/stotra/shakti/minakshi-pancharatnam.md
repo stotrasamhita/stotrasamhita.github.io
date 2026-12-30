@@ -14,7 +14,7 @@
  ],
  "stotra_type": "Pancharatnam",
  "wiki_title": "Minakshi Pancharatnam",
- "weight": 140,
+ "weight": 160,
  "iast": "Mīnākṣīpañcaratnam",
  "form": "Pañcaratnam",
  "date": "2014-07-10"

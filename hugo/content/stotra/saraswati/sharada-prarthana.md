@@ -13,7 +13,7 @@
   "Anushtup"
  ],
  "wiki_title": "Sharada Prarthana",
- "weight": 50,
+ "weight": 60,
  "iast": "Śāradā Prārthanā",
  "form": "Prārthanā",
  "date": "2014-07-10"

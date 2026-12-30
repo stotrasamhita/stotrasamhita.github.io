@@ -11,7 +11,7 @@
  ],
  "stotra_type": "Dandakam",
  "wiki_title": "Shyamala Dandakam",
- "weight": 200,
+ "weight": 220,
  "iast": "Śyāmalādaṇḍakam",
  "form": "Daṇḍakam",
  "date": "2014-07-10"

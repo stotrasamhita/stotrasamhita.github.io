@@ -14,7 +14,7 @@
  ],
  "source": "Brahmavaivarta Puranam",
  "wiki_title": "Shashthi Devi Stotram",
- "weight": 180,
+ "weight": 200,
  "iast": "Ṣaṣṭhīdevī-stotram",
  "form": "Stotram",
  "date": "2014-07-10"

@@ -3,7 +3,7 @@
  "slug": "kalyana-vrishti-stotram",
  "source_file": "stotras/shakti/KalyanaVrishtiStotram.tex",
  "verse_count": 16,
- "weight": 80,
+ "weight": 100,
  "iast": "Kalyāṇavṛṣṭistotram",
  "form": "Stotram",
  "deity": [

@@ -14,7 +14,7 @@
  ],
  "stotra_type": "Ashtakam",
  "wiki_title": "Sharada Bhujangaprayata Ashtakam",
- "weight": 40,
+ "weight": 50,
  "iast": "Śāradābhujaṅgaprayātāṣṭakam",
  "form": "Aṣṭakam",
  "date": "2014-07-10"

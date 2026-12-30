@@ -14,7 +14,7 @@
  ],
  "stotra_type": "Pancharatnam",
  "wiki_title": "Lalita Pancharatnam",
- "weight": 120,
+ "weight": 140,
  "iast": "Lalitāpañcaratnam",
  "form": "Pañcaratnam",
  "date": "2014-07-10"

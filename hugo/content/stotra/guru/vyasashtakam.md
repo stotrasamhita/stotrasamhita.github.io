@@ -3,7 +3,7 @@
  "slug": "vyasashtakam",
  "source_file": "stotras/guru/Vyasashtakam.tex",
  "verse_count": 8,
- "weight": 30,
+ "weight": 40,
  "iast": "Vyāsāṣṭakam",
  "form": "Aṣṭakam",
  "deity": [

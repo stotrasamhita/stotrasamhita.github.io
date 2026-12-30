@@ -15,7 +15,7 @@
   "Arya"
  ],
  "wiki_title": "Shri Stava",
- "weight": 60,
+ "weight": 70,
  "iast": "Śrīstavaḥ",
  "form": "Stuti",
  "date": "2026-12-29"

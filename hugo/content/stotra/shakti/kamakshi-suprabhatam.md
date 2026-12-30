@@ -11,7 +11,7 @@
  ],
  "stotra_type": "Suprabhatam",
  "wiki_title": "Kamakshi Suprabhatam",
- "weight": 110,
+ "weight": 130,
  "iast": "Kāmākṣīsuprabhātam",
  "form": "Suprabhātam",
  "date": "2014-07-10"

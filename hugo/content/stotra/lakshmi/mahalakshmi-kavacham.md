@@ -14,7 +14,7 @@
  "vakta": "Brihaspati",
  "shrota": "Indra",
  "wiki_title": "Mahalakshmi Kavacham",
- "weight": 30,
+ "weight": 40,
  "iast": "Mahālakṣmīkavacam",
  "form": "Kavacam",
  "date": "2026-12-29"

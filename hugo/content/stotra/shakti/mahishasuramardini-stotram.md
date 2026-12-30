@@ -13,7 +13,7 @@
   "Shravanabharanam"
  ],
  "wiki_title": "Mahishasuramardini Stotram",
- "weight": 130,
+ "weight": 150,
  "iast": "Mahiṣāsuramardini-stotram",
  "form": "Stotram",
  "date": "2014-07-10"

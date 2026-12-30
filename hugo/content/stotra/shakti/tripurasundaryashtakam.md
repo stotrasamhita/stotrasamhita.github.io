@@ -3,7 +3,7 @@
  "slug": "tripurasundaryashtakam",
  "source_file": "stotras/shakti/Tripurasundaryashtakam.tex",
  "verse_count": 8,
- "weight": 210,
+ "weight": 230,
  "iast": "Tripurasundaryaṣṭakam",
  "form": "Aṣṭakam",
  "deity": [

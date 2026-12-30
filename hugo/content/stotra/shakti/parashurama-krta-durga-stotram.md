@@ -3,7 +3,7 @@
  "slug": "parashurama-krta-durga-stotram",
  "source_file": "stotras/shakti/ParashuramaKrtaDurgaStotram.tex",
  "verse_count": 59,
- "weight": 170,
+ "weight": 190,
  "iast": "Paraśurāmakṛta-durgāstotram",
  "form": "Stotram",
  "deity": [

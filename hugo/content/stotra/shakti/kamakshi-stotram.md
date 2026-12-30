@@ -3,7 +3,7 @@
  "slug": "kamakshi-stotram",
  "source_file": "stotras/shakti/KamakshiStotram.tex",
  "verse_count": 10,
- "weight": 100,
+ "weight": 120,
  "iast": "Kāmākṣī-stotram",
  "form": "Stotram",
  "deity": [

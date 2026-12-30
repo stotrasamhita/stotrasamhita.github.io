@@ -1,0 +1,96 @@
+{
+ "title": "गायत्रीकवचम्",
+ "slug": "gayatri-kavacham",
+ "source_file": "stotras/shakti/GayatriKavacham.tex",
+ "verse_count": 64,
+ "deity": [
+  "Gayatri"
+ ],
+ "chandas": [
+  "Anushtup"
+ ],
+ "stotra_type": "Kavacham",
+ "source": "Vasishtha Samhita",
+ "vakta": "Brahma",
+ "shrota": "Yajnavalkya",
+ "wiki_title": "Gayatri Kavacham (Vasishtha Samhita)",
+ "weight": 70,
+ "iast": "Gāyatrīkavacam",
+ "form": "Kavacam",
+ "date": "2026-12-30"
+}
+
+<div class="stotra-article"><p class="stotra-meta">Kavacham</p>
+<h2 class="stotra-heading">गायत्रीकवचम्</h2>
+<p class="uvacha">याज्ञवल्क्य उवाच</p>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0002"><div class="verse-block verse-justify"><div class="line">स्वामिन् सर्वजगन्नाथ संशयोऽस्ति महान् मम।</div><div class="line" style="position:relative;">चतुःषष्टिकलानां च पातकानां च तद्वद॥१॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0003"><div class="verse-block verse-justify"><div class="line">मुच्यते केन पुण्येन ब्रह्मरूपः कथं भवेत्।</div><div class="line" style="position:relative;">देहं च देवतारूपं मन्त्ररूपं विशेषतः॥२॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0004"><div class="verse-block verse-justify"><div class="line" style="position:relative;">क्रमतः श्रोतुमिच्छामि कवचं विधिपूर्वकम्।</div></div></div>
+<p class="uvacha">ब्रह्मोवाच</p>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0006"><div class="verse-block verse-justify"><div class="line" style="position:relative;">गायत्र्याः कवचस्यास्य ब्रह्मा विष्णुः शिवो ऋषिः॥३॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0007"><div class="verse-block verse-justify"><div class="line">ऋग्यजुःसामाथर्वाणि छन्दांसि परिकीर्तिताः।</div><div class="line" style="position:relative;">परब्रह्मस्वरूपा सा गायत्री देवता स्मृता॥४॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0008"><div class="verse-block verse-justify"><div class="line">रक्षाहीनं तु यत् स्थानं कवचेन विना कृतम्।</div><div class="line" style="position:relative;">सर्वं सर्वत्र संरक्षेत् सर्वाङ्गं भुवनेश्वरी॥५॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0009"><div class="verse-block verse-justify"><div class="line">बीजं भर्गश्च युक्तिश्च धियः कीलकमेव च।</div><div class="line" style="position:relative;">पुरुषार्थविनियोगो यो नश्च परिकीर्तितः॥६॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0010"><div class="verse-block verse-justify"><div class="line">ऋषिं मूर्ध्नि न्यसेत् पूर्वं मुखे छन्द उदीरितम्।</div><div class="line" style="position:relative;">देवतां हृदि विन्यस्य गुह्ये बीजं नियोजयेत्॥७॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0011"><div class="verse-block verse-justify"><div class="line">शक्तिं विन्यस्य पदयोर्नाभौ तु कीलकं न्यसेत्।</div><div class="line" style="position:relative;">द्वात्रिंशत्तु महाविद्याः साङ्ख्यायनसगोत्रजाः॥८॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0012"><div class="verse-block verse-justify"><div class="line">द्वादशलक्षसंयुक्ता विनियोगाः पृथक् पृथक्।</div><div class="line" style="position:relative;">एवं न्यासविधिं कृत्वा कराङ्गं विधिपूर्वकम्॥९॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0013"><div class="verse-block verse-justify"><div class="line">व्याहृतित्रयमुच्चार्य ह्यनुलोमविलोमतः।</div><div class="line" style="position:relative;">चतुरक्षरसंयुक्तं कराङ्गन्यासमाचरेत्॥१०॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0014"><div class="verse-block verse-justify"><div class="line">आवाहनादिभेदं च दश मुद्राः प्रदर्शयेत्।</div><div class="line" style="position:relative;">सा पातु वरदा देवी अङ्गप्रत्यङ्गसङ्गमे॥११॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0015"><div class="verse-block verse-justify"><div class="line">ध्यानं मुद्रां नमस्कारं गुरुमन्त्रं तथैव च।</div><div class="line" style="position:relative;">संयोगमात्मसिद्धिं च षड्विधं किं विचारयेत्॥१२॥</div></div></div>
+<p class="prose">अस्य श्रीगायत्रीकवचस्य ब्रह्मविष्णुरुद्रा ऋषयः।<br>ऋग्यजुःसामाथर्वाणि छन्दांसि। परब्रह्मस्वरूपिणी गायत्री देवता।<br>भूर्बीजम्। भुवः शक्तिः। स्वाहा कीलकम्।<br>श्रीगायत्रीप्रीत्यर्थं जपे विनियोगः॥</p>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0017"><div class="verse-block verse-justify"><div class="line">वर्णास्त्रां कुण्डिकाहस्तां शुद्धनिर्मलज्योतिषीम्।</div><div class="line" style="position:relative;">सर्वतत्त्वमयीं वन्दे गायत्रीं वेदमातरम्॥१३॥</div></div></div>
+<h3 class="subheading">ध्यानम्</h3>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0019"><div class="verse-block"><div class="line">मुक्ताविद्रुमहेमनीलधवलच्छायैर्मुखैस्त्रीक्षणैः</div><div class="line pada-even">युक्तामिन्दुनिबद्धरत्नमुकुटां तत्त्वार्थवर्णात्मिकाम्।</div><div class="line">गायत्रीं वरदाभयाङ्कुशकशां शूलं कपालं गुणं</div><div class="line pada-even" style="position:relative;">शङ्खं चक्रमथारविन्दयुगलं हस्तैर्वहन्तीं भजे॥१४॥</div></div></div>
+<h3 class="subheading">कवचम्</h3>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0021"><div class="verse-block verse-justify"><div class="line">ॐ गायत्री पूर्वतः पातु सावित्री पातु दक्षिणे।</div><div class="line" style="position:relative;">ब्रह्मविद्या च मे पश्चादुत्तरे मां सरस्वती॥१५॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0022"><div class="verse-block verse-justify"><div class="line">पावकीं मे दिशं रक्षेत् पावकोज्ज्वलशालिनी।</div><div class="line" style="position:relative;">यातुधानीं दिशं रक्षेद् यातुधानगणार्दिनी॥१६॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0023"><div class="verse-block verse-justify"><div class="line">पावमानीं दिशं रक्षेत् पवमानविलासिनी।</div><div class="line" style="position:relative;">दिशं रौद्रीमवतु मे रुद्राणी रुद्ररूपिणी॥१७॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0024"><div class="verse-block verse-justify"><div class="line">ऊर्ध्वं ब्रह्माणी मे रक्षेदधस्ताद् वैष्णवी तथा।</div><div class="line" style="position:relative;">एवं दश दिशो रक्षेत् सर्वतो भुवनेश्वरी॥१८॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0025"><div class="verse-block verse-justify"><div class="line">ब्रह्मास्त्रस्मरणादेव वाचां सिद्धिः प्रजायते।</div><div class="line" style="position:relative;">ब्रह्मदण्डश्च मे पातु सर्वशस्त्रास्त्रभक्षकः॥१९॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0026"><div class="verse-block verse-justify"><div class="line">ब्रह्मशीर्षस्तथा पातु शत्रूणां वधकारकः।</div><div class="line" style="position:relative;">सप्त व्याहृतयः पान्तु सर्वदा बिन्दुसंयुताः॥२०॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0027"><div class="verse-block verse-justify"><div class="line">वेदमाता च मां पातु सरहस्या सदैवता।</div><div class="line" style="position:relative;">देवीसूक्तं सदा पातु सहस्राक्षरदेवता॥२१॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0028"><div class="verse-block verse-justify"><div class="line">चतुःषष्टिकला विद्या दिव्याद्या पातु देवता।</div><div class="line" style="position:relative;">बीजशक्तिश्च मे पातु पातु विक्रमदेवता॥२२॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0029"><div class="verse-block verse-justify"><div class="line">तत्-पदं पातु मे पादौ जङ्घे मे सवितुः-पदम्।</div><div class="line" style="position:relative;">वरेण्यं कटिदेशं तु नाभिं भर्गस्तथैव च॥२३॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0030"><div class="verse-block verse-justify"><div class="line">देवस्य मे तु हृदयं धीमहीति गलं तथा।</div><div class="line" style="position:relative;">धियो मे पातु जिह्वायां यः-पदं पातु लोचने॥२४॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0031"><div class="verse-block verse-justify"><div class="line">ललाटे नः पदं पातु मूर्धानं मे प्रचोदयात्।</div><div class="line" style="position:relative;">तद्वर्णः पातु मूर्धानं सकारः पातु भालकम्॥२५॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0032"><div class="verse-block verse-justify"><div class="line">चक्षुषी मे विकारस्तु श्रोत्रं रक्षेत्तु कारकः।</div><div class="line" style="position:relative;">नासापुटे र्वकारो मे रेकारस्तु कपोलयोः॥२६॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0033"><div class="verse-block verse-justify"><div class="line">णिकारस्त्वधरोष्ठे च यकारस्तूर्ध्व ओष्ठके।</div><div class="line" style="position:relative;">आस्यमध्ये भकारस्तु गोकारस्तु कपोलयोः॥२७॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0034"><div class="verse-block verse-justify"><div class="line">देकारः कण्ठदेशे च वकारः स्कन्धदेशयोः।</div><div class="line" style="position:relative;">स्यकारो दक्षिणं हस्तं धीकारो वामहस्तकम्॥२८॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0035"><div class="verse-block verse-justify"><div class="line">मकारो हृदयं रक्षेद्धिकारो जठरं तथा।</div><div class="line" style="position:relative;">धिकारो नाभिदेशं तु योकारस्तु कटिद्वयम्॥२९॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0036"><div class="verse-block verse-justify"><div class="line">गुह्यं रक्षतु योकार ऊरू मे नः-पदाक्षरम्।</div><div class="line" style="position:relative;">प्रकारो जानुनी रक्षेच्चोकारो जङ्घदेशयोः॥३०॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0037"><div class="verse-block verse-justify"><div class="line">दकारो गुल्फदेशं तु यात्कारः पादयुग्मकम्।</div><div class="line" style="position:relative;">जातवेदेति गायत्री त्र्यम्बकेति दशाक्षरा॥३१॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0038"><div class="verse-block verse-justify"><div class="line">सर्वतः सर्वदा पातु आपोज्योतीति षोडशी।</div><div class="line" style="position:relative;">इदं तु कवचं दिव्यं बाधाशतविनाशकम्॥३२॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0039"><div class="verse-block verse-justify"><div class="line">चतुःषष्टिकलाविद्यासकलैश्वर्यसिद्धिदम्।</div><div class="line" style="position:relative;">जपारम्भे च हृदयं जपान्ते कवचं पठेत्॥३३॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0040"><div class="verse-block verse-justify"><div class="line">स्त्रीगोब्राह्मणमित्रादिद्रोहाद्यखिलपातकैः।</div><div class="line" style="position:relative;">मुच्यते सर्वपापेभ्यः परं ब्रह्माधिगच्छति॥३४॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0041"><div class="verse-block verse-justify"><div class="line">पुष्पाञ्जलिं च गायत्र्या मूलेनैव पठेत् सकृत्।</div><div class="line" style="position:relative;">शतसाहस्रवर्षाणां पूजायाः फलमाप्नुयात्॥३५॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0042"><div class="verse-block verse-justify"><div class="line">भूर्जपत्रे लिखित्वैतत् स्वकण्ठे धारयेद् यदि।</div><div class="line" style="position:relative;">शिखायां दक्षिणे बाहौ कण्ठे वा धारयेद् बुधः॥३६॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0043"><div class="verse-block verse-justify"><div class="line">त्रैलोक्यं क्षोभयेत् सर्वं त्रैलोक्यं दहति क्षणात्।</div><div class="line" style="position:relative;">पुत्रवान् धनवान् श्रीमान् नानाविद्यानिधिर्भवेत्॥३७॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0044"><div class="verse-block verse-justify"><div class="line">ब्रह्मास्त्रादीनि सर्वाणि तदङ्गस्पर्शनात् ततः।</div><div class="line" style="position:relative;">भवन्ति तस्य तुच्छानि किमन्यत् कथयामि ते॥३८॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0045"><div class="verse-block verse-justify"><div class="line">अभिमन्त्रितगायत्रीकवचं मानसं पठेत्।</div><div class="line" style="position:relative;">तज्जलं पिबतो नित्यं पुरश्चर्याफलं भवेत्॥३९॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0046"><div class="verse-block verse-justify"><div class="line">लघुसामान्यकं मन्त्रं महामन्त्रं तथैव च।</div><div class="line" style="position:relative;">यो वेत्ति धारणां युञ्जन् जीवन्मुक्तः स उच्यते॥४०॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0047"><div class="verse-block verse-justify"><div class="line">सप्तव्याहृतिविप्रेन्द्र सप्तावस्थाः प्रकीर्तिताः।</div><div class="line" style="position:relative;">सप्तजीवशता नित्यं व्याहृती अग्निरूपिणी॥४१॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0048"><div class="verse-block verse-justify"><div class="line">प्रणवे नित्ययुक्तस्य व्याहृतीषु च सप्तसु।</div><div class="line" style="position:relative;">सर्वेषामेव पापानां सङ्करे समुपस्थिते॥४२॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0049"><div class="verse-block verse-justify"><div class="line">शतं सहस्रमभ्यर्च्य गायत्री पावनं महत्।</div><div class="line" style="position:relative;">दशशतमष्टोत्तरशतं गायत्री पावनं महत्॥४३॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0050"><div class="verse-block verse-justify"><div class="line">भक्तियुक्तो भवेद् विप्रः सन्ध्याकर्म समाचरेत्।</div><div class="line" style="position:relative;">काले काले प्रकर्तव्यं सिद्धिर्भवति नान्यथा॥४४॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0051"><div class="verse-block verse-justify"><div class="line">प्रणवं पूर्वमुद्धृत्य भूर्भुवःस्वस्तथैव च।</div><div class="line" style="position:relative;">तुर्यं सहैव गायत्रीजप एवमुदाहृतम्॥४५॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0052"><div class="verse-block verse-justify"><div class="line">तुरीयपादमुत्सृज्य गायत्रीं च जपेद् द्विजः।</div><div class="line" style="position:relative;">स मूढो नरकं याति कालसूत्रमधोगतिः॥४६॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0053"><div class="verse-block verse-justify"><div class="line">मन्त्रादौ जननं प्रोक्तं मन्त्रान्ते मृतसूत्रकम्।</div><div class="line" style="position:relative;">उभयोर्दोषनिर्मुक्तं गायत्री सफला भवेत्॥४७॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0054"><div class="verse-block verse-justify"><div class="line">मन्त्रादौ पाशबीजं च मन्त्रान्ते कुशबीजकम्।</div><div class="line" style="position:relative;">मन्त्रमध्ये तु या माया गायत्री सफला भवेत्॥४८॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0055"><div class="verse-block verse-justify"><div class="line">वाचिकस्त्वहमेव स्यादुपांशु शतमुच्यते।</div><div class="line" style="position:relative;">सहस्रं मानसं प्रोक्तं त्रिविधं जपलक्षणम्॥४९॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0056"><div class="verse-block verse-justify"><div class="line">अक्षमालां च मुद्रां च गुरोरपि न दर्शयेत्।</div><div class="line" style="position:relative;">जपं चाक्षस्वरूपेणानामिकामध्यपर्वणि॥५०॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0057"><div class="verse-block verse-justify"><div class="line">अनामा मध्यया हीना कनिष्ठादिक्रमेण तु।</div><div class="line" style="position:relative;">तर्जनीमूलपर्यन्तं गायत्रीजपलक्षणम्॥५१॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0058"><div class="verse-block verse-justify"><div class="line">पर्वभिस्तु जपेदेवमन्यत्र नियमः स्मृतः।</div><div class="line" style="position:relative;">गायत्री वेदमूलत्वाद् वेदः पर्वसु गीयते॥५२॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0059"><div class="verse-block verse-justify"><div class="line">दशभिर्जन्मजनितं शतेनैव पुरा कृतम्।</div><div class="line" style="position:relative;">त्रियुगं तु सहस्राणि गायत्री हन्ति किल्बिषम्॥५३॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0060"><div class="verse-block verse-justify"><div class="line">प्रातःकालेषु कर्तव्यं सिद्धिं विप्रो य इच्छति।</div><div class="line" style="position:relative;">नादालये समाधिश्च सन्ध्यायां समुपासते॥५४॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0061"><div class="verse-block verse-justify"><div class="line">अङ्गुल्यग्रेण यज्जप्तं यज्जप्तं मेरुलङ्घने।</div><div class="line" style="position:relative;">असङ्ख्यया च यज्जप्तं तज्जप्तं निष्फलं भवेत्॥५५॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0062"><div class="verse-block verse-justify"><div class="line">विना वस्त्रं प्रकुर्वीत गायत्री निष्फला भवेत्।</div><div class="line" style="position:relative;">वस्त्रपुच्छं न जानाति वृथा तस्य परिश्रमः॥५६॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0063"><div class="verse-block verse-justify"><div class="line">गायत्रीं तु परित्यज्य अन्यमन्त्रमुपासते।</div><div class="line" style="position:relative;">सिद्धान्नं च परित्यज्य भिक्षामटति दुर्मतिः॥५७॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0064"><div class="verse-block verse-justify"><div class="line">ऋषिश्छन्दो देवताख्या बीजं शक्तिश्च कीलकम्।</div><div class="line" style="position:relative;">नियोगं न च जानाति गायत्री निष्फला भवेत्॥५८॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0065"><div class="verse-block verse-justify"><div class="line">वर्णमुद्राध्यानपदमावाहनविसर्जनम्।</div><div class="line" style="position:relative;">दीपं चक्रं न जानाति गायत्री निष्फला भवेत्॥५९॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0066"><div class="verse-block verse-justify"><div class="line">शक्तिर्न्यासस्तथा स्थानं मन्त्रसम्बोधनं परम्।</div><div class="line" style="position:relative;">त्रिविधं यो न जानाति गायत्री तस्य निष्फला॥६०॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0067"><div class="verse-block verse-justify"><div class="line">पञ्चोपचारकांश्चैव होमद्रव्यं तथैव च।</div><div class="line" style="position:relative;">पञ्चाङ्गं च विना नित्यं गायत्री निष्फला भवेत्॥६१॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0068"><div class="verse-block verse-justify"><div class="line">मन्त्रसिद्धिर्भवेज्जातु विश्वामित्रेण भाषितम्।</div><div class="line" style="position:relative;">व्यासो वाचस्पतिर्जीवस्तुता देवी तपःस्मृतौ॥६२॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0069"><div class="verse-block verse-justify"><div class="line">सहस्रजप्ता सा देवी ह्युपपातकनाशिनी।</div><div class="line">लक्षजाप्ये तथा तच्च महापातकनाशिनी।</div><div class="line" style="position:relative;">कोटिजाप्येन राजेन्द्र यदिच्छति तदाप्नुयात्॥६३॥</div></div></div>
+<div class="verse-block-wrapper" id="gayatri-kavacham-b0070"><div class="verse-block verse-justify"><div class="line">न देयं परशिष्येभ्यो ह्यभक्तेभ्यो विशेषतः।</div><div class="line" style="position:relative;">शिष्येभ्यो भक्तियुक्तेभ्यो ह्यन्यथा मृत्युमाप्नुयात्॥६४॥</div></div></div>
+<p class="pushpika">॥इति श्रीमद्वसिष्ठसंहितोक्तं गायत्रीकवचं सम्पूर्णम्॥</p></div>
+<div class="pdf-links"><span class="pdf-links-label">PDF:</span><a href="https://raw.githubusercontent.com/stotrasamhita/stotra-sangrahah/master/stotras-pdf/shakti/GayatriKavacham.pdf">A5 / print</a><a href="https://raw.githubusercontent.com/stotrasamhita/stotra-sangrahah/master/stotras-kindle-pdf/shakti/GayatriKavacham.pdf">Kindle</a><a href="https://raw.githubusercontent.com/stotrasamhita/stotra-sangrahah/master/stotras-kindle-scribe-pdf/shakti/GayatriKavacham.pdf">Kindle Scribe</a></div>

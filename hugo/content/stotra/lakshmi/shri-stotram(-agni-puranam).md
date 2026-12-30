@@ -12,7 +12,7 @@
  "source": "Agni Puranam",
  "vakta": "Indra",
  "wiki_title": "Shri Stotram (Agni Puranam)",
- "weight": 70,
+ "weight": 80,
  "iast": "Śrīstotram Agnipurāṇāntargatam",
  "form": "Stotram",
  "date": "2026-12-29"

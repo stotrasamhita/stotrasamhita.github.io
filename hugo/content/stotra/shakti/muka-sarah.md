@@ -3,7 +3,7 @@
  "slug": "muka-sarah",
  "source_file": "stotras/shakti/MukaSarah.tex",
  "verse_count": 40,
- "weight": 160,
+ "weight": 180,
  "iast": "Mūkasāraḥ",
  "form": "Stotram",
  "deity": [

@@ -11,7 +11,7 @@
  ],
  "stotra_type": "Mala",
  "wiki_title": "Jagadguru Ratna Mala",
- "weight": 10,
+ "weight": 20,
  "iast": "Jagadgururatnamālā",
  "form": "Stotram",
  "date": "2026-10-17"

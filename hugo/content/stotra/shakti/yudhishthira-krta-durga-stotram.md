@@ -3,7 +3,7 @@
  "slug": "yudhishthira-krta-durga-stotram",
  "source_file": "stotras/shakti/YudhishthiraKrtaDurgaStotram.tex",
  "verse_count": 36,
- "weight": 220,
+ "weight": 240,
  "iast": "Durgāstotram Yudhiṣṭhirakṛtam",
  "form": "Stotram",
  "deity": [

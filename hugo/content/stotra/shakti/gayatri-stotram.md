@@ -10,7 +10,7 @@
   "Anushtup"
  ],
  "wiki_title": "Gayatri Stotram",
- "weight": 70,
+ "weight": 80,
  "iast": "Gāyatrīstotram",
  "form": "Stotram",
  "date": "2014-07-10"

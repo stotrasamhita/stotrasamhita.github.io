@@ -13,7 +13,7 @@
   "Vasantatilaka"
  ],
  "wiki_title": "Kanakadhara Stavam",
- "weight": 10,
+ "weight": 20,
  "iast": "Kanakadhārāstavaḥ",
  "form": "Stuti",
  "date": "2014-07-10"

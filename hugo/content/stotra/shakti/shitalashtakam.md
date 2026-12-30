@@ -15,7 +15,7 @@
  "stotra_type": "Ashtakam",
  "source": "Skanda Puranam",
  "wiki_title": "Shitalashtakam",
- "weight": 190,
+ "weight": 210,
  "iast": "Śītalāṣṭakam",
  "form": "Aṣṭakam",
  "date": "2014-07-10"

@@ -3,7 +3,7 @@
  "slug": "vani-stavanam",
  "source_file": "stotras/saraswati/VaniStavanam.tex",
  "verse_count": 35,
- "weight": 60,
+ "weight": 70,
  "iast": "Vāṇīstavanam",
  "form": "Stuti",
  "deity": [

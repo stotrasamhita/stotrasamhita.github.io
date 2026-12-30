@@ -11,7 +11,7 @@
  ],
  "source": "Kamakshi Vilasam",
  "wiki_title": "Kamakshi Mahatmyam",
- "weight": 90,
+ "weight": 110,
  "iast": "Kāmākṣī-māhātmyam",
  "form": "Stotram",
  "date": "2014-10-04"

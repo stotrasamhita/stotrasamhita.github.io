@@ -3,7 +3,7 @@
  "slug": "muka-pancha-shati_10",
  "source_file": "stotras/shakti/MukaPanchaShati_10.tex",
  "verse_count": 10,
- "weight": 150,
+ "weight": 170,
  "iast": "Mūkapañcaśatī",
  "form": "Stotram",
  "deity": [

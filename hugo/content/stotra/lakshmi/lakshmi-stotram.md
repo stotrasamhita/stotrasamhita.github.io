@@ -3,7 +3,7 @@
  "slug": "lakshmi-stotram",
  "source_file": "stotras/lakshmi/LakshmiStotram.tex",
  "verse_count": 24,
- "weight": 20,
+ "weight": 30,
  "iast": "Lakṣmīstotraṃ Viṣṇupurāṇāntargatam",
  "form": "Stotram",
  "deity": [
