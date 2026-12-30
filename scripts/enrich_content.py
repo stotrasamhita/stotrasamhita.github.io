@@ -49,6 +49,8 @@ REHOME = {
 # working as Hugo aliases.
 RENAMED = {
     "stotra/vishnu/dhanvantari-stotram": ["/stotra/vishnu/dhanvatari-stotram/"],
+    # Ramopadesha.tex had the same text; it was not taken to adhyatma-ramayana-stotra-sudha
+    "stotra/adhyatma-ramayana-stotras/jnana-vijnanopadesha": ["/stotra/adhyatma-ramayana-stotras/ramopadesha/"],
 }
 
 # Category folder -> deity, for stotras whose TeX metadata names none.
@@ -156,10 +158,13 @@ def rehome():
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--stotra-repo", type=Path, help="clone of stotra-sangrahah with full history, for dates")
+    ap.add_argument("--adhyatma-repo", type=Path, help="clone of adhyatma-ramayana-stotra-sudha with full history, for dates")
     args = ap.parse_args()
 
     rehome()
     dates = added_dates(args.stotra_repo) if args.stotra_repo else {}
+    # stotras that were never in stotra-sangrahah
+    adhyatma_dates = added_dates(args.adhyatma_repo) if args.adhyatma_repo else {}
     n = 0
     for f in sorted(CONTENT.rglob("*.md")):
         fm, body = read(f)
@@ -183,6 +188,8 @@ def main():
             src = "stotras/" + fm.get("source_file", "").removeprefix("stotras/")
             if src in dates:
                 fm["date"] = dates[src]
+            elif fm.get("source_path") in adhyatma_dates:
+                fm["date"] = adhyatma_dates[fm["source_path"]]
         if fm != before or body != before_body:
             write(f, fm, body)
             n += 1

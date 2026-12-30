@@ -151,7 +151,7 @@ def build_hugo(ir_to_hugo, ir_dir, out_dir, extra_args=()):
     run([sys.executable, str(ir_to_hugo), str(ir_dir), "--out", str(out_dir), *extra_args])
 
 
-# A stotra kept in two categories of stotra-sangrahah (the editor, 2026-12-06):
+# A stotra kept in two categories of the site (the editor, 2026-12-06):
 # the second copy stays listed in its category, but its page sends the reader
 # to the first (layout redirect), so the site has one page and search one hit.
 POINTERS = {
@@ -173,10 +173,43 @@ def apply_pointers(content_dir):
 
 
 def sync_stotra_sangrahah(repo_dir, scripts_dir, tmp_dir):
-    tex_files = sorted((repo_dir / "stotras").glob("*/*.tex"))
+    # The Adhyātma stotras have a repo of their own (sync_adhyatma_stotras);
+    # this one keeps only the ones its mahodadhi prints.
+    tex_files = sorted(f for f in (repo_dir / "stotras").glob("*/*.tex") if f.parent.name != ADHYATMA)
     ir_dir, hugo_dir = tmp_dir / "ir-stotras", tmp_dir / "hugo-stotras"
     build_ir(scripts_dir / "tex_to_ir.py", tex_files, ir_dir, cwd=repo_dir)
     build_hugo(scripts_dir / "ir_to_hugo.py", ir_dir, hugo_dir)
+    sync_category_dir(hugo_dir, HUGO_CONTENT / "stotra")
+
+
+ADHYATMA = "adhyatma-ramayana-stotras"
+
+
+def sync_adhyatma_stotras(repo_dir, scripts_dir, tmp_dir):
+    """The stotras of adhyatma-ramayana-stotra-sudha (kanda-N/*.tex), as the
+    category stotra/adhyatma-ramayana-stotras/. They were in stotra-sangrahah
+    until December 2026, so they are built under their old path: source_file,
+    and with it the addresses, dates, videos and PDF links, stay as they were.
+    source_repo and source_path say where the .tex is now (source-url.html)."""
+    stage = tmp_dir / "adhyatma-stotras"
+    folder = stage / "stotras" / ADHYATMA
+    folder.mkdir(parents=True)
+    where = {}
+    for f in sorted(repo_dir.glob("kanda-*/*.tex")):
+        if f.name in where:
+            raise ValueError(f"{f.name} is in two kandas of {repo_dir.name}")
+        where[f.name] = f.relative_to(repo_dir).as_posix()
+        shutil.copy2(f, folder / f.name)
+    if not where:
+        raise ValueError(f"no stotras found in {repo_dir}")
+    ir_dir, hugo_dir = tmp_dir / "ir-adhyatma-stotras", tmp_dir / "hugo-adhyatma-stotras"
+    build_ir(scripts_dir / "tex_to_ir.py", sorted(folder.glob("*.tex")), ir_dir, cwd=stage)
+    build_hugo(scripts_dir / "ir_to_hugo.py", ir_dir, hugo_dir)
+    for md in (hugo_dir / ADHYATMA).glob("*.md"):
+        fm, body = read_front(md)
+        fm["source_repo"] = "adhyatma-ramayana-stotra-sudha"
+        fm["source_path"] = where[Path(fm["source_file"]).name]
+        write_front(md, fm, body)
     sync_category_dir(hugo_dir, HUGO_CONTENT / "stotra")
     apply_pointers(HUGO_CONTENT / "stotra")
 
@@ -361,6 +394,7 @@ def sync_mahabharatam(repo_dir, scripts_dir, tmp_dir):
 # (state key, repo dir name under --repos-dir, sync function)
 CORPORA = [
     ("stotra-sangrahah", "stotra-sangrahah", sync_stotra_sangrahah),
+    ("adhyatma-ramayana-stotra-sudha", "adhyatma-ramayana-stotra-sudha", sync_adhyatma_stotras),
     ("namavali-manjari", "namavali-manjari", sync_namavali_manjari),
     ("puja-vidhanam", "puja-vidhanam", sync_puja_vidhanam),
     ("gita", "gita", sync_gita),
@@ -420,7 +454,8 @@ def main():
         # Always over the whole tree: each sync above rewrites its corpus's
         # front matter from scratch, dropping the fields enrich adds.
         run([sys.executable, str(REPO_ROOT / "scripts" / "enrich_content.py"),
-             "--stotra-repo", str(args.repos_dir / "stotra-sangrahah")])
+             "--stotra-repo", str(args.repos_dir / "stotra-sangrahah"),
+             "--adhyatma-repo", str(args.repos_dir / "adhyatma-ramayana-stotra-sudha")])
 
     write_puja_pdfs(args.repos_dir / "puja-vidhanam")
     # the Stotra-manjari reading lists (/stotramanjari-N/) follow the books and the pages

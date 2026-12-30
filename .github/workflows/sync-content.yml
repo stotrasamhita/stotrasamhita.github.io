@@ -1,7 +1,7 @@
 name: Sync corpus content
 
 # Daily check across every source-repo corpus (stotra-sangrahah,
-# namavali-manjari, puja-vidhanam, gita, adhyatmaramayanam, mahabharatam):
+# adhyatma-ramayana-stotra-sudha, namavali-manjari, puja-vidhanam, gita, adhyatmaramayanam, mahabharatam):
 # regenerates hugo/content/ from whichever repos have new commits since the
 # last run (tracked in .sync-state.json), and pushes only if that actually
 # changed anything -- which in turn triggers pages.yml's normal build+deploy.
@@ -30,9 +30,11 @@ jobs:
       - name: Checkout source repos
         run: |
           mkdir -p repos
-          # stotra-sangrahah in full: enrich_content.py dates each stotra
+          # These two in full: enrich_content.py dates each stotra
           # by the commit that first added its .tex.
-          git clone "https://github.com/stotrasamhita/stotra-sangrahah.git" repos/stotra-sangrahah
+          for repo in stotra-sangrahah adhyatma-ramayana-stotra-sudha; do
+            git clone "https://github.com/stotrasamhita/${repo}.git" "repos/${repo}"
+          done
           for repo in namavali-manjari puja-vidhanam gita adhyatmaramayanam mahabharatam; do
             git clone --depth 1 "https://github.com/stotrasamhita/${repo}.git" "repos/${repo}"
           done
