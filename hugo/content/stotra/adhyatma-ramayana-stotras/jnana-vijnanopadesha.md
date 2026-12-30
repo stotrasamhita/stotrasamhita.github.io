@@ -4,7 +4,12 @@
  "source_file": "stotras/adhyatma-ramayana-stotras/JnanaVijnanopadesha.tex",
  "verse_count": 37,
  "weight": 100,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-3/JnanaVijnanopadesha.tex",
  "iast": "Jñāna-vijñānopadeśaḥ",
+ "aliases": [
+  "/stotra/adhyatma-ramayana-stotras/ramopadesha/"
+ ],
  "form": "Stotram",
  "deity": [
   "Rama"

@@ -4,6 +4,8 @@
  "source_file": "stotras/adhyatma-ramayana-stotras/HanumatSambhashanam.tex",
  "verse_count": 12,
  "weight": 70,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-5/HanumatSambhashanam.tex",
  "iast": "Hanūmatsambhāṣaṇam",
  "form": "Saṃvāda",
  "deity": [

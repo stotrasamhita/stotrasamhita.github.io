@@ -4,6 +4,8 @@
  "source_file": "stotras/adhyatma-ramayana-stotras/RamavataraRahasyam.tex",
  "verse_count": 8,
  "weight": 270,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-4/RamavataraRahasyam.tex",
  "iast": "Rāmāvatārarahasyam",
  "form": "Stotram",
  "deity": [

@@ -4,6 +4,8 @@
  "source_file": "stotras/adhyatma-ramayana-stotras/RamaHrdayam.tex",
  "verse_count": 56,
  "weight": 240,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-1/RamaHrdayam.tex",
  "iast": "Rāma Hṛdayam",
  "form": "Stotram",
  "deity": [

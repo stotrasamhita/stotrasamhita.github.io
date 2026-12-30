@@ -4,6 +4,8 @@
  "source_file": "stotras/adhyatma-ramayana-stotras/Chandramopadesha.tex",
  "verse_count": 35,
  "weight": 50,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-4/Chandramopadesha.tex",
  "iast": "Candramopadeśaḥ",
  "form": "Stotram",
  "deity": [

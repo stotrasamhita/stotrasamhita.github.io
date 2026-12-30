@@ -4,6 +4,8 @@
  "source_file": "stotras/adhyatma-ramayana-stotras/NavavidhabhaktiVarnanam.tex",
  "verse_count": 12,
  "weight": 210,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-3/NavavidhabhaktiVarnanam.tex",
  "iast": "Navavidhabhaktivarṇanam",
  "form": "Stotram",
  "deity": [

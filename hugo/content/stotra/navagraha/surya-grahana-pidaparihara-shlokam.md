@@ -10,7 +10,7 @@
   "Upajati"
  ],
  "wiki_title": "Surya Grahana Pidaparihara Shlokam",
- "weight": 160,
+ "weight": 170,
  "iast": "Sūryagrahaṇa-pīḍāparihāraślokaḥ",
  "form": "Stotram",
  "date": "2014-07-10"

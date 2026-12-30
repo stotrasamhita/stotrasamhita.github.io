@@ -3,7 +3,7 @@
  "slug": "sundara-hanuman-maha-mantra-nama-stotram",
  "source_file": "stotras/hanuman/SundaraHanumanMahaMantraNamaStotram.tex",
  "verse_count": 5,
- "weight": 40,
+ "weight": 50,
  "iast": "Sundarahanumān Mahāmantranāmastotram",
  "form": "Nāma stotram",
  "deity": [

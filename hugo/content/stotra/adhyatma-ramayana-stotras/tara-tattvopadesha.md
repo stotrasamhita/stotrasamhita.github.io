@@ -3,7 +3,9 @@
  "slug": "tara-tattvopadesha",
  "source_file": "stotras/adhyatma-ramayana-stotras/TaraTattvopadesha.tex",
  "verse_count": 26,
- "weight": 360,
+ "weight": 350,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-4/TaraTattvopadesha.tex",
  "iast": "Tārāyai Rāmasya Tattvopadeśaḥ",
  "form": "Stotram",
  "deity": [

@@ -12,7 +12,7 @@
  "stotra_type": "Nama Stotram",
  "source": "Skanda Puranam",
  "wiki_title": "Angaraka Stotram",
- "weight": 20,
+ "weight": 30,
  "iast": "Aṅgārakastotram",
  "form": "Stotram",
  "date": "2014-07-10"

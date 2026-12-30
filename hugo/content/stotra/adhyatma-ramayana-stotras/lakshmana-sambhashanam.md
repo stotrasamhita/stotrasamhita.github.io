@@ -4,6 +4,8 @@
  "source_file": "stotras/adhyatma-ramayana-stotras/LakshmanaSambhashanam.tex",
  "verse_count": 15,
  "weight": 160,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-2/LakshmanaSambhashanam.tex",
  "iast": "Lakṣmaṇa-sambhāṣaṇam",
  "form": "Saṃvāda",
  "deity": [

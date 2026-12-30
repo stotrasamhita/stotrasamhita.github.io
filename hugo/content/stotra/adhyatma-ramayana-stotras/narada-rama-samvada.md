@@ -4,6 +4,8 @@
  "source_file": "stotras/adhyatma-ramayana-stotras/NaradaRamaSamvada.tex",
  "verse_count": 41,
  "weight": 190,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-2/NaradaRamaSamvada.tex",
  "iast": "Nārada-rāma-saṃvādaḥ",
  "form": "Saṃvāda",
  "deity": [

@@ -3,7 +3,9 @@
  "slug": "ravana-sanatkumara-samvada-katha",
  "source_file": "stotras/adhyatma-ramayana-stotras/RavanaSanatkumaraSamvadaKatha.tex",
  "verse_count": 32,
- "weight": 300,
+ "weight": 290,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-7/RavanaSanatkumaraSamvadaKatha.tex",
  "iast": "Rāvaṇasanatkumāra-saṃvāda-kathā",
  "form": "Saṃvāda",
  "deity": [

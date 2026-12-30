@@ -13,7 +13,7 @@
   "Anushtup"
  ],
  "wiki_title": "Navagraha Stotram",
- "weight": 110,
+ "weight": 120,
  "iast": "Navagrahastotram",
  "form": "Stotram",
  "date": "2014-07-10"

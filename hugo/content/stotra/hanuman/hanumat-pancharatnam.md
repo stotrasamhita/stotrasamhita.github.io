@@ -11,7 +11,7 @@
  ],
  "stotra_type": "Pancharatnam",
  "wiki_title": "Hanumat Pancharatnam",
- "weight": 30,
+ "weight": 40,
  "iast": "Hanumat-pañcaratnam",
  "form": "Pañcaratnam",
  "date": "2014-07-10"

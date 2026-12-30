@@ -11,7 +11,7 @@
  ],
  "stotra_type": "Nama Stotram",
  "wiki_title": "Chandra Ashtavimshati Nama Stotram",
- "weight": 50,
+ "weight": 60,
  "iast": "Candrāṣṭaviṃśatināmastotram",
  "form": "Nāma stotram",
  "date": "2014-07-10"

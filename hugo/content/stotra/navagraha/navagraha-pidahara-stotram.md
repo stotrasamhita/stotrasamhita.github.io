@@ -14,7 +14,7 @@
  ],
  "source": "Brahmanda Puranam",
  "wiki_title": "Navagraha Pidahara Stotram",
- "weight": 100,
+ "weight": 110,
  "iast": "Navagrahapīḍāharastotram",
  "form": "Stotram",
  "date": "2014-07-10"

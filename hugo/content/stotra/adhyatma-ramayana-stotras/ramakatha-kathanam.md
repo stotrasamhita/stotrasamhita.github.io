@@ -4,6 +4,8 @@
  "source_file": "stotras/adhyatma-ramayana-stotras/RamakathaKathanam.tex",
  "verse_count": 13,
  "weight": 260,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-5/RamakathaKathanam.tex",
  "iast": "Rāmakathākathanam",
  "form": "Stotram",
  "deity": [

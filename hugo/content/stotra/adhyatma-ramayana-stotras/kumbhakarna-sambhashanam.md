@@ -4,6 +4,8 @@
  "source_file": "stotras/adhyatma-ramayana-stotras/KumbhakarnaSambhashanam.tex",
  "verse_count": 14,
  "weight": 150,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-6/KumbhakarnaSambhashanam.tex",
  "iast": "Kumbhakarṇasambhāṣaṇam",
  "form": "Saṃvāda",
  "deity": [

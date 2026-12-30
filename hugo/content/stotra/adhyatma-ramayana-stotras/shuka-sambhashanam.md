@@ -3,7 +3,9 @@
  "slug": "shuka-sambhashanam",
  "source_file": "stotras/adhyatma-ramayana-stotras/ShukaSambhashanam.tex",
  "verse_count": 17,
- "weight": 320,
+ "weight": 310,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-6/ShukaSambhashanam.tex",
  "iast": "Śukasambhāṣaṇam",
  "form": "Saṃvāda",
  "deity": [

@@ -4,6 +4,8 @@
  "source_file": "stotras/adhyatma-ramayana-stotras/MandodariRavanaSamvada.tex",
  "verse_count": 26,
  "weight": 180,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-6/MandodariRavanaSamvada.tex",
  "iast": "Mandodarī-rāvaṇa-saṃvādaḥ",
  "form": "Saṃvāda",
  "deity": [

@@ -3,7 +3,7 @@
  "slug": "mahalakshmi-stuti",
  "source_file": "stotras/lakshmi/MahalakshmiStuti.tex",
  "verse_count": 13,
- "weight": 30,
+ "weight": 40,
  "iast": "Mahālakṣmīstutiḥ Agastyakṛtā",
  "form": "Stuti",
  "deity": [

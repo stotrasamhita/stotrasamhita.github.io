@@ -4,6 +4,8 @@
  "source_file": "stotras/adhyatma-ramayana-stotras/AgastyakrtaRamaStuti.tex",
  "verse_count": 41,
  "weight": 20,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-3/AgastyakrtaRamaStuti.tex",
  "iast": "Agastyakṛta-rāmastutiḥ",
  "form": "Stuti",
  "deity": [

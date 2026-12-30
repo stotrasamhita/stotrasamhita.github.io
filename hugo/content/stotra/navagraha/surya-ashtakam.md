@@ -12,7 +12,7 @@
  "stotra_type": "Ashtakam",
  "vakta": "Shiva",
  "wiki_title": "Surya Ashtakam (Shiva)",
- "weight": 150,
+ "weight": 160,
  "iast": "Sūryāṣṭakam Śivaproktam",
  "form": "Aṣṭakam",
  "date": "2026-10-21"

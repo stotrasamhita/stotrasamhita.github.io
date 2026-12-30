@@ -14,7 +14,7 @@
  ],
  "stotra_type": "Ashtakam",
  "wiki_title": "Shanaishchara Ashtakam (Dasharatha)",
- "weight": 130,
+ "weight": 140,
  "iast": "Daśarathakṛta Śanaiścarāṣṭakam",
  "form": "Aṣṭakam",
  "date": "2014-07-10"

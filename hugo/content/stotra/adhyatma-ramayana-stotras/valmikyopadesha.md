@@ -3,7 +3,9 @@
  "slug": "valmikyopadesha",
  "source_file": "stotras/adhyatma-ramayana-stotras/Valmikyopadesha.tex",
  "verse_count": 17,
- "weight": 390,
+ "weight": 380,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-7/Valmikyopadesha.tex",
  "iast": "Vālmīkyopadeśaḥ",
  "form": "Stotram",
  "deity": [

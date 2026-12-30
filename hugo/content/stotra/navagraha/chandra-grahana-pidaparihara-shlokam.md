@@ -10,7 +10,7 @@
   "Upajati"
  ],
  "wiki_title": "Chandra Grahana Pidaparihara Shlokam",
- "weight": 60,
+ "weight": 70,
  "iast": "Candragrahaṇa-pīḍāparihāraślokaḥ",
  "form": "Stotram",
  "date": "2014-07-10"

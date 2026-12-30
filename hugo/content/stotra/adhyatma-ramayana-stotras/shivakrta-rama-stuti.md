@@ -3,7 +3,9 @@
  "slug": "shivakrta-rama-stuti",
  "source_file": "stotras/adhyatma-ramayana-stotras/ShivakrtaRamaStuti.tex",
  "verse_count": 13,
- "weight": 310,
+ "weight": 300,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-6/ShivakrtaRamaStuti.tex",
  "iast": "Śivakṛta-rāmastutiḥ",
  "form": "Stuti",
  "deity": [

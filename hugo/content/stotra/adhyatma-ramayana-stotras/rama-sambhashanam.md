@@ -4,6 +4,8 @@
  "source_file": "stotras/adhyatma-ramayana-stotras/RamaSambhashanam.tex",
  "verse_count": 30,
  "weight": 250,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-2/RamaSambhashanam.tex",
  "iast": "Rāma-sambhāṣaṇam",
  "form": "Saṃvāda",
  "deity": [

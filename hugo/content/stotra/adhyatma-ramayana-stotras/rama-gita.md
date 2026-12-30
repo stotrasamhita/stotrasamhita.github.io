@@ -4,6 +4,8 @@
  "source_file": "stotras/adhyatma-ramayana-stotras/RamaGita.tex",
  "verse_count": 62,
  "weight": 230,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-7/RamaGita.tex",
  "iast": "Rāmagītā",
  "form": "Gītā",
  "deity": [

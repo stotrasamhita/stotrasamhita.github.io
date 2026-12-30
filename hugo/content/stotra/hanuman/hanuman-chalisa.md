@@ -12,7 +12,7 @@
  "language": "Avadhi",
  "wiki_title": "Hanuman Chalisa",
  "columns_hint": 2,
- "weight": 20,
+ "weight": 30,
  "iast": "Hanumān Cālīsā",
  "form": "Stotram",
  "date": "2014-07-10"

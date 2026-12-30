@@ -3,7 +3,9 @@
  "slug": "vali-sugriva-katha",
  "source_file": "stotras/adhyatma-ramayana-stotras/ValiSugrivaKatha.tex",
  "verse_count": 28,
- "weight": 370,
+ "weight": 360,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-7/ValiSugrivaKatha.tex",
  "iast": "Vālī-sugrīva-kathā",
  "form": "Stotram",
  "deity": [

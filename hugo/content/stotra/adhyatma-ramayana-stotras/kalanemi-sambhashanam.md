@@ -4,6 +4,8 @@
  "source_file": "stotras/adhyatma-ramayana-stotras/KalanemiSambhashanam.tex",
  "verse_count": 18,
  "weight": 120,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-6/KalanemiSambhashanam.tex",
  "iast": "Kālanemisambhāṣaṇam",
  "form": "Saṃvāda",
  "deity": [

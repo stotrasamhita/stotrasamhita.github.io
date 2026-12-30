@@ -4,6 +4,8 @@
  "source_file": "stotras/adhyatma-ramayana-stotras/ParashuramakrtaRamaStotram.tex",
  "verse_count": 22,
  "weight": 220,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-1/ParashuramakrtaRamaStotram.tex",
  "iast": "Paraśurāmakṛta-rāmastotram",
  "form": "Stotram",
  "deity": [

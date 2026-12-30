@@ -4,6 +4,8 @@
  "source_file": "stotras/adhyatma-ramayana-stotras/AgastyaDwaraRamaSwarupaKathanam.tex",
  "verse_count": 15,
  "weight": 10,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-7/AgastyaDwaraRamaSwarupaKathanam.tex",
  "iast": "Agastyadvārā Rāmasvarūpakathanam",
  "form": "Stotram",
  "deity": [

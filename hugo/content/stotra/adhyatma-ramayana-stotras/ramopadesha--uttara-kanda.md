@@ -3,7 +3,9 @@
  "slug": "ramopadesha--uttara-kanda",
  "source_file": "stotras/adhyatma-ramayana-stotras/Ramopadesha-UttaraKanda.tex",
  "verse_count": 32,
- "weight": 290,
+ "weight": 280,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-7/Ramopadesha-UttaraKanda.tex",
  "iast": "Rāmopadeśaḥ",
  "form": "Stotram",
  "deity": [

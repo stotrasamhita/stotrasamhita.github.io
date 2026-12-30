@@ -10,7 +10,7 @@
   "Shardulavikriditam"
  ],
  "wiki_title": "Navagraha Mangalashtakam",
- "weight": 90,
+ "weight": 100,
  "iast": "Navagrahamaṅgalāṣṭakam",
  "form": "Aṣṭakam",
  "date": "2016-06-04"

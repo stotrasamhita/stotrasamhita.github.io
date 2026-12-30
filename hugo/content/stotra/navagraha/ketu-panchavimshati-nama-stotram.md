@@ -12,7 +12,7 @@
  "stotra_type": "Nama Stotram",
  "source": "Skanda Puranam",
  "wiki_title": "Ketu Panchavimshati Nama Stotram",
- "weight": 80,
+ "weight": 90,
  "iast": "Ketupañcaviṃśatināmastotram",
  "form": "Nāma stotram",
  "date": "2014-07-10"

@@ -4,6 +4,8 @@
  "source_file": "stotras/adhyatma-ramayana-stotras/KriyaYoga.tex",
  "verse_count": 34,
  "weight": 140,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-4/KriyaYoga.tex",
  "iast": "Kriyāyogaḥ",
  "form": "Stotram",
  "deity": [

@@ -3,7 +3,9 @@
  "slug": "sugrivakrta-rama-stotram",
  "source_file": "stotras/adhyatma-ramayana-stotras/SugrivakrtaRamaStotram.tex",
  "verse_count": 18,
- "weight": 330,
+ "weight": 320,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-4/SugrivakrtaRamaStotram.tex",
  "iast": "Sugrīvakṛta-rāmastotram",
  "form": "Stotram",
  "deity": [

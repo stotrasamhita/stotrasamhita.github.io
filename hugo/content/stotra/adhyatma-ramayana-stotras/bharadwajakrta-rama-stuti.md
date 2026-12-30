@@ -4,6 +4,8 @@
  "source_file": "stotras/adhyatma-ramayana-stotras/BharadwajakrtaRamaStuti.tex",
  "verse_count": 16,
  "weight": 40,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-6/BharadwajakrtaRamaStuti.tex",
  "iast": "Bharadvājakṛta-rāmastutiḥ",
  "form": "Stuti",
  "deity": [

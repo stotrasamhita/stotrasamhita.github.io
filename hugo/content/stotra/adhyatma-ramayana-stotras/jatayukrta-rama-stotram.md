@@ -4,6 +4,8 @@
  "source_file": "stotras/adhyatma-ramayana-stotras/JatayukrtaRamaStotram.tex",
  "verse_count": 13,
  "weight": 90,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-3/JatayukrtaRamaStotram.tex",
  "iast": "Jaṭāyukṛta-rāmastotram",
  "form": "Stotram",
  "deity": [

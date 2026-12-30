@@ -3,7 +3,9 @@
  "slug": "viradhakrta-rama-stotram",
  "source_file": "stotras/adhyatma-ramayana-stotras/ViradhakrtaRamaStotram.tex",
  "verse_count": 5,
- "weight": 420,
+ "weight": 410,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-3/ViradhakrtaRamaStotram.tex",
  "iast": "Virādhakṛtaṃ Rāmastotram",
  "form": "Stotram",
  "deity": [

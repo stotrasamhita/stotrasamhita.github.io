@@ -3,7 +3,9 @@
  "slug": "vasishthopadesha",
  "source_file": "stotras/adhyatma-ramayana-stotras/Vasishthopadesha.tex",
  "verse_count": 13,
- "weight": 400,
+ "weight": 390,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-2/Vasishthopadesha.tex",
  "iast": "Vasiṣṭhopadeśaḥ",
  "form": "Stotram",
  "deity": [

@@ -15,7 +15,7 @@
  "stotra_type": "Ashtakam",
  "source": "Padma Puranam",
  "wiki_title": "Mahalakshmyashtakam",
- "weight": 40,
+ "weight": 50,
  "iast": "Mahālakṣmyaṣṭakam",
  "form": "Aṣṭakam",
  "date": "2014-07-10"

@@ -7,7 +7,7 @@
   "Surya"
  ],
  "wiki_title": "Dwadasharya Surya Stuti",
- "weight": 70,
+ "weight": 80,
  "iast": "Dvādaśāryāsūryastutiḥ",
  "form": "Stuti",
  "date": "2016-11-27"

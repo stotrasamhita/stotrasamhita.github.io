@@ -4,6 +4,8 @@
  "source_file": "stotras/adhyatma-ramayana-stotras/NaradaStuti.tex",
  "verse_count": 19,
  "weight": 200,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-6/NaradaStuti.tex",
  "iast": "Nāradastutiḥ",
  "form": "Stuti",
  "deity": [

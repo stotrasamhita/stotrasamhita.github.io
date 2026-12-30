@@ -4,6 +4,8 @@
  "source_file": "stotras/adhyatma-ramayana-stotras/KausalyakrtaRamaStotram.tex",
  "verse_count": 15,
  "weight": 130,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-1/KausalyakrtaRamaStotram.tex",
  "iast": "Kausalyākṛta-rāmastotram",
  "form": "Stotram",
  "deity": [

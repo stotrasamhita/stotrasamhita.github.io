@@ -3,7 +3,9 @@
  "slug": "valmiki-rama-sthana-varnanam",
  "source_file": "stotras/adhyatma-ramayana-stotras/ValmikiRamaSthanaVarnanam.tex",
  "verse_count": 13,
- "weight": 380,
+ "weight": 370,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-2/ValmikiRamaSthanaVarnanam.tex",
  "iast": "Vālmīkīrita-rāmasthānavarṇanam",
  "form": "Stotram",
  "deity": [

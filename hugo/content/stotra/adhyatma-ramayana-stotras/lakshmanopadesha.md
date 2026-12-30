@@ -4,6 +4,8 @@
  "source_file": "stotras/adhyatma-ramayana-stotras/Lakshmanopadesha.tex",
  "verse_count": 18,
  "weight": 170,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-6/Lakshmanopadesha.tex",
  "iast": "Lakṣmaṇopadeśaḥ",
  "form": "Stotram",
  "deity": [

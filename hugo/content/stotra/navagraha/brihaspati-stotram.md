@@ -12,7 +12,7 @@
  "stotra_type": "Nama Stotram",
  "source": "Skanda Puranam",
  "wiki_title": "Brihaspati Stotram",
- "weight": 30,
+ "weight": 40,
  "iast": "Bṛhaspatistotram",
  "form": "Stotram",
  "date": "2014-07-10"

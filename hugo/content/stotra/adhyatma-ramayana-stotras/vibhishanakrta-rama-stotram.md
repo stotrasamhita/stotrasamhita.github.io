@@ -3,7 +3,9 @@
  "slug": "vibhishanakrta-rama-stotram",
  "source_file": "stotras/adhyatma-ramayana-stotras/VibhishanakrtaRamaStotram.tex",
  "verse_count": 45,
- "weight": 410,
+ "weight": 400,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-6/VibhishanakrtaRamaStotram.tex",
  "iast": "Vibhīṣaṇakṛtaṃ Rāmastotram",
  "form": "Stotram",
  "deity": [

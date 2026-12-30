@@ -12,7 +12,7 @@
  "stotra_type": "Nama Stotram",
  "source": "Skanda Puranam",
  "wiki_title": "Shukra Chaturvimshati Nama Stotram",
- "weight": 140,
+ "weight": 150,
  "iast": "Śukracaturviṃśatināmastotram",
  "form": "Nāma stotram",
  "date": "2014-07-10"

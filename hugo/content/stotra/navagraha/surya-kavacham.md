@@ -14,7 +14,7 @@
  ],
  "stotra_type": "Kavacham",
  "wiki_title": "Surya Kavacham",
- "weight": 170,
+ "weight": 180,
  "iast": "Sūryakavacam",
  "form": "Kavacam",
  "date": "2014-07-10"

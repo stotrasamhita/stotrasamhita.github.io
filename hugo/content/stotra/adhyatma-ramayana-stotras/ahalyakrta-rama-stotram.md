@@ -12,6 +12,8 @@
  "source": "Adhyatma Ramayanam",
  "wiki_title": "Ahalyakrta Rama Stotram",
  "weight": 30,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-1/AhalyakrtaRamaStotram.tex",
  "layout": "redirect",
  "target": "/stotra/rama/ahalyakrta-rama-stotram/",
  "iast": "Ahalyākṛta-rāmastotram",

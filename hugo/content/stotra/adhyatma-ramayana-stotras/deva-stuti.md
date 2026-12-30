@@ -4,6 +4,8 @@
  "source_file": "stotras/adhyatma-ramayana-stotras/DevaStuti.tex",
  "verse_count": 34,
  "weight": 60,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-6/DevaStuti.tex",
  "iast": "Brahmendradevatādi Stutiḥ",
  "form": "Stuti",
  "deity": [

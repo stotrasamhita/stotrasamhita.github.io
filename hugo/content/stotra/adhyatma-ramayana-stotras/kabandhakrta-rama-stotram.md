@@ -4,6 +4,8 @@
  "source_file": "stotras/adhyatma-ramayana-stotras/KabandhakrtaRamaStotram.tex",
  "verse_count": 27,
  "weight": 110,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-3/KabandhakrtaRamaStotram.tex",
  "iast": "Kabandhakṛta-rāmastotram",
  "form": "Stotram",
  "deity": [

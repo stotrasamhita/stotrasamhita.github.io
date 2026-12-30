@@ -3,7 +3,9 @@
  "slug": "svayamprabha-moksha",
  "source_file": "stotras/adhyatma-ramayana-stotras/SvayamprabhaMoksha.tex",
  "verse_count": 27,
- "weight": 350,
+ "weight": 340,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-4/SvayamprabhaMoksha.tex",
  "iast": "Svayamprabhā-mokṣaḥ",
  "form": "Stotram",
  "deity": [

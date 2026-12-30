@@ -3,7 +3,9 @@
  "slug": "sutikshnakrta-rama-stotram",
  "source_file": "stotras/adhyatma-ramayana-stotras/SutikshnakrtaRamaStotram.tex",
  "verse_count": 8,
- "weight": 340,
+ "weight": 330,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-3/SutikshnakrtaRamaStotram.tex",
  "iast": "Sutīkṣṇakṛtaṃ Rāmastotram",
  "form": "Stotram",
  "deity": [

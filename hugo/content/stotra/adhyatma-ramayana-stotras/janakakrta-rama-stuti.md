@@ -4,6 +4,8 @@
  "source_file": "stotras/adhyatma-ramayana-stotras/JanakakrtaRamaStuti.tex",
  "verse_count": 3,
  "weight": 80,
+ "source_repo": "adhyatma-ramayana-stotra-sudha",
+ "source_path": "kanda-1/JanakakrtaRamaStuti.tex",
  "iast": "Janakakṛta-rāmastutiḥ",
  "form": "Stuti",
  "deity": [
