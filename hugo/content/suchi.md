@@ -1,5 +1,5 @@
 {
- "title": "Stotras by use",
+ "title": "Stotras by phala, kāla and kṣetra",
  "iast": "Which stotra for what, when and where",
  "description": "Which stotra is recited for what, on which days and occasions, and for which kṣetras, with the verse that says so.",
  "layout": "suchi",
@@ -8,7 +8,7 @@
   {
    "id": "phala",
    "deva": "फलसूची",
-   "en": "For what",
+   "en": "By phala",
    "groups": [
     {
      "id": "phala-santana",
@@ -2151,7 +2151,7 @@
   {
    "id": "kala",
    "deva": "कालसूची",
-   "en": "When",
+   "en": "By kāla",
    "groups": [
     {
      "id": "kala-pratah",
@@ -3216,7 +3216,7 @@
   {
    "id": "kshetra",
    "deva": "क्षेत्रसूची",
-   "en": "Where",
+   "en": "By kṣetra",
    "groups": [
     {
      "id": "kshetra-tirumala",

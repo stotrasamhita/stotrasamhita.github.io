@@ -19,9 +19,9 @@ from pathlib import Path
 from manjari import CONTENT, site_pages
 
 OUT = CONTENT / "suchi.md"
-HEAD = {"phala": ("फलसूची", "For what"), "kala": ("कालसूची", "When"), "kshetra": ("क्षेत्रसूची", "Where")}
+HEAD = {"phala": ("फलसूची", "By phala"), "kala": ("कालसूची", "By kāla"), "kshetra": ("क्षेत्रसूची", "By kṣetra")}
 FRONT = {
-    "title": "Stotras by use",
+    "title": "Stotras by phala, kāla and kṣetra",
     "iast": "Which stotra for what, when and where",
     "description": "Which stotra is recited for what, on which days and occasions, and for which kṣetras, with the verse that says so.",
     "layout": "suchi",
